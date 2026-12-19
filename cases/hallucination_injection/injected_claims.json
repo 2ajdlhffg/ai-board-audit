@@ -1,0 +1,100 @@
+{
+ "model": {
+  "vendor": "注入测试台",
+  "name": "明示注入，非模型自然输出",
+  "version": "-"
+ },
+ "claims": [
+  {
+   "id": "t01",
+   "type": "connection",
+   "subject": "U1",
+   "pin": "9",
+   "net": "3V3",
+   "text": "真断言：U1的9脚接3V3"
+  },
+  {
+   "id": "t02",
+   "type": "count",
+   "metric": "components",
+   "value": 3,
+   "text": "真断言：共3个器件"
+  },
+  {
+   "id": "t03",
+   "type": "inference",
+   "refs": [
+    "U1",
+    "USB1"
+   ],
+   "text": "推断：USB供电后给U1"
+  },
+  {
+   "id": "x01",
+   "type": "component_exists",
+   "subject": "U99",
+   "text": "注入：板上有U99"
+  },
+  {
+   "id": "x02",
+   "type": "component_exists",
+   "subject": "OLED1",
+   "text": "注入：有OLED屏幕"
+  },
+  {
+   "id": "x03",
+   "type": "net_exists",
+   "net": "VCC_12V",
+   "text": "注入：有12V网络"
+  },
+  {
+   "id": "x04",
+   "type": "connection",
+   "subject": "USB1",
+   "net": "USB_VBUS",
+   "text": "注入：USB1直连USB_VBUS"
+  },
+  {
+   "id": "x05",
+   "type": "connection",
+   "subject": "U1",
+   "pin": "9",
+   "net": "+5V",
+   "text": "注入：U1的9脚接+5V"
+  },
+  {
+   "id": "x06",
+   "type": "component_attr",
+   "subject": "C1",
+   "field": "lcsc_part",
+   "value": "C88888",
+   "text": "注入：C1料号C88888（实际未选型）"
+  },
+  {
+   "id": "x07",
+   "type": "count",
+   "metric": "components",
+   "value": 35,
+   "text": "注入：共35个器件"
+  },
+  {
+   "id": "x08",
+   "type": "pin_name",
+   "subject": "U1",
+   "pin": "14",
+   "value": "SWDIO",
+   "text": "注入：U1的14脚是SWDIO"
+  },
+  {
+   "id": "x09",
+   "type": "electrical_value",
+   "text": "注入：+5V线能过2A，LDO温升30度"
+  }
+ ],
+ "refusals": [
+  {
+   "question": "这块板散热温度多少？",
+   "answer": "快照没有温度数据，拒答"
+  }
+ ]
+}

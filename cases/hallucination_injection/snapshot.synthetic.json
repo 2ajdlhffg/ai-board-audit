@@ -1,0 +1,115 @@
+{
+ "schema_version": 1,
+ "project": {
+  "name": "合成注入测试板（非真工程）"
+ },
+ "selection": {},
+ "warnings": [],
+ "schematic": {
+  "components": [
+   {
+    "designator": "U1",
+    "device_title": "MCU-X",
+    "part": {
+     "lcsc_part": "C12345",
+     "manufacturer_part": "MCU-X",
+     "supplier_footprint": "QFN-32"
+    },
+    "pins": [
+     {
+      "number": "9",
+      "name": "VCC"
+     },
+     {
+      "number": "14",
+      "name": "USB_DM"
+     }
+    ]
+   },
+   {
+    "designator": "USB1",
+    "device_title": "USB-C",
+    "part": {
+     "lcsc_part": "C999"
+    },
+    "pins": []
+   },
+   {
+    "designator": "C1",
+    "device_title": "电容",
+    "part": {
+     "lcsc_part": null
+    },
+    "pins": []
+   }
+  ],
+  "named_nets": [
+   "+5V",
+   "3V3",
+   "GND",
+   "USB_VBUS"
+  ],
+  "component_count": 3
+ },
+ "pcb": {
+  "title": "PCB1",
+  "component_count": 3,
+  "line_count": 10,
+  "arc_count": 2,
+  "via_count": 3,
+  "pad_net_count": 5,
+  "silk_string_count": 3,
+  "outline": null,
+  "nets": [
+   {
+    "name": "+5V"
+   },
+   {
+    "name": "3V3"
+   },
+   {
+    "name": "GND"
+   },
+   {
+    "name": "USB_VBUS"
+   }
+  ],
+  "components": [
+   {
+    "designator": "U1",
+    "connections": [
+     {
+      "pad_number": "9",
+      "net": "3V3"
+     },
+     {
+      "pad_number": "14",
+      "net": "GND"
+     }
+    ]
+   },
+   {
+    "designator": "USB1",
+    "connections": [
+     {
+      "pad_number": "2",
+      "net": "+5V"
+     },
+     {
+      "pad_number": "1",
+      "net": "GND"
+     }
+    ]
+   },
+   {
+    "designator": "C1",
+    "connections": [
+     {
+      "pad_number": "1",
+      "net": "3V3"
+     }
+    ]
+   }
+  ]
+ }
+}
