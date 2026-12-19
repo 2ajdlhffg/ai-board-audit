@@ -19,7 +19,10 @@ import sys
 from pathlib import Path
 
 from .parse_eprj3 import build_snapshot
+from .checks import run_checks
+from .mutation import mutation_report, run_mutation
 from .report import reconciliation_report
+from .verdict import diff_checks, judge, verdict_report
 from .verify_claims import explain_pack, verify
 
 
@@ -90,7 +93,43 @@ def main(argv=None) -> int:
     vf.add_argument("-o", "--out", help="对账报告 Markdown 输出路径")
     vf.add_argument("--json-out", help="对账结果 JSON 输出路径")
     vf.add_argument("--lecture", help="模型讲解原文 Markdown，附进报告")
+    ck = sub.add_parser("check", help="快照 JSON -> 六项门禁与下单判决")
+    ck.add_argument("snapshot"); ck.add_argument("-o", "--out")
+    ck.add_argument("--json-out", help="门禁结果 JSON（复检对比用）")
+    ck.add_argument("--before", help="上一次门禁 JSON，出复检对比")
+    mu = sub.add_parser("mutate", help="程序化变异测试：随机改真断言看对账抓多少")
+    mu.add_argument("snapshot")
+    mu.add_argument("--claims", help="模型存档断言；不给则从快照派生（非模型成绩）")
+    mu.add_argument("--seed", type=int, default=20261219)
+    mu.add_argument("--count", type=int)
+    mu.add_argument("-o", "--out"); mu.add_argument("--json-out")
     args = parser.parse_args(argv)
+    if args.command in ("check", "mutate"):
+        try:
+            snap = json.loads(Path(args.snapshot).read_text(encoding="utf-8"))
+            if args.command == "mutate":
+                doc = (json.loads(Path(args.claims).read_text(encoding="utf-8"))
+                       if args.claims else None)
+                result = run_mutation(snap, doc, seed=args.seed, count=args.count)
+                text = mutation_report(result)
+                if args.json_out:
+                    Path(args.json_out).write_text(
+                        json.dumps(result, ensure_ascii=False, indent=1), encoding="utf-8")
+                if args.out: Path(args.out).write_text(text, encoding="utf-8")
+                print(text); return 0
+            checks = run_checks(snap)
+            verdict = judge(snap, checks)
+            diff = (diff_checks(json.loads(Path(args.before).read_text(encoding="utf-8")), checks)
+                    if args.before else None)
+        except (OSError, json.JSONDecodeError) as exc:
+            print(f"错误：{exc}", file=sys.stderr); return 2
+        text = verdict_report(snap, checks, verdict, diff)
+        if args.json_out:
+            Path(args.json_out).write_text(
+                json.dumps(checks, ensure_ascii=False, indent=1), encoding="utf-8")
+        if args.out: Path(args.out).write_text(text, encoding="utf-8")
+        print(text)
+        return 1 if verdict["level"] in ("do_not_order", "not_ready") else 0
     if args.command in ("pack", "verify"):
         try:
             snap = json.loads(Path(args.snapshot).read_text(encoding="utf-8"))
