@@ -1,0 +1,99 @@
+"""命令行入口。
+
+    python -m engine.cli boards <工程>           # 只列全部 PCB 状态
+    python -m engine.cli scan <工程> -o snapshot.json
+    python -m engine.cli scan <工程> --pcb PCB1  # 人读摘要打到屏幕
+
+退出码：0 成功；2 工程/参数问题（找不到工程、指定的板不存在）。
+未布线、无 PCB 不是程序错误，照常出快照并在 warnings 里明说。
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from pathlib import Path
+
+from .parse_eprj3 import build_snapshot
+
+
+def summary(snap: dict) -> str:
+    lines = [f"# {snap['project']['name']} · 工程快照摘要",
+             f"schema v{snap['schema_version']}；PCB 单位 mil，原理图单位 10mil", ""]
+    lines.append("## 全部 PCB（索引配对不可信，先看状态再选板）")
+    if not snap["pcbs"]:
+        lines.append("- 没有 PCB")
+    for p in snap["pcbs"]:
+        outline = p.get("outline") or {}
+        size = (f"{outline.get('width_mm')}×{outline.get('height_mm')}mm"
+                if outline.get("width_mm") else outline.get("kind") or "无板框")
+        state = "已布线" if p["routed"] else "未布线（相关检查不适用，不是通过）"
+        lines.append(
+            f"- {p['title']}：{state}；元件 {p['component_count']}，"
+            f"走线 {p['line_count']} 直线 + {p['arc_count']} 弧，过孔 {p['via_count']}，"
+            f"焊盘连接 {p['pad_net_count']}，丝印文字 {p['silk_string_count']}，"
+            f"板框 {size}，删除墓碑 {p['tombstones']}")
+    lines += ["", f"选板理由：{snap['selection']['pcb_reason']}",
+              f"选原理图理由：{snap['selection']['schematic_reason']}", ""]
+
+    sch = snap.get("schematic")
+    if sch:
+        no_part = [c["designator"] for c in sch["components"]
+                   if not c["part"]["lcsc_part"]]
+        lines += ["## 原理图",
+                  f"- 器件 {sch['component_count']} 个（伪器件跳过 "
+                  f"{sch['pseudo_components_skipped']}），命名网络 {len(sch['named_nets'])} 个",
+                  f"- 无立创编号：{'、'.join(no_part) if no_part else '无'}",
+                  "- 原理图侧没有现成引脚-网络表，连接真值以 PCB 焊盘连接为准", ""]
+    pcb = snap.get("pcb")
+    if pcb:
+        connected = sum(1 for c in pcb["components"]
+                        for n in c["connections"] if n["net"])
+        pseudo = [c["designator"] for c in pcb["components"] if c["pseudo"]]
+        lines += ["## 选中的 PCB",
+                  f"- {pcb['title']}：元件 {pcb['component_count']}，"
+                  f"网络 {len(pcb['nets'])}，焊盘连接 {pcb['pad_net_count']}"
+                  f"（其中已连网络 {connected}），铺铜 {pcb['pour_count']} 块",
+                  f"- 伪元件（二维码/0 焊盘/无 Unique ID）："
+                  f"{'、'.join(x for x in pseudo if x) if pseudo else '无'}", ""]
+    if snap["warnings"]:
+        lines.append("## 边界与降级")
+        lines += [f"- {w}" for w in snap["warnings"]]
+        lines.append("")
+    lines.append("快照没有的事实（电流、温度、库存、功能是否成立）必须拒答，不许猜。")
+    return "\n".join(lines)
+
+
+def main(argv=None) -> int:
+    parser = argparse.ArgumentParser(prog="board-verdict",
+                                     description="AI画的板，我敢下单吗")
+    sub = parser.add_subparsers(dest="command", required=True)
+    for name, help_text in (("boards", "列出全部 PCB 状态"),
+                            ("scan", "解析工程，出快照 JSON 和人读摘要")):
+        cmd = sub.add_parser(name, help=help_text)
+        cmd.add_argument("project", help=".eprj3 文件或工程目录")
+        cmd.add_argument("--pcb", help="指定 PCB 标题/文件/uuid")
+        cmd.add_argument("--sch", help="指定原理图名/文件/uuid")
+        if name == "scan":
+            cmd.add_argument("-o", "--out", help="快照 JSON 输出路径")
+            cmd.add_argument("--summary-out", help="人读摘要 Markdown 输出路径")
+    args = parser.parse_args(argv)
+    try:
+        snap = build_snapshot(args.project, pcb=args.pcb, schematic=args.sch)
+    except (FileNotFoundError, ValueError, json.JSONDecodeError) as exc:
+        print(f"错误：{exc}", file=sys.stderr)
+        return 2
+    text = summary(snap)
+    if args.command == "scan" and args.out:
+        Path(args.out).write_text(
+            json.dumps(snap, ensure_ascii=False, indent=1), encoding="utf-8")
+        print(f"快照已写：{args.out}", file=sys.stderr)
+    if args.command == "scan" and args.summary_out:
+        Path(args.summary_out).write_text(text + "\n", encoding="utf-8")
+    print(text)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
