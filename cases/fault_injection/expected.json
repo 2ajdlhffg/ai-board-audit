@@ -1,0 +1,12 @@
+{
+ "说明": "四刀注入预期表。公开样本 RA6E2 PCB1 实测参数；换板时改参数，预期结构不变。EDA真打开+format validate+原生DRC为第二层，待真机。",
+ "params": {"lcsc": "C20353637", "net": "NRST", "power_net": "3V3", "designator": "R1", "pcb": "PCB1"},
+ "expected_new_findings": [
+  {"id": "no_lcsc_part:U1", "severity": "red"},
+  {"id": "no_copper:NRST", "severity": "yellow", "why": "板上有空网名铺铜，说不准降黄并提示跑原生DRC"},
+  {"id": "power_width:3V3", "severity": "yellow", "why": "有同名铺铜，但整网115段全6mil"},
+  {"id": "edge:R1", "severity": "red"}
+ ],
+ "baseline_known": [{"id": "no_lcsc_part:C1", "severity": "red", "why": "样本原有真问题，非注入"}],
+ "measured_2026_12_19": "本地解析 4/4 命中，diff 新增正好这4条、无多余；EDA真打开待真机"
+}

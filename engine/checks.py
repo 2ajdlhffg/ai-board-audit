@@ -176,18 +176,23 @@ def run_checks(snap: dict) -> dict:
             if t.get("net") and t.get("width"):
                 by_net[t["net"]].append(t)
         for net, ts in sorted(by_net.items()):
-            if not POWER_NET.match(net) or net in pour_nets:
+            if not POWER_NET.match(net):
                 continue
             total = sum(t["length"] for t in ts)
             thin = [t for t in ts if t["width"] < 10]
             thin_len = sum(t["length"] for t in thin)
+            severe = sum(t["length"] for t in ts if t["width"] <= 6)
+            # 有铺铜豁免 10mil 提醒（铺铜可能载流），但整网长段 <=6mil
+            # 连铺铜的引出线都太细，仍报黄——故障注入实测吞过一次才加的
+            if net in pour_nets and severe < 200:
+                continue
             if total and thin_len >= 200 and thin_len / total >= 0.2:
                 findings.append(_f(
                     "power_width", "yellow", net,
                     f"电源网 {net} 有 {thin_len:.0f}mil 长的走线细于 10mil"
                     f"（占 {thin_len / total:.0%}，最细 {min(t['width'] for t in ts)}mil）。"
                     "工程里没有实际电流，这只是提醒不是判死刑：电流小就没事",
-                    f"长度加权：总长 {total:.0f}mil，无同名铺铜；阈值 10mil 是经验值",
+                    f"长度加权：总长 {total:.0f}mil，同名铺铜 {'有（≤6mil 长段仍提醒）' if net in pour_nets else '无'}；阈值 10mil 是经验值",
                     "估一下这条网的电流；大电流就加粗或铺铜，小信号不用管"))
         too_thin = [t for t in tracks if t.get("width") and t["width"] < 5]
         if too_thin:

@@ -20,6 +20,7 @@ from pathlib import Path
 
 from .parse_eprj3 import build_snapshot
 from .checks import run_checks
+from .inject import inject
 from .mutation import mutation_report, run_mutation
 from .report import reconciliation_report
 from .verdict import diff_checks, judge, verdict_report
@@ -103,7 +104,19 @@ def main(argv=None) -> int:
     mu.add_argument("--seed", type=int, default=20261219)
     mu.add_argument("--count", type=int)
     mu.add_argument("-o", "--out"); mu.add_argument("--json-out")
+    ij = sub.add_parser("inject", help="故障注入到工程副本（原工程不动）")
+    ij.add_argument("project"); ij.add_argument("dst")
+    ij.add_argument("--lcsc", required=True); ij.add_argument("--net", required=True)
+    ij.add_argument("--power-net", required=True)
+    ij.add_argument("--designator", required=True); ij.add_argument("--pcb")
     args = parser.parse_args(argv)
+    if args.command == "inject":
+        try:
+            m = inject(args.project, args.dst, args.lcsc, args.net,
+                       args.power_net, args.designator, pcb=args.pcb)
+        except (OSError, ValueError) as exc:
+            print(f"错误：{exc}", file=sys.stderr); return 2
+        print(json.dumps(m, ensure_ascii=False, indent=1)); return 0
     if args.command in ("check", "mutate"):
         try:
             snap = json.loads(Path(args.snapshot).read_text(encoding="utf-8"))
