@@ -1,0 +1,72 @@
+{
+  "name": "PCB",
+  "owner_uuid": "00000000000000000000000000000000",
+  "creator_uuid": "00000000000000000000000000000000",
+  "created_at": "2026-12-19 19:10:42",
+  "updated_at": "2026-12-19 19:10:42",
+  "modifier_uuid": "00000000000000000000000000000000",
+  "content": "",
+  "archive": false,
+  "cbb_project": 0,
+  "thumb": "",
+  "ticket": 1,
+  "g_ticket": 1,
+  "boards": [],
+  "block_symbol_attrs_groups": {},
+  "default_sheet": "",
+  "branch_uuid": "",
+  "pcb_count": 0,
+  "format": "folder",
+  "config": {
+    "defaultSheet": "",
+    "settings": {}
+  },
+  "profile": {
+    "boards": {
+      "ca99fc789a816726": {
+        "uuid": "ca99fc789a816726",
+        "title": "Sheet_1",
+        "zIndex": -1
+      }
+    },
+    "schematics": {
+      "499b3fac8ca385af": {
+        "uuid": "499b3fac8ca385af",
+        "name": "Sheet_1",
+        "board": "ca99fc789a816726",
+        "source": "",
+        "version": "1797678668855",
+        "updateTime": 1797678670984
+      }
+    },
+    "sheets": {
+      "62af1eee9cc16c87": {
+        "uuid": "62af1eee9cc16c87",
+        "title": "Sheet_1",
+        "schematic_uuid": "499b3fac8ca385af",
+        "zIndex": 1,
+        "source": "",
+        "version": "1797678668855",
+        "updateTime": 1797678670984
+      }
+    },
+    "pcbs": {
+      "52caa9452ee66dee": {
+        "uuid": "52caa9452ee66dee",
+        "title": "PCB",
+        "board": "",
+        "parent_uuid": "",
+        "source": "",
+        "version": "1797678642041",
+        "updateTime": 1797678642041
+      }
+    },
+    "panels": {},
+    "blockSymbols": {},
+    "owner": {
+      "uuid": "00000000000000000000000000000000"
+    },
+    "simSchematics": {},
+    "simulations": {}
+  }
+}

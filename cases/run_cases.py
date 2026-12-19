@@ -45,10 +45,17 @@ def main():
     print(f"[随仓合成] 明示注入对账 {out['metrics']}；"
           f"变异抓取率 {mut['kill_rate']}，误红率 {mut['baseline']['false_red_rate']}")
 
-    print("[案例1 自有板]", "待样本（见 cases/course_board/README.md）"
-          if not a.course else "")
-    if a.course:
-        board("案例1", a.course, a.course_pcb)
+    course = a.course or str(HERE / "course_board" / "project")
+    _, checks = board("案例1 自有课程板《马年挂件》", course, a.course_pcb)
+    if not a.course:
+        exp = json.loads((HERE / "course_board" / "expected.json")
+                         .read_text(encoding="utf-8"))
+        reds = sorted(f["id"] for f in checks["findings"]
+                      if f["severity"] == "red")
+        want = sorted(e["id"] for e in exp["expected_reds"])
+        print(f"[案例1 预期表] 红项 {reds}；预期 {want}；"
+              f"{'全中' if reds == want else '有出入，如实看上面'}。"
+              "异形板框无法检查如实标注；EDA GUI飞线截图待补")
     print("[案例2 AI板]", "待样本（见 cases/ai_board/README.md）"
           if not a.ai_board else "")
     if a.ai_board:
