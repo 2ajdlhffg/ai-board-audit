@@ -76,6 +76,22 @@ class ChecksTest(unittest.TestCase):
         s["pcb"]["components"][0]["pads"] = s["pcb"]["components"][0]["pads"][:2]
         self.assertIn(("pin_pad", "red"), severities(s))
 
+    def test_unnamed_pad_net_no_copper(self):
+        # 自动命名网（U1_3 这类）不在原理图命名网络里，漏布也要抓；
+        # 单焊盘网不报。课程板灯链漏布实测后加的回归。
+        s = copy.deepcopy(BASE)
+        for c in s["pcb"]["components"]:
+            for x in c["connections"]:
+                if x["net"] == "SIG":
+                    x["net"] = "U1_3"
+        s["pcb"]["tracks"] = [t for t in s["pcb"]["tracks"] if t["net"] != "SIG"]
+        s["pcb"]["components"][0]["connections"].append(
+            {"pad_number": "3", "net": "LONELY"})
+        hits = [f for f in run_checks(s)["findings"] if f["check"] == "no_copper"]
+        self.assertEqual([(f["subject"], f["severity"]) for f in hits],
+                         [("U1_3", "red")])
+        self.assertIn("U1.3", hits[0]["evidence"])
+
     def test_unrouted_not_ready_and_diff(self):
         s = copy.deepcopy(BASE)
         s["pcb"]["tracks"] = []

@@ -11,8 +11,10 @@
 - 铜距板边：<8mil（约 0.2mm 常规铣边余量）报黄，出框报红；
   连接器焊盘探出可能是设计意图，降黄请确认。圆角板框按包围盒算，
   四角附近是近似，报告里明说。
-- 命名网络无铜：连着 2 个以上焊盘却没走线；有同名铺铜不算，
-  有空网名铺铜或内电层说不清时降黄并让用户跑原生 DRC 确认。
+- 网络无铜：遍历 PCB 全部焊盘网络（不限原理图命名网络——自动命名
+  的 U6_3 这类灯链网恰是漏布重灾区，课程板实测漏过），连着 2 个
+  以上焊盘却没走线；单焊盘网不报，有同名铺铜不算，有空网名铺铜
+  或内电层说不清时降黄并让用户跑原生 DRC 确认。
 """
 
 from __future__ import annotations
@@ -152,13 +154,19 @@ def run_checks(snap: dict) -> dict:
         track_nets = Counter(t["net"] for t in tracks if t.get("net"))
         pad_count = Counter(x["net"] for c in pcb_comps
                             for x in c.get("connections", []) if x.get("net"))
+        pad_members = defaultdict(list)
+        for c in pcb_comps:
+            for x in c.get("connections", []):
+                if x.get("net"):
+                    pad_members[x["net"]].append(
+                        f"{c['designator']}.{x.get('pad_number')}")
         pour_nets = {p["net"] for p in pcb.get("pours", []) if p.get("net")}
         unnamed_pour = any(not p.get("net") for p in pcb.get("pours", []))
         inner = [l for l in pcb.get("layers", [])
                  if l.get("type") in ("SIGNAL", "POWER", "PLANE")]
 
-        # 4 命名网络无铜
-        for net in sch.get("named_nets", []):
+        # 4 网络无铜：PCB 全部焊盘网络，不只原理图命名网络
+        for net in sorted(pad_count):
             if pad_count[net] >= 2 and not track_nets[net] and net not in pour_nets:
                 uncertain = unnamed_pour or inner
                 findings.append(_f(
@@ -166,7 +174,7 @@ def run_checks(snap: dict) -> dict:
                     f"网络 {net} 连着 {pad_count[net]} 个焊盘却没有任何走线，疑似漏布线"
                     + ("；但板上有空网名铺铜/内电层，本工具说不准，请跑原生 DRC 确认"
                        if uncertain else "，板回来这条不通"),
-                    f"焊盘连接 {pad_count[net]}，走线 0，同名铺铜无"
+                    f"焊盘 {'、'.join(pad_members[net][:8])}，走线 0，同名铺铜无"
                     f"（空网名铺铜 {unnamed_pour}，内层 {len(inner)}）",
                     "EDA 里高亮这个网络看飞线；跑 设计 → DRC 确认未连接项"))
 

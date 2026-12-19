@@ -37,6 +37,12 @@ def make_project(root: Path):
         # 覆盖层 C 号应压过器件库
         rec("ATTR", "a4", {"parentId": "c1", "key": "Supplier Part", "value": "C222"}),
         rec("COMPONENT", "gnd", {"partId": "GND", "attrs": {}}),  # 伪器件
+        # 图框带 Designator「A」，靠 Title Block 属性过滤（课程板实测误红）
+        rec("COMPONENT", "frame", {"partId": "A_A4", "attrs": {}}),
+        rec("ATTR", "f1", {"parentId": "frame", "key": "Designator", "value": "A"}),
+        rec("ATTR", "f2", {"parentId": "frame", "key": "Title Block", "value": "1"}),
+        rec("ATTR", "f3", {"parentId": "frame", "key": "Unique ID",
+                           "value": "frame_lib_1"}),
         rec("ATTR", "a5", {"parentId": "w1", "key": "NET", "value": "3V3"}),
     ]
     (root / "sch" / "S1" / "P1.esch2").write_text("\n".join(sch))
@@ -76,7 +82,7 @@ class TestParser(unittest.TestCase):
             self.assertEqual(snap["schema_version"], 1)
             sch = snap["schematic"]
             self.assertEqual(sch["component_count"], 1)
-            self.assertEqual(sch["pseudo_components_skipped"], 1)
+            self.assertEqual(sch["pseudo_components_skipped"], 2)  # 地符号+图框
             r1 = sch["components"][0]
             self.assertEqual(r1["part"]["lcsc_part"], "C222")  # 覆盖层优先
             self.assertEqual(r1["attribute_sources"]["Supplier Part"], "component_attr")

@@ -207,6 +207,13 @@ def parse_schematic(doc: Document, lib: Library, meta: dict) -> dict:
         body_attrs = rec.body.get("attrs") or {}
         merged, sources = _merge_attributes(
             device.get("attributes") or {}, body_attrs, vals)
+        # 图框/标题栏带 Designator（如 A_A4 的「A」）且 Convert to PCB=yes，
+        # 不过滤会被当器件误红「少件+无料号」（课程板实测）。认属性不认名字。
+        unique_id = _clean(vals.get("Unique ID")) or _clean(merged.get("Unique ID"))
+        if str(merged.get("Title Block")).lower() in ("1", "yes", "true") \
+                or str(unique_id or "").startswith("frame_lib_"):
+            pseudo += 1
+            continue
         symbol_uuid = _clean(vals.get("Symbol")) or _clean(merged.get("Symbol"))
         footprint_uuid = _clean(vals.get("Footprint")) or _clean(merged.get("Footprint"))
         components[designator] = {
@@ -217,7 +224,7 @@ def parse_schematic(doc: Document, lib: Library, meta: dict) -> dict:
             "symbol_uuid": symbol_uuid,
             "symbol_title": lib.symbol_title(symbol_uuid),
             "footprint_uuid": footprint_uuid,
-            "unique_id": _clean(vals.get("Unique ID")),
+            "unique_id": unique_id,
             "part": _part_summary(merged),
             "attributes": merged,
             "attribute_sources": sources,
