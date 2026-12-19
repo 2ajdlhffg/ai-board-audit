@@ -1,1 +1,37 @@
-{"case":"案例1 自有课程板《马年挂件》转换副本","expected_reds":[{"id":"no_copper:U6_3","pads":["U6.3","U7.2"],"severity":"red"},{"id":"no_copper:U9_3","pads":["U9.3","U10.2"],"severity":"red"}],"expected_unable":[{"id":"edge:板框","reason":"异形板框，铜距板边冲刺版无法检查","severity":"unable"}],"note":"2026年10月标准版课程工程经嘉立创EDA专业版官方导入路径转换；入仓副本仅清零工程索引里的账号 UUID，设计数据未改。EDA GUI 高亮飞线截图是第二层证据，待补，不冒充已做。"}
+{
+ "case": "案例1 自有课程板《马年挂件》转换副本",
+ "expected_reds": [
+  {
+   "id": "no_copper:U6_3",
+   "pads": [
+    "U6.3",
+    "U7.2"
+   ],
+   "severity": "red"
+  },
+  {
+   "id": "no_copper:U9_3",
+   "pads": [
+    "U9.3",
+    "U10.2"
+   ],
+   "severity": "red"
+  },
+  {
+   "id": "single_pad:U15.4 未接 GND",
+   "pads": [
+    "U15.4"
+   ],
+   "severity": "red",
+   "note": "同封装4脚另23颗都接GND，U15.4孤网U15_4；单焊盘门禁2026-12-19晚新增后抓到，EDA飞线不生成"
+  }
+ ],
+ "expected_unable": [
+  {
+   "id": "edge:板框",
+   "reason": "异形板框，铜距板边冲刺版无法检查",
+   "severity": "unable"
+  }
+ ],
+ "note": "2026年10月标准版课程工程经嘉立创EDA专业版官方导入路径转换；入仓副本仅清零工程索引里的账号 UUID，设计数据未改。EDA GUI 高亮飞线截图是第二层证据，待补，不冒充已做。 两条漏布红经EDA原生飞线/DRC实锤；U15.4是快照静态对照（23颗同脚接GND），GUI人工复看待补。"
+}

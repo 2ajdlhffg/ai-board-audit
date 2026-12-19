@@ -17,6 +17,7 @@ UNCHECKED = [
 MARK = {"red": "🔴", "yellow": "🟡", "unable": "⚪", "suspect": "👀", "info": "ℹ️"}
 CHECK_NAME = {"no_lcsc_part": "买不到料", "designators": "位号一致性",
               "pin_pad": "引脚/焊盘", "no_copper": "疑似漏布线",
+              "single_pad": "单焊盘网络", "layer_reach": "层间可达",
               "power_width": "电源线宽", "edge": "铜距板边",
               "silk_suspect": "丝印疑似", "silk_warning": "丝印警告词",
               "footprint_text_suspect": "封装文本疑似"}

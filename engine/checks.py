@@ -15,6 +15,13 @@
   的 U6_3 这类灯链网恰是漏布重灾区，课程板实测漏过），连着 2 个
   以上焊盘却没走线；单焊盘网不报，有同名铺铜不算，有空网名铺铜
   或内电层说不清时降黄并让用户跑原生 DRC 确认。
+- 漏布线补两查（自有课程板打脸后加，仍算第 4 项）：单焊盘网络
+  （EDA 飞线都不会生成——20 颗灯地脚各自孤立就是这么漏的）与
+  层间可达（底层贴片焊盘、该网铜全在顶层、无过孔无通孔焊盘，
+  有铜也到不了焊盘）。判级保守：同封装同脚别处都接电源/地、
+  这几颗孤立才报红；命名网孤立无铜报黄；有铜的命名孤网（另一头
+  可能是自定义铜/测试点）和自动命名孤网（NC 脚、链尾常见）只
+  疑似提醒、逐条列名不进判决。未布线照跑，布线前抓孤网最便宜。
 """
 
 from __future__ import annotations
@@ -163,6 +170,130 @@ def run_checks(snap: dict) -> dict:
                     "（USB 外壳脚、散热焊盘常这样，请确认不是选错封装）",
                     f"符号 {len(pins)} 脚，封装 {len(pads)} 焊盘号（{p.get('footprint_title')}）",
                     "确认多出的是外壳/散热脚就不用管"))
+
+    # 4b 单焊盘网络 + 层间可达（未布线也跑单焊盘；样本不随仓，
+    # 规则来历见 README：零布线板 38/65 孤网、翻面小灯板 0 过孔）
+    if pcb:
+        members = defaultdict(list)
+        for c in pcb_comps:
+            for x in c.get("connections", []):
+                if x.get("net"):
+                    members[x["net"]].append((c, x))
+        copper_layers = defaultdict(set)
+        for t in pcb.get("tracks", []):
+            if t.get("net"):
+                copper_layers[t["net"]].add(t.get("layer_id"))
+        for q in pcb.get("pours", []):
+            if q.get("net"):
+                copper_layers[q["net"]].add(q.get("layer_id"))
+        via_nets = Counter(v["net"] for v in pcb.get("vias", []) if v.get("net"))
+        named = set(sch.get("named_nets") or [])
+        singles = {n: m[0] for n, m in members.items() if len(m) == 1
+                   and not m[0][0].get("pseudo")
+                   and str((m[0][0].get("part") or {}).get(
+                       "add_into_bom")).lower() != "no"}
+        # 同封装同脚别处接了什么：电源/地脚孤立才够格报红，
+        # 普通脚孤立可能是故意 NC，不冤枉
+        peers = defaultdict(Counter)
+        for net, ms in members.items():
+            if len(ms) >= 2:
+                for c, x in ms:
+                    peers[(c.get("footprint_title"),
+                           str(x.get("pad_number")))][net] += 1
+        flagged, power_groups = set(), defaultdict(list)
+        for net, (c, x) in singles.items():
+            for pnet, n in peers[(c.get("footprint_title"),
+                                  str(x.get("pad_number")))].items():
+                if n >= 2 and POWER_NET.match(pnet):
+                    power_groups[(c.get("footprint_title"),
+                                  str(x.get("pad_number")), pnet, n)].append(
+                                      (net, c, x))
+                    flagged.add(net)
+                    break
+        for (fp, pin, pnet, n), group in sorted(power_groups.items()):
+            pads = "、".join(f"{c['designator']}.{pin}"
+                              for _, c, _ in group)
+            subject = (f"{pads} 未接 {pnet}" if len(group) == 1 else
+                       f"{group[0][1]['designator']}.{pin} 等{len(group)}颗"
+                       f"未接 {pnet}")
+            findings.append(_f(
+                "single_pad", "red", subject,
+                f"{len(group)} 颗同封装器件的 {pin} 脚各自孤立（{pads}），"
+                f"而同封装同脚另有 {n} 颗都接 {pnet}——这几颗的电源/地"
+                "大概率漏连，板回来它们不工作。单焊盘网络连 EDA 飞线"
+                "都不会生成，原生 DRC 也沉默",
+                f"封装 {fp}；孤网 "
+                + "、".join(net for net, _, _ in group)
+                + f"；对照 {pnet} 上同脚 {n} 颗",
+                "原理图里给这几脚补上电源/地标志，更新 PCB 再布线"))
+        rest = []
+        for net in sorted(set(singles) - flagged):
+            c, x = singles[net]
+            pad = f"{c['designator']}.{x.get('pad_number')}"
+            if net in named and not copper_layers[net]:
+                findings.append(_f(
+                    "single_pad", "yellow", net,
+                    f"命名网络 {net} 只挂着 {pad} 一个焊盘、也没有铜——"
+                    "标签可能没对上（拼写/两套网名），或另一头根本没画",
+                    f"焊盘 {pad}，走线/铺铜 0，原理图命名网络里有它",
+                    "原理图搜这个标签，确认另一头在哪、网名是不是一个"))
+            elif net in named:
+                findings.append(_f(
+                    "single_pad", "suspect", net,
+                    f"命名网络 {net} 只有一个元件焊盘 {pad} 但有铜——"
+                    "另一头可能是自定义铜/孔/测试点/链尾，本工具验不了，"
+                    "请人确认它真的搭上了",
+                    f"铜层 {sorted(copper_layers[net], key=str)}，"
+                    f"过孔 {via_nets[net]}",
+                    "EDA 里高亮这个网络，看铜的另一头是什么", False))
+            else:
+                rest.append(f"{net}({pad})")
+        if rest:
+            findings.append(_f(
+                "single_pad", "suspect", "自动命名孤网",
+                f"{len(rest)} 个自动命名网络只有一个焊盘："
+                + "、".join(rest)
+                + "。NC 脚、开关闲置脚、链尾常这样，所以只提醒不判；"
+                "但断链的信号脚也藏在里面，请扫一眼",
+                "单焊盘且非命名、非电源脚对照命中",
+                "对着原理图扫一遍，不该孤立的补连接", False))
+
+        def _eff_layer(c, x):
+            pad = x.get("pad") or next(
+                (q for q in c.get("pads", [])
+                 if str(q.get("number")) == str(x.get("pad_number"))), {})
+            layer = pad.get("layer_id")
+            if pad.get("hole_width") or layer == 12:
+                return "TH"  # 通孔焊盘本身就通两层
+            if layer not in (1, 2):
+                return None  # 快照没层数据就不猜
+            # 焊盘层是封装本地的，元件翻到底层要翻过来
+            return 3 - layer if c.get("layer_id") == 2 else layer
+
+        unnamed = any(not q.get("net") for q in pcb.get("pours", []))
+        for net in sorted(members):
+            ms = members[net]
+            if (not copper_layers[net] or via_nets[net]
+                    or any(_eff_layer(c, x) == "TH" for c, x in ms)):
+                continue  # 无铜归 no_copper；有过孔/通孔就不细判几何
+            bad = [(c, x, _eff_layer(c, x)) for c, x in ms
+                   if _eff_layer(c, x) in (1, 2)
+                   and _eff_layer(c, x) not in copper_layers[net]]
+            if bad:
+                pads = "、".join(
+                    f"{c['designator']}.{x.get('pad_number')}"
+                    f"({'底层' if l == 2 else '顶层'})" for c, x, l in bad)
+                findings.append(_f(
+                    "layer_reach", "yellow" if unnamed else "red", net,
+                    f"网络 {net} 的铜到不了 {pads}：焊盘在另一面，"
+                    "该网全部走线/铺铜都不在那层，又没有过孔和通孔"
+                    "焊盘——有铜也断连，翻面画反/忘了打过孔最常见"
+                    + ("；板上有空网名铺铜，说不准降黄，请跑原生 DRC"
+                       if unnamed else ""),
+                    f"铜层 {sorted(copper_layers[net], key=str)}，"
+                    f"过孔 0，焊盘共 {len(ms)} 个",
+                    "EDA 里高亮这个网络看飞线；给翻面焊盘打过孔或改到"
+                    "同层布线，注意翻面后左右是反的"))
 
     routed = bool(pcb and pcb.get("tracks"))
     if pcb and not routed:

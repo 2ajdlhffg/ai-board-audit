@@ -14,6 +14,9 @@ BASE = {
         {"designator": "R1", "device_title": "电阻",
          "part": {"lcsc_part": "C2", "part_class": "扩展库",
                   "supplier_footprint": "0603"},
+         "pins": [{"number": "1"}, {"number": "2"}]},
+        {"designator": "C1", "device_title": "电容",
+         "part": {"lcsc_part": "C9", "part_class": "基础库"},
          "pins": [{"number": "1"}, {"number": "2"}]}]},
     "pcb": {"title": "PCB1", "pours": [], "layers": [], "silk_strings": [],
             "outline": {"kind": "rect", "bbox": [0, -1000, 2000, 0]},
@@ -34,6 +37,12 @@ BASE = {
                  "pads": [{"number": str(i), "x": 0, "y": 0,
                            "width": 20, "height": 20} for i in (1, 2)],
                  "connections": [{"pad_number": "1", "net": "SIG"},
+                                 {"pad_number": "2", "net": "GND"}]},
+                {"designator": "C1", "x": 700, "y": -500, "angle": 0,
+                 "layer_id": 1, "footprint_title": "C0603", "pseudo": False,
+                 "pads": [{"number": str(i), "x": 0, "y": 0,
+                           "width": 20, "height": 20} for i in (1, 2)],
+                 "connections": [{"pad_number": "1", "net": "3V3"},
                                  {"pad_number": "2", "net": "GND"}]}]}}
 
 
@@ -130,6 +139,46 @@ class ChecksTest(unittest.TestCase):
         self.assertEqual(hits[0]["severity"], "suspect")  # 提醒，不进判决
         self.assertFalse(hits[0]["in_verdict"])
         self.assertIn("NOT FOR ORDER", hits[0]["message"])
+
+    def test_single_pad_and_layer_reach(self):
+        # 自有课程板打脸两盲区（样本未公开，合成快照）：单焊盘网络
+        # 飞线都不会生成；底层焊盘+铜全顶层+0 过孔有铜也断连
+        s = copy.deepcopy(BASE)
+        for i in range(2, 6):  # D2-D4 地脚接 GND，D5 孤立
+            s["pcb"]["components"].append(
+                {"designator": f"D{i}", "x": 500 + i * 100, "y": -700,
+                 "angle": 0, "layer_id": 1, "footprint_title": "LED4P",
+                 "pseudo": False, "pads": [],
+                 "connections": [{"pad_number": "4",
+                                  "net": "GND" if i < 5 else "D5_4"},
+                                 {"pad_number": "1", "net": "3V3"}]})
+        s["pcb"]["components"][0]["connections"].append(
+            {"pad_number": "3", "net": "DLN1"})
+        s["schematic"]["named_nets"].append("DLN1")
+        c = run_checks(s)
+        reds = [f for f in c["findings"] if f["check"] == "single_pad"
+                and f["severity"] == "red"]
+        self.assertEqual(len(reds), 1)
+        self.assertIn("D5.4", reds[0]["message"])
+        self.assertIn(("single_pad", "yellow"),
+                      {(f["check"], f["severity"]) for f in c["findings"]})
+        s["pcb"]["tracks"] = []  # 未布线照跑，布线前抓孤网
+        self.assertIn(("single_pad", "red"), severities(s))
+
+        s = copy.deepcopy(BASE)  # R1 翻到底层，铜全顶层、无过孔
+        for tr in s["pcb"]["tracks"]:
+            tr["layer_id"] = 1
+        r1 = s["pcb"]["components"][1]
+        r1["layer_id"] = 2
+        for x in r1["connections"]:
+            x["pad"] = {"layer_id": 1, "hole_width": None}
+        self.assertIn(("layer_reach", "red"), severities(s))
+        s["pcb"]["vias"] = [{"net": "SIG"}, {"net": "GND"}]
+        self.assertNotIn(("layer_reach", "red"), severities(s))
+        s["pcb"]["vias"] = []  # 通孔焊盘本身通两层，不报
+        for x in r1["connections"]:
+            x["pad"] = {"layer_id": 12, "hole_width": 30}
+        self.assertNotIn(("layer_reach", "red"), severities(s))
 
     def test_unrouted_not_ready_and_diff(self):
         s = copy.deepcopy(BASE)
