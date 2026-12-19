@@ -23,9 +23,25 @@ import math
 import re
 from collections import Counter, defaultdict
 
+# 电源网名：V33/VBUS_RAW 这类写法真板上漏过（自有候选板实测，
+# 正则只认 3V3/VBUS 本体，那两条网根本没被线宽项查过）。
+# 检测点不算干线：USB_VBUS（分压检测）因锚定开头天然不匹配，
+# *_SENSE/_DET/_ADC/_MON/_FB 后缀也排除。VREF 不进（低电流基准）。
+_NOT_SENSE = r"(?![_-]?(SENSE|DET|ADC|MON|FB|DIV)\b)"
 POWER_NET = re.compile(
-    r"^([+]?(GND|VCC|VDD|VBUS|VIN|PWR|5V|3V3|1V8|1V2|12V|24V|3\.3V|1\.8V)"
-    r"|[+]?\d+V\d*|VCC[_-].*|VDD[_-].*)$", re.I)
+    r"^([+-]?(\d+(\.\d+)?V\d*|V\d{2,3}|V\d+V\d*)" + _NOT_SENSE + r"([_-].*)?"
+    r"|[ADP]?GND([_-].*)?|[ADP]?(VCC|VDD)\d*([_-].*)?|VCC\d+V\d*|VDD\d+V\d*"
+    r"|VBUS" + _NOT_SENSE + r"([_-].*)?|VIN|VOUT|VSYS|VBAT|VCORE|PWR"
+    r"|(VIN|VOUT|VSYS|VBAT)[_-].*)$", re.I)
+# 丝印警告词：作者自己写在板上的「还没定版」。只作疑似提醒不进
+# 判决——丝印可能没跟上设计更新，红掉会冤枉已定版的板；但读到
+# 了不说，判决全绿就是在帮人把候选版送去下单。
+SILK_WARNING = re.compile(
+    r"NOT[\s_-]+FOR[\s_-]+(ORDER|FAB|PRODUCTION)"
+    r"|DO[\s_-]+NOT[\s_-]+(ORDER|FAB|USE)"
+    r"|NOT[\s_-]+FROZEN|UNFROZEN|\bWIP\b|\bTODO\b|\bFIXME\b"
+    r"|DRAFT[\s_-]+ONLY|TEST[\s_-]+ONLY"
+    r"|不要下单|禁止下单|未定版|未冻结|候选版|待确认", re.I)
 CONNECTOR = re.compile(r"USB|HDR|CONN|HEADER|SOCKET|TYPE-?C", re.I)
 SIZES = {"0201", "0402", "0603", "0805", "1206", "1210", "1812", "2010", "2512"}
 BASIC = ("基础库", "Basic Part", "Basic")
@@ -63,19 +79,25 @@ def run_checks(snap: dict) -> dict:
                 f"三层属性都无 Supplier Part；器件名 {c.get('device_title') or '空'}，"
                 f"值 {part.get('value') or '空'}",
                 "原理图选中器件 → 属性 → 供应商编号，或用「分配供应商编号」重新选型"))
+    # 料种数只算进 BOM 的：DNP/占位/自定义件常挂着料号，混进来
+    # 会把换料费提醒夸大（自有候选板实测扩展 22 种、进 BOM 其实 17）
+    bom_comps = [c for c in sch_comps
+                 if str((c.get("part") or {}).get("add_into_bom")).lower() != "no"]
     kinds = {}
     for label, names in (("basic", BASIC), ("extended", EXTENDED)):
-        kinds[label] = sorted({c["part"]["lcsc_part"] for c in sch_comps
+        kinds[label] = sorted({c["part"]["lcsc_part"] for c in bom_comps
                                if (c.get("part") or {}).get("part_class") in names
                                and c["part"].get("lcsc_part")})
-    unknown = sorted({c["part"]["lcsc_part"] for c in sch_comps
+    unknown = sorted({c["part"]["lcsc_part"] for c in bom_comps
                       if (c.get("part") or {}).get("lcsc_part")
                       and c["part"].get("part_class") not in BASIC + EXTENDED})
     stats["part_kinds"] = {"basic": len(kinds["basic"]),
                            "extended": len(kinds["extended"]),
                            "unknown_class": len(unknown),
-                           "note": "按立创编号种类数算，不是颗数；扩展库换料费"
-                                   "以嘉立创下单页当时价格为准，本工具不报金额"}
+                           "excluded_no_bom": len(sch_comps) - len(bom_comps),
+                           "note": "按立创编号种类数算，不是颗数，只算进 BOM 的"
+                                   "器件（DNP/占位不计）；扩展库换料费以嘉立创"
+                                   "下单页当时价格为准，本工具不报金额"}
     if kinds["extended"]:
         findings.append(_f(
             "no_lcsc_part", "info", "扩展库种数",
@@ -273,8 +295,20 @@ def run_checks(snap: dict) -> dict:
                         f"焊盘包围盒距离 {worst:.1f}mil",
                         "能挪就往里挪"))
 
-    # 疑似提醒（不进判决）：丝印小字、封装文本矛盾
+    # 疑似提醒（不进判决）：丝印警告词、丝印小字、封装文本矛盾
     if pcb:
+        warned = [str(s.get("text")) for s in pcb.get("silk_strings", [])
+                  if s.get("text") and SILK_WARNING.search(str(s["text"]))]
+        if warned:
+            findings.append(_f(
+                "silk_warning", "suspect", "丝印警告词",
+                "板上丝印自己写着还没定版的话（"
+                + "；".join(warned[:4])
+                + "）。六项门禁再绿，也先确认这块到底是不是要下单的版本；"
+                "丝印可能没跟上更新，所以只提醒不判死刑",
+                f"丝印文字 {len(pcb.get('silk_strings', []))} 处里命中 "
+                f"{len(warned)} 处警告词",
+                "定版了就把这行丝印改掉再下单；没定版就别被全绿骗了", False))
         small = [s for s in pcb.get("silk_strings", [])
                  if (s.get("font_size") or 99) < 32 or (s.get("stroke_width") or 99) < 6]
         if small:

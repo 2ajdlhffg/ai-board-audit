@@ -2,7 +2,7 @@
 import copy
 import unittest
 
-from engine.checks import run_checks
+from engine.checks import POWER_NET, run_checks
 from engine.verdict import diff_checks, judge
 
 BASE = {
@@ -91,6 +91,45 @@ class ChecksTest(unittest.TestCase):
         self.assertEqual([(f["subject"], f["severity"]) for f in hits],
                          [("U1_3", "red")])
         self.assertIn("U1.3", hits[0]["evidence"])
+
+    def test_candidate_board_three_holes(self):
+        # 自有候选板实测打脸三洞的回归（样本未公开，这里用合成快照）：
+        # ①不进 BOM 的占位件混进料种数 ②V33/VBUS_RAW 不认电源网
+        # ③丝印写着 NOT FOR ORDER 工具不提醒
+        s = copy.deepcopy(BASE)
+        s["schematic"]["components"].append(
+            {"designator": "TP1", "device_title": "占位",
+             "part": {"lcsc_part": "C999", "part_class": "扩展库",
+                      "add_into_bom": "no", "convert_to_pcb": "no"},
+             "pins": []})
+        c = run_checks(s)
+        self.assertEqual(c["stats"]["part_kinds"]["extended"], 1)  # 不是 2
+        self.assertEqual(c["stats"]["part_kinds"]["excluded_no_bom"], 1)
+
+        for net in ("V33", "V18", "VBUS_RAW", "VBUS", "3V3_SYS", "+5V",
+                    "-12V", "3.3V", "AGND", "AVDD", "VCC3V3", "VBAT", "GND"):
+            self.assertTrue(POWER_NET.match(net), net)
+        for net in ("USB_VBUS", "VBUS_SENSE", "5V_DET", "VREF", "LED_DATA",
+                    "LDR_ADC", "BOOT_PULL", "U6_3", "SIG"):
+            self.assertFalse(POWER_NET.match(net), net)
+        s = copy.deepcopy(BASE)  # V33 整网细线要报黄，不再是盲区
+        for t in s["pcb"]["tracks"]:
+            if t["net"] == "3V3":
+                t["net"], t["width"] = "V33", 6
+        self.assertIn(("power_width", "yellow"), severities(s))
+
+        s = copy.deepcopy(BASE)
+        s["pcb"]["silk_strings"] = [
+            {"text": "CANDIDATE NOT FOR ORDER", "font_size": 40,
+             "stroke_width": 8},
+            {"text": "J5 NOT FROZEN", "font_size": 40, "stroke_width": 8},
+            {"text": "REV A 2026", "font_size": 40, "stroke_width": 8}]
+        hits = [f for f in run_checks(s)["findings"]
+                if f["check"] == "silk_warning"]
+        self.assertEqual(len(hits), 1)
+        self.assertEqual(hits[0]["severity"], "suspect")  # 提醒，不进判决
+        self.assertFalse(hits[0]["in_verdict"])
+        self.assertIn("NOT FOR ORDER", hits[0]["message"])
 
     def test_unrouted_not_ready_and_diff(self):
         s = copy.deepcopy(BASE)

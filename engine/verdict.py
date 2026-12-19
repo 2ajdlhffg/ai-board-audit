@@ -12,12 +12,14 @@ UNCHECKED = [
     "耐压/电流/散热", "外壳与机械配合", "电路功能是否成立",
     "实时库存与价格", "几何间距与短路（请跑嘉立创EDA原生 DRC）",
     "器件本体重叠（冲刺版未承诺）",
+    "自定义图元连通性（非元件焊盘的铜/孔/触摸区搭没搭上）",
 ]
 MARK = {"red": "🔴", "yellow": "🟡", "unable": "⚪", "suspect": "👀", "info": "ℹ️"}
 CHECK_NAME = {"no_lcsc_part": "买不到料", "designators": "位号一致性",
               "pin_pad": "引脚/焊盘", "no_copper": "疑似漏布线",
               "power_width": "电源线宽", "edge": "铜距板边",
-              "silk_suspect": "丝印疑似", "footprint_text_suspect": "封装文本疑似"}
+              "silk_suspect": "丝印疑似", "silk_warning": "丝印警告词",
+              "footprint_text_suspect": "封装文本疑似"}
 
 
 def judge(snap: dict, checks: dict) -> dict:
