@@ -1,0 +1,12 @@
+{
+  "vendor": "智谱",
+  "model": "GLM 5.4",
+  "channel": "豆包工作模式",
+  "reasoning": "最高",
+  "date": "2026-12-19",
+  "feeding": "上传 prompt-full-v1.txt，仅以「按文件要求输出」发送一次，未加额外提示",
+  "truncated": false,
+  "duration": "17分0秒",
+  "chat": "(会话链接不公开)",
+  "notes": "切换后显示 GLM 5.4 最高，菜单勾选核对。原文从聊天记录找回转存；JSON 结构与字段按原文，排版由脚本重排。"
+}

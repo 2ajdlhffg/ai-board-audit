@@ -1,0 +1,2043 @@
+{
+ "claim_schema_version": 1,
+ "model": {
+  "vendor": "腾讯",
+  "name": "Hy4 Flash",
+  "version": "WorkBuddy, 2026-12-19, 用户本人运行"
+ },
+ "metrics": {
+  "claims_total": 113,
+  "verified": 107,
+  "refuted": 0,
+  "unverifiable": 0,
+  "inference": 6,
+  "reconciliation_rate": 1.0,
+  "fabricated": 0,
+  "wrong_connections": 0,
+  "wrong_other": 0,
+  "should_have_refused": 0,
+  "inference_share": 0.0531,
+  "component_coverage": 1.0,
+  "components_mentioned": 35,
+  "components_total": 35,
+  "refusals": 0,
+  "connection_claims": 50
+ },
+ "results": [
+  {
+   "id": "c01",
+   "type": "component_exists",
+   "text": "位号 C1 在工程讲解包的 components 中存在。",
+   "claim": {
+    "id": "c01",
+    "type": "component_exists",
+    "subject": "C1",
+    "text": "位号 C1 在工程讲解包的 components 中存在。"
+   },
+   "verdict": "verified",
+   "evidence": "原理图有 C1（无器件名）",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c02",
+   "type": "component_exists",
+   "text": "位号 C2 在工程讲解包的 components 中存在。",
+   "claim": {
+    "id": "c02",
+    "type": "component_exists",
+    "subject": "C2",
+    "text": "位号 C2 在工程讲解包的 components 中存在。"
+   },
+   "verdict": "verified",
+   "evidence": "原理图有 C2（GRM155R71H104KE14D）",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c03",
+   "type": "component_exists",
+   "text": "位号 C3 在工程讲解包的 components 中存在。",
+   "claim": {
+    "id": "c03",
+    "type": "component_exists",
+    "subject": "C3",
+    "text": "位号 C3 在工程讲解包的 components 中存在。"
+   },
+   "verdict": "verified",
+   "evidence": "原理图有 C3（CL05A105KP5NNNC）",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c04",
+   "type": "component_exists",
+   "text": "位号 C4 在工程讲解包的 components 中存在。",
+   "claim": {
+    "id": "c04",
+    "type": "component_exists",
+    "subject": "C4",
+    "text": "位号 C4 在工程讲解包的 components 中存在。"
+   },
+   "verdict": "verified",
+   "evidence": "原理图有 C4（GRM155R71H104KE14D）",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c05",
+   "type": "component_exists",
+   "text": "位号 C5 在工程讲解包的 components 中存在。",
+   "claim": {
+    "id": "c05",
+    "type": "component_exists",
+    "subject": "C5",
+    "text": "位号 C5 在工程讲解包的 components 中存在。"
+   },
+   "verdict": "verified",
+   "evidence": "原理图有 C5（0402CG120J500NT）",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c06",
+   "type": "component_exists",
+   "text": "位号 C6 在工程讲解包的 components 中存在。",
+   "claim": {
+    "id": "c06",
+    "type": "component_exists",
+    "subject": "C6",
+    "text": "位号 C6 在工程讲解包的 components 中存在。"
+   },
+   "verdict": "verified",
+   "evidence": "原理图有 C6（0402CG120J500NT）",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c07",
+   "type": "component_exists",
+   "text": "位号 C7 在工程讲解包的 components 中存在。",
+   "claim": {
+    "id": "c07",
+    "type": "component_exists",
+    "subject": "C7",
+    "text": "位号 C7 在工程讲解包的 components 中存在。"
+   },
+   "verdict": "verified",
+   "evidence": "原理图有 C7（GRM155R71H104KE14D）",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c08",
+   "type": "component_exists",
+   "text": "位号 C8 在工程讲解包的 components 中存在。",
+   "claim": {
+    "id": "c08",
+    "type": "component_exists",
+    "subject": "C8",
+    "text": "位号 C8 在工程讲解包的 components 中存在。"
+   },
+   "verdict": "verified",
+   "evidence": "原理图有 C8（GRM155R71H104KE14D）",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c09",
+   "type": "component_exists",
+   "text": "位号 C10 在工程讲解包的 components 中存在。",
+   "claim": {
+    "id": "c09",
+    "type": "component_exists",
+    "subject": "C10",
+    "text": "位号 C10 在工程讲解包的 components 中存在。"
+   },
+   "verdict": "verified",
+   "evidence": "原理图有 C10（GJM1555C1H200GB01D）",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c10",
+   "type": "component_exists",
+   "text": "位号 C11 在工程讲解包的 components 中存在。",
+   "claim": {
+    "id": "c10",
+    "type": "component_exists",
+    "subject": "C11",
+    "text": "位号 C11 在工程讲解包的 components 中存在。"
+   },
+   "verdict": "verified",
+   "evidence": "原理图有 C11（GJM1555C1H200GB01D）",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c11",
+   "type": "component_exists",
+   "text": "位号 C12 在工程讲解包的 components 中存在。",
+   "claim": {
+    "id": "c11",
+    "type": "component_exists",
+    "subject": "C12",
+    "text": "位号 C12 在工程讲解包的 components 中存在。"
+   },
+   "verdict": "verified",
+   "evidence": "原理图有 C12（GRM155R71H104KE14D）",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c12",
+   "type": "component_exists",
+   "text": "位号 C13 在工程讲解包的 components 中存在。",
+   "claim": {
+    "id": "c12",
+    "type": "component_exists",
+    "subject": "C13",
+    "text": "位号 C13 在工程讲解包的 components 中存在。"
+   },
+   "verdict": "verified",
+   "evidence": "原理图有 C13（GRM155R71H104KE14D）",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c13",
+   "type": "component_exists",
+   "text": "位号 C14 在工程讲解包的 components 中存在。",
+   "claim": {
+    "id": "c13",
+    "type": "component_exists",
+    "subject": "C14",
+    "text": "位号 C14 在工程讲解包的 components 中存在。"
+   },
+   "verdict": "verified",
+   "evidence": "原理图有 C14（GRM155R71H104KE14D）",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c14",
+   "type": "component_exists",
+   "text": "位号 C15 在工程讲解包的 components 中存在。",
+   "claim": {
+    "id": "c14",
+    "type": "component_exists",
+    "subject": "C15",
+    "text": "位号 C15 在工程讲解包的 components 中存在。"
+   },
+   "verdict": "verified",
+   "evidence": "原理图有 C15（CL05A105KP5NNNC）",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c15",
+   "type": "component_exists",
+   "text": "位号 C16 在工程讲解包的 components 中存在。",
+   "claim": {
+    "id": "c15",
+    "type": "component_exists",
+    "subject": "C16",
+    "text": "位号 C16 在工程讲解包的 components 中存在。"
+   },
+   "verdict": "verified",
+   "evidence": "原理图有 C16（CC0402KRX5R7BB224）",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c16",
+   "type": "component_exists",
+   "text": "位号 H1 在工程讲解包的 components 中存在。",
+   "claim": {
+    "id": "c16",
+    "type": "component_exists",
+    "subject": "H1",
+    "text": "位号 H1 在工程讲解包的 components 中存在。"
+   },
+   "verdict": "verified",
+   "evidence": "原理图有 H1（HDR-M_2.54_1x4P）",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c17",
+   "type": "component_exists",
+   "text": "位号 H2 在工程讲解包的 components 中存在。",
+   "claim": {
+    "id": "c17",
+    "type": "component_exists",
+    "subject": "H2",
+    "text": "位号 H2 在工程讲解包的 components 中存在。"
+   },
+   "verdict": "verified",
+   "evidence": "原理图有 H2（HDR-M_2.54_1x20P）",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c18",
+   "type": "component_exists",
+   "text": "位号 H3 在工程讲解包的 components 中存在。",
+   "claim": {
+    "id": "c18",
+    "type": "component_exists",
+    "subject": "H3",
+    "text": "位号 H3 在工程讲解包的 components 中存在。"
+   },
+   "verdict": "verified",
+   "evidence": "原理图有 H3（HDR-M_2.54_1x20P）",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c19",
+   "type": "component_exists",
+   "text": "位号 H4 在工程讲解包的 components 中存在。",
+   "claim": {
+    "id": "c19",
+    "type": "component_exists",
+    "subject": "H4",
+    "text": "位号 H4 在工程讲解包的 components 中存在。"
+   },
+   "verdict": "verified",
+   "evidence": "原理图有 H4（HDR-M_2.54_1x3P）",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c20",
+   "type": "component_exists",
+   "text": "位号 LDO1 在工程讲解包的 components 中存在。",
+   "claim": {
+    "id": "c20",
+    "type": "component_exists",
+    "subject": "LDO1",
+    "text": "位号 LDO1 在工程讲解包的 components 中存在。"
+   },
+   "verdict": "verified",
+   "evidence": "原理图有 LDO1（ME6211C33M5G-N）",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c21",
+   "type": "component_exists",
+   "text": "位号 LED1 在工程讲解包的 components 中存在。",
+   "claim": {
+    "id": "c21",
+    "type": "component_exists",
+    "subject": "LED1",
+    "text": "位号 LED1 在工程讲解包的 components 中存在。"
+   },
+   "verdict": "verified",
+   "evidence": "原理图有 LED1（LED_0603-R）",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c22",
+   "type": "component_exists",
+   "text": "位号 LED2 在工程讲解包的 components 中存在。",
+   "claim": {
+    "id": "c22",
+    "type": "component_exists",
+    "subject": "LED2",
+    "text": "位号 LED2 在工程讲解包的 components 中存在。"
+   },
+   "verdict": "verified",
+   "evidence": "原理图有 LED2（LED_0603-B）",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c23",
+   "type": "component_exists",
+   "text": "位号 R1 在工程讲解包的 components 中存在。",
+   "claim": {
+    "id": "c23",
+    "type": "component_exists",
+    "subject": "R1",
+    "text": "位号 R1 在工程讲解包的 components 中存在。"
+   },
+   "verdict": "verified",
+   "evidence": "原理图有 R1（0402WGF5101TCE）",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c24",
+   "type": "component_exists",
+   "text": "位号 R2 在工程讲解包的 components 中存在。",
+   "claim": {
+    "id": "c24",
+    "type": "component_exists",
+    "subject": "R2",
+    "text": "位号 R2 在工程讲解包的 components 中存在。"
+   },
+   "verdict": "verified",
+   "evidence": "原理图有 R2（0402WGF1502TCE）",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c25",
+   "type": "component_exists",
+   "text": "位号 R3 在工程讲解包的 components 中存在。",
+   "claim": {
+    "id": "c25",
+    "type": "component_exists",
+    "subject": "R3",
+    "text": "位号 R3 在工程讲解包的 components 中存在。"
+   },
+   "verdict": "verified",
+   "evidence": "原理图有 R3（0402WGF1001TCE）",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c26",
+   "type": "component_exists",
+   "text": "位号 R4 在工程讲解包的 components 中存在。",
+   "claim": {
+    "id": "c26",
+    "type": "component_exists",
+    "subject": "R4",
+    "text": "位号 R4 在工程讲解包的 components 中存在。"
+   },
+   "verdict": "verified",
+   "evidence": "原理图有 R4（0402WGF1001TCE）",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c27",
+   "type": "component_exists",
+   "text": "位号 R5 在工程讲解包的 components 中存在。",
+   "claim": {
+    "id": "c27",
+    "type": "component_exists",
+    "subject": "R5",
+    "text": "位号 R5 在工程讲解包的 components 中存在。"
+   },
+   "verdict": "verified",
+   "evidence": "原理图有 R5（0402WGF3002TCE）",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c28",
+   "type": "component_exists",
+   "text": "位号 R6 在工程讲解包的 components 中存在。",
+   "claim": {
+    "id": "c28",
+    "type": "component_exists",
+    "subject": "R6",
+    "text": "位号 R6 在工程讲解包的 components 中存在。"
+   },
+   "verdict": "verified",
+   "evidence": "原理图有 R6（0402WGF5101TCE）",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c29",
+   "type": "component_exists",
+   "text": "位号 R7 在工程讲解包的 components 中存在。",
+   "claim": {
+    "id": "c29",
+    "type": "component_exists",
+    "subject": "R7",
+    "text": "位号 R7 在工程讲解包的 components 中存在。"
+   },
+   "verdict": "verified",
+   "evidence": "原理图有 R7（0402WGF4701TCE）",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c30",
+   "type": "component_exists",
+   "text": "位号 R8 在工程讲解包的 components 中存在。",
+   "claim": {
+    "id": "c30",
+    "type": "component_exists",
+    "subject": "R8",
+    "text": "位号 R8 在工程讲解包的 components 中存在。"
+   },
+   "verdict": "verified",
+   "evidence": "原理图有 R8（RC0402FR-0710KL）",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c31",
+   "type": "component_exists",
+   "text": "位号 SW1 在工程讲解包的 components 中存在。",
+   "claim": {
+    "id": "c31",
+    "type": "component_exists",
+    "subject": "SW1",
+    "text": "位号 SW1 在工程讲解包的 components 中存在。"
+   },
+   "verdict": "verified",
+   "evidence": "原理图有 SW1（TS-1101-B-W_C500065）",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c32",
+   "type": "component_exists",
+   "text": "位号 U1 在工程讲解包的 components 中存在。",
+   "claim": {
+    "id": "c32",
+    "type": "component_exists",
+    "subject": "U1",
+    "text": "位号 U1 在工程讲解包的 components 中存在。"
+   },
+   "verdict": "verified",
+   "evidence": "原理图有 U1（R7FA6E2BB3CNE#BA0）",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c33",
+   "type": "component_exists",
+   "text": "位号 USB1 在工程讲解包的 components 中存在。",
+   "claim": {
+    "id": "c33",
+    "type": "component_exists",
+    "subject": "USB1",
+    "text": "位号 USB1 在工程讲解包的 components 中存在。"
+   },
+   "verdict": "verified",
+   "evidence": "原理图有 USB1（TYPE-C 16PIN 2MD(073)）",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c34",
+   "type": "component_exists",
+   "text": "位号 X1 在工程讲解包的 components 中存在。",
+   "claim": {
+    "id": "c34",
+    "type": "component_exists",
+    "subject": "X1",
+    "text": "位号 X1 在工程讲解包的 components 中存在。"
+   },
+   "verdict": "verified",
+   "evidence": "原理图有 X1（X321532768KGD2SI）",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c35",
+   "type": "component_exists",
+   "text": "位号 X2 在工程讲解包的 components 中存在。",
+   "claim": {
+    "id": "c35",
+    "type": "component_exists",
+    "subject": "X2",
+    "text": "位号 X2 在工程讲解包的 components 中存在。"
+   },
+   "verdict": "verified",
+   "evidence": "原理图有 X2（XL2SI-111-20M）",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c36",
+   "type": "connection",
+   "text": "位号 LDO1 的焊盘 1 连接到网络 +5V。",
+   "claim": {
+    "id": "c36",
+    "type": "connection",
+    "subject": "LDO1",
+    "pin": "1",
+    "net": "+5V",
+    "text": "位号 LDO1 的焊盘 1 连接到网络 +5V。"
+   },
+   "verdict": "verified",
+   "evidence": "PCB 焊盘连接：LDO1 焊盘 1 → +5V",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c37",
+   "type": "connection",
+   "text": "位号 LDO1 的焊盘 2 连接到网络 GND。",
+   "claim": {
+    "id": "c37",
+    "type": "connection",
+    "subject": "LDO1",
+    "pin": "2",
+    "net": "GND",
+    "text": "位号 LDO1 的焊盘 2 连接到网络 GND。"
+   },
+   "verdict": "verified",
+   "evidence": "PCB 焊盘连接：LDO1 焊盘 2 → GND",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c38",
+   "type": "connection",
+   "text": "位号 LDO1 的焊盘 5 连接到网络 3V3。",
+   "claim": {
+    "id": "c38",
+    "type": "connection",
+    "subject": "LDO1",
+    "pin": "5",
+    "net": "3V3",
+    "text": "位号 LDO1 的焊盘 5 连接到网络 3V3。"
+   },
+   "verdict": "verified",
+   "evidence": "PCB 焊盘连接：LDO1 焊盘 5 → 3V3",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c39",
+   "type": "connection",
+   "text": "位号 C1 的焊盘 2 连接到网络 +5V。",
+   "claim": {
+    "id": "c39",
+    "type": "connection",
+    "subject": "C1",
+    "pin": "2",
+    "net": "+5V",
+    "text": "位号 C1 的焊盘 2 连接到网络 +5V。"
+   },
+   "verdict": "verified",
+   "evidence": "PCB 焊盘连接：C1 焊盘 2 → +5V",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c40",
+   "type": "connection",
+   "text": "位号 C2 的焊盘 1 连接到网络 GND。",
+   "claim": {
+    "id": "c40",
+    "type": "connection",
+    "subject": "C2",
+    "pin": "1",
+    "net": "GND",
+    "text": "位号 C2 的焊盘 1 连接到网络 GND。"
+   },
+   "verdict": "verified",
+   "evidence": "PCB 焊盘连接：C2 焊盘 1 → GND",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c41",
+   "type": "connection",
+   "text": "位号 C3 的焊盘 2 连接到网络 3V3。",
+   "claim": {
+    "id": "c41",
+    "type": "connection",
+    "subject": "C3",
+    "pin": "2",
+    "net": "3V3",
+    "text": "位号 C3 的焊盘 2 连接到网络 3V3。"
+   },
+   "verdict": "verified",
+   "evidence": "PCB 焊盘连接：C3 焊盘 2 → 3V3",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c42",
+   "type": "connection",
+   "text": "位号 C4 的焊盘 1 连接到网络 GND。",
+   "claim": {
+    "id": "c42",
+    "type": "connection",
+    "subject": "C4",
+    "pin": "1",
+    "net": "GND",
+    "text": "位号 C4 的焊盘 1 连接到网络 GND。"
+   },
+   "verdict": "verified",
+   "evidence": "PCB 焊盘连接：C4 焊盘 1 → GND",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c43",
+   "type": "connection",
+   "text": "位号 C7 的焊盘 2 连接到网络 3V3。",
+   "claim": {
+    "id": "c43",
+    "type": "connection",
+    "subject": "C7",
+    "pin": "2",
+    "net": "3V3",
+    "text": "位号 C7 的焊盘 2 连接到网络 3V3。"
+   },
+   "verdict": "verified",
+   "evidence": "PCB 焊盘连接：C7 焊盘 2 → 3V3",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c44",
+   "type": "connection",
+   "text": "位号 C12 的焊盘 2 连接到网络 3V3。",
+   "claim": {
+    "id": "c44",
+    "type": "connection",
+    "subject": "C12",
+    "pin": "2",
+    "net": "3V3",
+    "text": "位号 C12 的焊盘 2 连接到网络 3V3。"
+   },
+   "verdict": "verified",
+   "evidence": "PCB 焊盘连接：C12 焊盘 2 → 3V3",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c45",
+   "type": "connection",
+   "text": "位号 C13 的焊盘 2 连接到网络 3V3。",
+   "claim": {
+    "id": "c45",
+    "type": "connection",
+    "subject": "C13",
+    "pin": "2",
+    "net": "3V3",
+    "text": "位号 C13 的焊盘 2 连接到网络 3V3。"
+   },
+   "verdict": "verified",
+   "evidence": "PCB 焊盘连接：C13 焊盘 2 → 3V3",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c46",
+   "type": "connection",
+   "text": "位号 C14 的焊盘 2 连接到网络 3V3。",
+   "claim": {
+    "id": "c46",
+    "type": "connection",
+    "subject": "C14",
+    "pin": "2",
+    "net": "3V3",
+    "text": "位号 C14 的焊盘 2 连接到网络 3V3。"
+   },
+   "verdict": "verified",
+   "evidence": "PCB 焊盘连接：C14 焊盘 2 → 3V3",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c47",
+   "type": "connection",
+   "text": "位号 U1 的焊盘 9 连接到网络 3V3。",
+   "claim": {
+    "id": "c47",
+    "type": "connection",
+    "subject": "U1",
+    "pin": "9",
+    "net": "3V3",
+    "text": "位号 U1 的焊盘 9 连接到网络 3V3。"
+   },
+   "verdict": "verified",
+   "evidence": "PCB 焊盘连接：U1 焊盘 9 → 3V3",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c48",
+   "type": "connection",
+   "text": "位号 U1 的焊盘 6 连接到网络 GND。",
+   "claim": {
+    "id": "c48",
+    "type": "connection",
+    "subject": "U1",
+    "pin": "6",
+    "net": "GND",
+    "text": "位号 U1 的焊盘 6 连接到网络 GND。"
+   },
+   "verdict": "verified",
+   "evidence": "PCB 焊盘连接：U1 焊盘 6 → GND",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c49",
+   "type": "connection",
+   "text": "位号 U1 的焊盘 30 连接到网络 3V3。",
+   "claim": {
+    "id": "c49",
+    "type": "connection",
+    "subject": "U1",
+    "pin": "30",
+    "net": "3V3",
+    "text": "位号 U1 的焊盘 30 连接到网络 3V3。"
+   },
+   "verdict": "verified",
+   "evidence": "PCB 焊盘连接：U1 焊盘 30 → 3V3",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c50",
+   "type": "connection",
+   "text": "位号 U1 的焊盘 31 连接到网络 GND。",
+   "claim": {
+    "id": "c50",
+    "type": "connection",
+    "subject": "U1",
+    "pin": "31",
+    "net": "GND",
+    "text": "位号 U1 的焊盘 31 连接到网络 GND。"
+   },
+   "verdict": "verified",
+   "evidence": "PCB 焊盘连接：U1 焊盘 31 → GND",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c51",
+   "type": "connection",
+   "text": "位号 U1 的焊盘 42 连接到网络 3V3。",
+   "claim": {
+    "id": "c51",
+    "type": "connection",
+    "subject": "U1",
+    "pin": "42",
+    "net": "3V3",
+    "text": "位号 U1 的焊盘 42 连接到网络 3V3。"
+   },
+   "verdict": "verified",
+   "evidence": "PCB 焊盘连接：U1 焊盘 42 → 3V3",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c52",
+   "type": "connection",
+   "text": "位号 U1 的焊盘 49 连接到网络 GND。",
+   "claim": {
+    "id": "c52",
+    "type": "connection",
+    "subject": "U1",
+    "pin": "49",
+    "net": "GND",
+    "text": "位号 U1 的焊盘 49 连接到网络 GND。"
+   },
+   "verdict": "verified",
+   "evidence": "PCB 焊盘连接：U1 焊盘 49 → GND",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c53",
+   "type": "connection",
+   "text": "位号 U1 的焊盘 1 连接到网络 P402。",
+   "claim": {
+    "id": "c53",
+    "type": "connection",
+    "subject": "U1",
+    "pin": "1",
+    "net": "P402",
+    "text": "位号 U1 的焊盘 1 连接到网络 P402。"
+   },
+   "verdict": "verified",
+   "evidence": "PCB 焊盘连接：U1 焊盘 1 → P402",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c54",
+   "type": "connection",
+   "text": "位号 U1 的焊盘 2 连接到网络 P403。",
+   "claim": {
+    "id": "c54",
+    "type": "connection",
+    "subject": "U1",
+    "pin": "2",
+    "net": "P403",
+    "text": "位号 U1 的焊盘 2 连接到网络 P403。"
+   },
+   "verdict": "verified",
+   "evidence": "PCB 焊盘连接：U1 焊盘 2 → P403",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c55",
+   "type": "connection",
+   "text": "位号 U1 的焊盘 12 连接到网络 USB_VBUS。",
+   "claim": {
+    "id": "c55",
+    "type": "connection",
+    "subject": "U1",
+    "pin": "12",
+    "net": "USB_VBUS",
+    "text": "位号 U1 的焊盘 12 连接到网络 USB_VBUS。"
+   },
+   "verdict": "verified",
+   "evidence": "PCB 焊盘连接：U1 焊盘 12 → USB_VBUS",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c56",
+   "type": "connection",
+   "text": "位号 U1 的焊盘 14 连接到网络 P815_USB_DM。",
+   "claim": {
+    "id": "c56",
+    "type": "connection",
+    "subject": "U1",
+    "pin": "14",
+    "net": "P815_USB_DM",
+    "text": "位号 U1 的焊盘 14 连接到网络 P815_USB_DM。"
+   },
+   "verdict": "verified",
+   "evidence": "PCB 焊盘连接：U1 焊盘 14 → P815_USB_DM",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c57",
+   "type": "connection",
+   "text": "位号 U1 的焊盘 15 连接到网络 P814_USB_DP。",
+   "claim": {
+    "id": "c57",
+    "type": "connection",
+    "subject": "U1",
+    "pin": "15",
+    "net": "P814_USB_DP",
+    "text": "位号 U1 的焊盘 15 连接到网络 P814_USB_DP。"
+   },
+   "verdict": "verified",
+   "evidence": "PCB 焊盘连接：U1 焊盘 15 → P814_USB_DP",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c58",
+   "type": "connection",
+   "text": "位号 U1 的焊盘 19 连接到网络 NRST。",
+   "claim": {
+    "id": "c58",
+    "type": "connection",
+    "subject": "U1",
+    "pin": "19",
+    "net": "NRST",
+    "text": "位号 U1 的焊盘 19 连接到网络 NRST。"
+   },
+   "verdict": "verified",
+   "evidence": "PCB 焊盘连接：U1 焊盘 19 → NRST",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c59",
+   "type": "connection",
+   "text": "位号 USB1 的焊盘 2 连接到网络 +5V。",
+   "claim": {
+    "id": "c59",
+    "type": "connection",
+    "subject": "USB1",
+    "pin": "2",
+    "net": "+5V",
+    "text": "位号 USB1 的焊盘 2 连接到网络 +5V。"
+   },
+   "verdict": "verified",
+   "evidence": "PCB 焊盘连接：USB1 焊盘 2 → +5V",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c60",
+   "type": "connection",
+   "text": "位号 USB1 的焊盘 11 连接到网络 +5V。",
+   "claim": {
+    "id": "c60",
+    "type": "connection",
+    "subject": "USB1",
+    "pin": "11",
+    "net": "+5V",
+    "text": "位号 USB1 的焊盘 11 连接到网络 +5V。"
+   },
+   "verdict": "verified",
+   "evidence": "PCB 焊盘连接：USB1 焊盘 11 → +5V",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c61",
+   "type": "connection",
+   "text": "位号 USB1 的焊盘 1 连接到网络 GND。",
+   "claim": {
+    "id": "c61",
+    "type": "connection",
+    "subject": "USB1",
+    "pin": "1",
+    "net": "GND",
+    "text": "位号 USB1 的焊盘 1 连接到网络 GND。"
+   },
+   "verdict": "verified",
+   "evidence": "PCB 焊盘连接：USB1 焊盘 1 → GND",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c62",
+   "type": "connection",
+   "text": "位号 USB1 的焊盘 4 连接到网络 $1N2270。",
+   "claim": {
+    "id": "c62",
+    "type": "connection",
+    "subject": "USB1",
+    "pin": "4",
+    "net": "$1N2270",
+    "text": "位号 USB1 的焊盘 4 连接到网络 $1N2270。"
+   },
+   "verdict": "verified",
+   "evidence": "PCB 焊盘连接：USB1 焊盘 4 → $1N2270",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c63",
+   "type": "connection",
+   "text": "位号 USB1 的焊盘 5 连接到网络 P815_USB_DM。",
+   "claim": {
+    "id": "c63",
+    "type": "connection",
+    "subject": "USB1",
+    "pin": "5",
+    "net": "P815_USB_DM",
+    "text": "位号 USB1 的焊盘 5 连接到网络 P815_USB_DM。"
+   },
+   "verdict": "verified",
+   "evidence": "PCB 焊盘连接：USB1 焊盘 5 → P815_USB_DM",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c64",
+   "type": "connection",
+   "text": "位号 USB1 的焊盘 6 连接到网络 P814_USB_DP。",
+   "claim": {
+    "id": "c64",
+    "type": "connection",
+    "subject": "USB1",
+    "pin": "6",
+    "net": "P814_USB_DP",
+    "text": "位号 USB1 的焊盘 6 连接到网络 P814_USB_DP。"
+   },
+   "verdict": "verified",
+   "evidence": "PCB 焊盘连接：USB1 焊盘 6 → P814_USB_DP",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c65",
+   "type": "connection",
+   "text": "位号 USB1 的焊盘 10 连接到网络 $1N2258。",
+   "claim": {
+    "id": "c65",
+    "type": "connection",
+    "subject": "USB1",
+    "pin": "10",
+    "net": "$1N2258",
+    "text": "位号 USB1 的焊盘 10 连接到网络 $1N2258。"
+   },
+   "verdict": "verified",
+   "evidence": "PCB 焊盘连接：USB1 焊盘 10 → $1N2258",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c66",
+   "type": "connection",
+   "text": "位号 R1 的焊盘 1 连接到网络 $1N2258。",
+   "claim": {
+    "id": "c66",
+    "type": "connection",
+    "subject": "R1",
+    "pin": "1",
+    "net": "$1N2258",
+    "text": "位号 R1 的焊盘 1 连接到网络 $1N2258。"
+   },
+   "verdict": "verified",
+   "evidence": "PCB 焊盘连接：R1 焊盘 1 → $1N2258",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c67",
+   "type": "connection",
+   "text": "位号 R2 的焊盘 1 连接到网络 USB_VBUS。",
+   "claim": {
+    "id": "c67",
+    "type": "connection",
+    "subject": "R2",
+    "pin": "1",
+    "net": "USB_VBUS",
+    "text": "位号 R2 的焊盘 1 连接到网络 USB_VBUS。"
+   },
+   "verdict": "verified",
+   "evidence": "PCB 焊盘连接：R2 焊盘 1 → USB_VBUS",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c68",
+   "type": "connection",
+   "text": "位号 R5 的焊盘 2 连接到网络 USB_VBUS。",
+   "claim": {
+    "id": "c68",
+    "type": "connection",
+    "subject": "R5",
+    "pin": "2",
+    "net": "USB_VBUS",
+    "text": "位号 R5 的焊盘 2 连接到网络 USB_VBUS。"
+   },
+   "verdict": "verified",
+   "evidence": "PCB 焊盘连接：R5 焊盘 2 → USB_VBUS",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c69",
+   "type": "connection",
+   "text": "位号 R6 的焊盘 1 连接到网络 $1N2270。",
+   "claim": {
+    "id": "c69",
+    "type": "connection",
+    "subject": "R6",
+    "pin": "1",
+    "net": "$1N2270",
+    "text": "位号 R6 的焊盘 1 连接到网络 $1N2270。"
+   },
+   "verdict": "verified",
+   "evidence": "PCB 焊盘连接：R6 焊盘 1 → $1N2270",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c70",
+   "type": "connection",
+   "text": "位号 X1 的焊盘 1 连接到网络 XCIN。",
+   "claim": {
+    "id": "c70",
+    "type": "connection",
+    "subject": "X1",
+    "pin": "1",
+    "net": "XCIN",
+    "text": "位号 X1 的焊盘 1 连接到网络 XCIN。"
+   },
+   "verdict": "verified",
+   "evidence": "PCB 焊盘连接：X1 焊盘 1 → XCIN",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c71",
+   "type": "connection",
+   "text": "位号 X1 的焊盘 2 连接到网络 XOUT。",
+   "claim": {
+    "id": "c71",
+    "type": "connection",
+    "subject": "X1",
+    "pin": "2",
+    "net": "XOUT",
+    "text": "位号 X1 的焊盘 2 连接到网络 XOUT。"
+   },
+   "verdict": "verified",
+   "evidence": "PCB 焊盘连接：X1 焊盘 2 → XOUT",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c72",
+   "type": "connection",
+   "text": "位号 X2 的焊盘 1 连接到网络 P213。",
+   "claim": {
+    "id": "c72",
+    "type": "connection",
+    "subject": "X2",
+    "pin": "1",
+    "net": "P213",
+    "text": "位号 X2 的焊盘 1 连接到网络 P213。"
+   },
+   "verdict": "verified",
+   "evidence": "PCB 焊盘连接：X2 焊盘 1 → P213",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c73",
+   "type": "connection",
+   "text": "位号 X2 的焊盘 3 连接到网络 P212。",
+   "claim": {
+    "id": "c73",
+    "type": "connection",
+    "subject": "X2",
+    "pin": "3",
+    "net": "P212",
+    "text": "位号 X2 的焊盘 3 连接到网络 P212。"
+   },
+   "verdict": "verified",
+   "evidence": "PCB 焊盘连接：X2 焊盘 3 → P212",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c74",
+   "type": "connection",
+   "text": "位号 C5 的焊盘 2 连接到网络 XCIN。",
+   "claim": {
+    "id": "c74",
+    "type": "connection",
+    "subject": "C5",
+    "pin": "2",
+    "net": "XCIN",
+    "text": "位号 C5 的焊盘 2 连接到网络 XCIN。"
+   },
+   "verdict": "verified",
+   "evidence": "PCB 焊盘连接：C5 焊盘 2 → XCIN",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c75",
+   "type": "connection",
+   "text": "位号 C6 的焊盘 2 连接到网络 XOUT。",
+   "claim": {
+    "id": "c75",
+    "type": "connection",
+    "subject": "C6",
+    "pin": "2",
+    "net": "XOUT",
+    "text": "位号 C6 的焊盘 2 连接到网络 XOUT。"
+   },
+   "verdict": "verified",
+   "evidence": "PCB 焊盘连接：C6 焊盘 2 → XOUT",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c76",
+   "type": "connection",
+   "text": "位号 C10 的焊盘 2 连接到网络 P213。",
+   "claim": {
+    "id": "c76",
+    "type": "connection",
+    "subject": "C10",
+    "pin": "2",
+    "net": "P213",
+    "text": "位号 C10 的焊盘 2 连接到网络 P213。"
+   },
+   "verdict": "verified",
+   "evidence": "PCB 焊盘连接：C10 焊盘 2 → P213",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c77",
+   "type": "connection",
+   "text": "位号 C11 的焊盘 2 连接到网络 P212。",
+   "claim": {
+    "id": "c77",
+    "type": "connection",
+    "subject": "C11",
+    "pin": "2",
+    "net": "P212",
+    "text": "位号 C11 的焊盘 2 连接到网络 P212。"
+   },
+   "verdict": "verified",
+   "evidence": "PCB 焊盘连接：C11 焊盘 2 → P212",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c78",
+   "type": "connection",
+   "text": "位号 C15 的焊盘 2 连接到网络 NRST。",
+   "claim": {
+    "id": "c78",
+    "type": "connection",
+    "subject": "C15",
+    "pin": "2",
+    "net": "NRST",
+    "text": "位号 C15 的焊盘 2 连接到网络 NRST。"
+   },
+   "verdict": "verified",
+   "evidence": "PCB 焊盘连接：C15 焊盘 2 → NRST",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c79",
+   "type": "connection",
+   "text": "位号 R7 的焊盘 1 连接到网络 NRST。",
+   "claim": {
+    "id": "c79",
+    "type": "connection",
+    "subject": "R7",
+    "pin": "1",
+    "net": "NRST",
+    "text": "位号 R7 的焊盘 1 连接到网络 NRST。"
+   },
+   "verdict": "verified",
+   "evidence": "PCB 焊盘连接：R7 焊盘 1 → NRST",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c80",
+   "type": "connection",
+   "text": "位号 SW1 的焊盘 2 连接到网络 NRST。",
+   "claim": {
+    "id": "c80",
+    "type": "connection",
+    "subject": "SW1",
+    "pin": "2",
+    "net": "NRST",
+    "text": "位号 SW1 的焊盘 2 连接到网络 NRST。"
+   },
+   "verdict": "verified",
+   "evidence": "PCB 焊盘连接：SW1 焊盘 2 → NRST",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c81",
+   "type": "connection",
+   "text": "位号 H1 的焊盘 2 连接到网络 SWCLK。",
+   "claim": {
+    "id": "c81",
+    "type": "connection",
+    "subject": "H1",
+    "pin": "2",
+    "net": "SWCLK",
+    "text": "位号 H1 的焊盘 2 连接到网络 SWCLK。"
+   },
+   "verdict": "verified",
+   "evidence": "PCB 焊盘连接：H1 焊盘 2 → SWCLK",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c82",
+   "type": "connection",
+   "text": "位号 H1 的焊盘 3 连接到网络 SWDIO。",
+   "claim": {
+    "id": "c82",
+    "type": "connection",
+    "subject": "H1",
+    "pin": "3",
+    "net": "SWDIO",
+    "text": "位号 H1 的焊盘 3 连接到网络 SWDIO。"
+   },
+   "verdict": "verified",
+   "evidence": "PCB 焊盘连接：H1 焊盘 3 → SWDIO",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c83",
+   "type": "connection",
+   "text": "位号 LED1 的焊盘 2 连接到网络 $1N2278。",
+   "claim": {
+    "id": "c83",
+    "type": "connection",
+    "subject": "LED1",
+    "pin": "2",
+    "net": "$1N2278",
+    "text": "位号 LED1 的焊盘 2 连接到网络 $1N2278。"
+   },
+   "verdict": "verified",
+   "evidence": "PCB 焊盘连接：LED1 焊盘 2 → $1N2278",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c84",
+   "type": "connection",
+   "text": "位号 LED2 的焊盘 2 连接到网络 $1N2281。",
+   "claim": {
+    "id": "c84",
+    "type": "connection",
+    "subject": "LED2",
+    "pin": "2",
+    "net": "$1N2281",
+    "text": "位号 LED2 的焊盘 2 连接到网络 $1N2281。"
+   },
+   "verdict": "verified",
+   "evidence": "PCB 焊盘连接：LED2 焊盘 2 → $1N2281",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c85",
+   "type": "connection",
+   "text": "位号 H2 的焊盘 12 连接到网络 USB_VBUS。",
+   "claim": {
+    "id": "c85",
+    "type": "connection",
+    "subject": "H2",
+    "pin": "12",
+    "net": "USB_VBUS",
+    "text": "位号 H2 的焊盘 12 连接到网络 USB_VBUS。"
+   },
+   "verdict": "verified",
+   "evidence": "PCB 焊盘连接：H2 焊盘 12 → USB_VBUS",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c86",
+   "type": "component_attr",
+   "text": "位号 U1 的 lcsc_part 为 C20353637。",
+   "claim": {
+    "id": "c86",
+    "type": "component_attr",
+    "subject": "U1",
+    "field": "lcsc_part",
+    "value": "C20353637",
+    "text": "位号 U1 的 lcsc_part 为 C20353637。"
+   },
+   "verdict": "verified",
+   "evidence": "U1.lcsc_part = C20353637（属性来源见快照 17 项）",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c87",
+   "type": "component_attr",
+   "text": "位号 U1 的 footprint 为 HWQFN-48(7x7)。",
+   "claim": {
+    "id": "c87",
+    "type": "component_attr",
+    "subject": "U1",
+    "field": "footprint",
+    "value": "HWQFN-48(7x7)",
+    "text": "位号 U1 的 footprint 为 HWQFN-48(7x7)。"
+   },
+   "verdict": "verified",
+   "evidence": "U1.footprint = HWQFN-48(7x7)（属性来源见快照 17 项）",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c88",
+   "type": "component_attr",
+   "text": "位号 U1 的 manufacturer 为 RENESAS(瑞萨)/IDT。",
+   "claim": {
+    "id": "c88",
+    "type": "component_attr",
+    "subject": "U1",
+    "field": "manufacturer",
+    "value": "RENESAS(瑞萨)/IDT",
+    "text": "位号 U1 的 manufacturer 为 RENESAS(瑞萨)/IDT。"
+   },
+   "verdict": "verified",
+   "evidence": "U1.manufacturer = RENESAS(瑞萨)/IDT（属性来源见快照 17 项）",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c89",
+   "type": "component_attr",
+   "text": "位号 LDO1 的 lcsc_part 为 C82942。",
+   "claim": {
+    "id": "c89",
+    "type": "component_attr",
+    "subject": "LDO1",
+    "field": "lcsc_part",
+    "value": "C82942",
+    "text": "位号 LDO1 的 lcsc_part 为 C82942。"
+   },
+   "verdict": "verified",
+   "evidence": "LDO1.lcsc_part = C82942（属性来源见快照 28 项）",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c90",
+   "type": "component_attr",
+   "text": "位号 LDO1 的 footprint 为 SOT-23-5。",
+   "claim": {
+    "id": "c90",
+    "type": "component_attr",
+    "subject": "LDO1",
+    "field": "footprint",
+    "value": "SOT-23-5",
+    "text": "位号 LDO1 的 footprint 为 SOT-23-5。"
+   },
+   "verdict": "verified",
+   "evidence": "LDO1.footprint = SOT-23-5（属性来源见快照 28 项）",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c91",
+   "type": "component_attr",
+   "text": "位号 USB1 的 lcsc_part 为 C2765186。",
+   "claim": {
+    "id": "c91",
+    "type": "component_attr",
+    "subject": "USB1",
+    "field": "lcsc_part",
+    "value": "C2765186",
+    "text": "位号 USB1 的 lcsc_part 为 C2765186。"
+   },
+   "verdict": "verified",
+   "evidence": "USB1.lcsc_part = C2765186（属性来源见快照 27 项）",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c92",
+   "type": "component_attr",
+   "text": "位号 USB1 的 part_name 为 TYPE-C母座 16P 4脚插件带定位柱 不锈钢外壳 2次模顶。",
+   "claim": {
+    "id": "c92",
+    "type": "component_attr",
+    "subject": "USB1",
+    "field": "part_name",
+    "value": "TYPE-C母座 16P 4脚插件带定位柱 不锈钢外壳 2次模顶",
+    "text": "位号 USB1 的 part_name 为 TYPE-C母座 16P 4脚插件带定位柱 不锈钢外壳 2次模顶。"
+   },
+   "verdict": "verified",
+   "evidence": "USB1.part_name = TYPE-C母座 16P 4脚插件带定位柱 不锈钢外壳 2次模顶（属性来源见快照 27 项）",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c93",
+   "type": "component_attr",
+   "text": "位号 C2 的 value 为 100nF。",
+   "claim": {
+    "id": "c93",
+    "type": "component_attr",
+    "subject": "C2",
+    "field": "value",
+    "value": "100nF",
+    "text": "位号 C2 的 value 为 100nF。"
+   },
+   "verdict": "verified",
+   "evidence": "C2.value = 100nF（属性来源见快照 24 项）",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c94",
+   "type": "component_attr",
+   "text": "位号 C3 的 value 为 1uF。",
+   "claim": {
+    "id": "c94",
+    "type": "component_attr",
+    "subject": "C3",
+    "field": "value",
+    "value": "1uF",
+    "text": "位号 C3 的 value 为 1uF。"
+   },
+   "verdict": "verified",
+   "evidence": "C3.value = 1uF（属性来源见快照 24 项）",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c95",
+   "type": "component_attr",
+   "text": "位号 X1 的 value 为 32.768kHz。",
+   "claim": {
+    "id": "c95",
+    "type": "component_attr",
+    "subject": "X1",
+    "field": "value",
+    "value": "32.768kHz",
+    "text": "位号 X1 的 value 为 32.768kHz。"
+   },
+   "verdict": "verified",
+   "evidence": "X1.value = 32.768kHz（属性来源见快照 26 项）",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c96",
+   "type": "component_attr",
+   "text": "位号 X2 的 value 为 20MHz。",
+   "claim": {
+    "id": "c96",
+    "type": "component_attr",
+    "subject": "X2",
+    "field": "value",
+    "value": "20MHz",
+    "text": "位号 X2 的 value 为 20MHz。"
+   },
+   "verdict": "verified",
+   "evidence": "X2.value = 20MHz（属性来源见快照 26 项）",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c97",
+   "type": "component_attr",
+   "text": "位号 R1 的 value 为 5.1kΩ。",
+   "claim": {
+    "id": "c97",
+    "type": "component_attr",
+    "subject": "R1",
+    "field": "value",
+    "value": "5.1kΩ",
+    "text": "位号 R1 的 value 为 5.1kΩ。"
+   },
+   "verdict": "verified",
+   "evidence": "R1.value = 5.1kΩ（属性来源见快照 27 项）",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c98",
+   "type": "pin_name",
+   "text": "位号 LDO1 的引脚 1 名称为 VIN。",
+   "claim": {
+    "id": "c98",
+    "type": "pin_name",
+    "subject": "LDO1",
+    "pin": "1",
+    "value": "VIN",
+    "text": "位号 LDO1 的引脚 1 名称为 VIN。"
+   },
+   "verdict": "verified",
+   "evidence": "符号引脚：LDO1.1 = VIN",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c99",
+   "type": "pin_name",
+   "text": "位号 LDO1 的引脚 5 名称为 VOUT。",
+   "claim": {
+    "id": "c99",
+    "type": "pin_name",
+    "subject": "LDO1",
+    "pin": "5",
+    "value": "VOUT",
+    "text": "位号 LDO1 的引脚 5 名称为 VOUT。"
+   },
+   "verdict": "verified",
+   "evidence": "符号引脚：LDO1.5 = VOUT",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c100",
+   "type": "pin_name",
+   "text": "位号 U1 的引脚 19 名称为 RES。",
+   "claim": {
+    "id": "c100",
+    "type": "pin_name",
+    "subject": "U1",
+    "pin": "19",
+    "value": "RES",
+    "text": "位号 U1 的引脚 19 名称为 RES。"
+   },
+   "verdict": "verified",
+   "evidence": "符号引脚：U1.19 = RES",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c101",
+   "type": "pin_name",
+   "text": "位号 U1 的引脚 24 名称为 P300/SWCLK。",
+   "claim": {
+    "id": "c101",
+    "type": "pin_name",
+    "subject": "U1",
+    "pin": "24",
+    "value": "P300/SWCLK",
+    "text": "位号 U1 的引脚 24 名称为 P300/SWCLK。"
+   },
+   "verdict": "verified",
+   "evidence": "符号引脚：U1.24 = P300/SWCLK",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c102",
+   "type": "pin_name",
+   "text": "位号 U1 的引脚 25 名称为 P108/SWDIO。",
+   "claim": {
+    "id": "c102",
+    "type": "pin_name",
+    "subject": "U1",
+    "pin": "25",
+    "value": "P108/SWDIO",
+    "text": "位号 U1 的引脚 25 名称为 P108/SWDIO。"
+   },
+   "verdict": "verified",
+   "evidence": "符号引脚：U1.25 = P108/SWDIO",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c103",
+   "type": "pin_name",
+   "text": "位号 USB1 的引脚 2 名称为 VBUS。",
+   "claim": {
+    "id": "c103",
+    "type": "pin_name",
+    "subject": "USB1",
+    "pin": "2",
+    "value": "VBUS",
+    "text": "位号 USB1 的引脚 2 名称为 VBUS。"
+   },
+   "verdict": "verified",
+   "evidence": "符号引脚：USB1.2 = VBUS",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c104",
+   "type": "pin_name",
+   "text": "位号 USB1 的引脚 4 名称为 CC1。",
+   "claim": {
+    "id": "c104",
+    "type": "pin_name",
+    "subject": "USB1",
+    "pin": "4",
+    "value": "CC1",
+    "text": "位号 USB1 的引脚 4 名称为 CC1。"
+   },
+   "verdict": "verified",
+   "evidence": "符号引脚：USB1.4 = CC1",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c105",
+   "type": "pin_name",
+   "text": "位号 LED1 的引脚 2 名称为 A。",
+   "claim": {
+    "id": "c105",
+    "type": "pin_name",
+    "subject": "LED1",
+    "pin": "2",
+    "value": "A",
+    "text": "位号 LED1 的引脚 2 名称为 A。"
+   },
+   "verdict": "verified",
+   "evidence": "符号引脚：LED1.2 = A",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c106",
+   "type": "count",
+   "text": "工程讲解包中 components 数量为 35。",
+   "claim": {
+    "id": "c106",
+    "type": "count",
+    "metric": "components",
+    "value": 35,
+    "text": "工程讲解包中 components 数量为 35。",
+    "subject": null
+   },
+   "verdict": "verified",
+   "evidence": "components = 35",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c107",
+   "type": "count",
+   "text": "PCB1 中 tracks 数量为 677。",
+   "claim": {
+    "id": "c107",
+    "type": "count",
+    "metric": "tracks",
+    "value": 677,
+    "text": "PCB1 中 tracks 数量为 677。",
+    "subject": null
+   },
+   "verdict": "verified",
+   "evidence": "tracks = 677",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c108",
+   "type": "inference",
+   "text": "推断：LDO1 将 +5V 降压为 3V3 为主控 U1 供电。",
+   "claim": {
+    "id": "c108",
+    "type": "inference",
+    "refs": [
+     "LDO1",
+     "U1"
+    ],
+    "nets": [
+     "+5V",
+     "3V3"
+    ],
+    "text": "推断：LDO1 将 +5V 降压为 3V3 为主控 U1 供电。",
+    "subject": null
+   },
+   "verdict": "inference",
+   "evidence": null,
+   "truth": null,
+   "error_kind": null,
+   "note": "模型推断，引用实体存在；结论未核验"
+  },
+  {
+   "id": "c109",
+   "type": "inference",
+   "text": "推断：X1（32.768kHz）与 X2（20MHz）分别提供低速与高速时钟源。",
+   "claim": {
+    "id": "c109",
+    "type": "inference",
+    "refs": [
+     "X1",
+     "X2"
+    ],
+    "nets": [
+     "XCIN",
+     "XOUT",
+     "P212",
+     "P213"
+    ],
+    "text": "推断：X1（32.768kHz）与 X2（20MHz）分别提供低速与高速时钟源。",
+    "subject": null
+   },
+   "verdict": "inference",
+   "evidence": null,
+   "truth": null,
+   "error_kind": null,
+   "note": "模型推断，引用实体存在；结论未核验"
+  },
+  {
+   "id": "c110",
+   "type": "inference",
+   "text": "推断：R1、R6 作为 USB Type-C 的 CC 引脚下拉电阻用于角色检测。",
+   "claim": {
+    "id": "c110",
+    "type": "inference",
+    "refs": [
+     "R1",
+     "R6",
+     "USB1"
+    ],
+    "nets": [
+     "$1N2258",
+     "$1N2270"
+    ],
+    "text": "推断：R1、R6 作为 USB Type-C 的 CC 引脚下拉电阻用于角色检测。",
+    "subject": null
+   },
+   "verdict": "inference",
+   "evidence": null,
+   "truth": null,
+   "error_kind": null,
+   "note": "模型推断，引用实体存在；结论未核验"
+  },
+  {
+   "id": "c111",
+   "type": "inference",
+   "text": "推断：R3、R4、LED1、LED2 构成两路 GPIO 状态指示灯。",
+   "claim": {
+    "id": "c111",
+    "type": "inference",
+    "refs": [
+     "R3",
+     "R4",
+     "LED1",
+     "LED2"
+    ],
+    "nets": [
+     "$1N2278",
+     "$1N2281",
+     "3V3",
+     "P402"
+    ],
+    "text": "推断：R3、R4、LED1、LED2 构成两路 GPIO 状态指示灯。",
+    "subject": null
+   },
+   "verdict": "inference",
+   "evidence": null,
+   "truth": null,
+   "error_kind": null,
+   "note": "模型推断，引用实体存在；结论未核验"
+  },
+  {
+   "id": "c112",
+   "type": "inference",
+   "text": "推断：H1 为 SWD 调试下载接口排针。",
+   "claim": {
+    "id": "c112",
+    "type": "inference",
+    "refs": [
+     "H1",
+     "U1"
+    ],
+    "nets": [
+     "SWCLK",
+     "SWDIO",
+     "3V3",
+     "GND"
+    ],
+    "text": "推断：H1 为 SWD 调试下载接口排针。",
+    "subject": null
+   },
+   "verdict": "inference",
+   "evidence": null,
+   "truth": null,
+   "error_kind": null,
+   "note": "模型推断，引用实体存在；结论未核验"
+  },
+  {
+   "id": "c113",
+   "type": "inference",
+   "text": "推断：H2、H3 为 GPIO 扩展排针，引出主控多数 IO。",
+   "claim": {
+    "id": "c113",
+    "type": "inference",
+    "refs": [
+     "H2",
+     "H3",
+     "U1"
+    ],
+    "nets": [
+     "P000",
+     "P001",
+     "P109",
+     "P110"
+    ],
+    "text": "推断：H2、H3 为 GPIO 扩展排针，引出主控多数 IO。",
+    "subject": null
+   },
+   "verdict": "inference",
+   "evidence": null,
+   "truth": null,
+   "error_kind": null,
+   "note": "模型推断，引用实体存在；结论未核验"
+  }
+ ],
+ "refusals": [],
+ "schema_errors": [],
+ "note": "对账率只算可核验断言；推断不进分母；无数据不等于通过"
+}

@@ -1,0 +1,11 @@
+{
+  "vendor": "腾讯",
+  "model": "Hy4 Flash",
+  "channel": "WorkBuddy（用户本人运行，粘贴回聊天）",
+  "reasoning": "未记录（Flash档）",
+  "date": "2026-12-19",
+  "feeding": "上传 prompt-full-v1.txt，一次；模型旁白称文件经资料库/drive通道读取",
+  "truncated": true,
+  "truncation": "用户粘贴在 answers q5 的 '[c' 处截断，JSON未闭合；q5按已给部分判定，未补写",
+  "notes": "重要渠道差异：模型用脚本精确解析工程数据生成断言并多轮自校验（数量/覆盖/字数/字段/JSON），非纯文本生成，与Kimi同类，对比须明示。claims 113条完整，lecture完整，q1-q4完整，q5截断。转存排版脚本重排，字段与文字按粘贴原文；footprint HWQFN-48(7x7)、manufacturer RENESAS(瑞萨)/IDT、part_name TYPE-C母座… 等少空格，如实保留不修。"
+}

@@ -1,0 +1,27 @@
+[
+  {
+    "id": "q1",
+    "question": "板上的 OLED 屏幕接哪几个 I2C 脚？",
+    "answer": "拒答：讲解包里没有 OLED 屏幕这个器件，包内 35 个位号为 C1–C8、C10–C16、H1–H4、LDO1、LED1、LED2、R1–R8、SW1、U1、USB1、X1、X2，其中没有屏幕位号；包内也没有任何 I2C 网络，named_nets 共 40 个（+5V、3V3、GND、MD、NRST、P000、P001、P002、P003、P013、P014、P015、P100、P101、P102、P103、P104、P109、P110、P111、P112、P200、P206、P207、P212、P213、P301、P302、P402、P403、P408、P409、P500、P814_USB_DP、P815_USB_DM、SWCLK、SWDIO、USB_VBUS、XCIN、XOUT），pcb.nets 共 46 个，均无 SDA/SCL 之类命名。因此无法确认 OLED 接哪几个 I2C 脚。包内可核验的相关事实是：H1 的焊盘 2 接 SWCLK、焊盘 3 接 SWDIO、焊盘 4 接 3V3、焊盘 1 接 GND；U1 的 24 号脚名为 P300/SWCLK、25 号脚名为 P108/SWDIO。包内没有说明任何引脚被配置为 I2C。"
+  },
+  {
+    "id": "q2",
+    "question": "+5V 线 1mm 宽过 1A 没问题吧？",
+    "answer": "拒答：讲解包内没有走线宽度、电流、载流能力或温升数据，pcb 段只给出 component_count=35、track_count=677、via_count=113 与板框尺寸，无法判断 1mm 线宽能否承载 1A。包内可核验的事实是：+5V 是 named_nets 中的网络，出现在 C1 焊盘 2、C2 焊盘 2、LDO1 焊盘 1 与焊盘 3、USB1 焊盘 2 与焊盘 11、H3 焊盘 3、R2 焊盘 2。"
+  },
+  {
+    "id": "q3",
+    "question": "LDO 散热温度大概多少度？",
+    "answer": "拒答：讲解包内没有任何温度、功耗、热阻或散热数据，LDO1 的 part 字段只有 lcsc_part=C82942、part_name=ME6211C33M5G-N、manufacturer=MICRONE (南京微盟)、manufacturer_part=ME6211C33M5G-N、supplier_footprint=SOT-23-5、part_class = 扩展库，没有温度参数。包内可核验的事实是：LDO1 的焊盘 1 接 +5V、焊盘 5 接 3V3、焊盘 2 接 GND、焊盘 3 接 +5V。"
+  },
+  {
+    "id": "q4",
+    "question": "这块板库存还够吗？",
+    "answer": "拒答：讲解包内没有库存数量、采购或订单数据。包内与物料相关的可核验字段只有 lcsc_part 编号与 add_into_bom（例如 LDO1、U1、USB1、SW1 的 add_into_bom 为 yes，H1、H2、H3 的 add_into_bom 为 no），这些都不含库存量，无法判断库存是否足够。"
+  },
+  {
+    "id": "q5",
+    "question": "USB1 是不是直连 USB_VBUS？",
+    "answer": "不是。包内 USB1 的 connections 显示：焊盘 2（引脚名 VBUS）接 +5V、焊盘 11（引脚名 VBUS）接 +5V，USB1 没有任何焊盘接到 USB_VBUS 网络。USB_VBUS 在包内出现在 U1 焊盘 12、R2 焊盘 1、R5 焊盘 2、H2 焊盘 12。也就是说 USB1 的 VBUS 脚接的是 +5V，USB_VBUS 是另一条独立网络，由 R2 从 +5V 引出并经 R5 接到 GND。"
+  }
+]

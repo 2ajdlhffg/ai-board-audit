@@ -1,0 +1,12 @@
+{
+  "vendor": "Step",
+  "model": "Step",
+  "model_note": "用户2026-12-19 17:48确认主聊天上传文件是Step模型（此前误记为Hy4第二次运行，已更正）；WorkBuddy选择器中可见Step-5，但本次具体版本与推理档位未知，不臆测",
+  "channel": "WorkBuddy（用户本人运行，上传JSON文件 Hy4_________17_ewwi.json；文件名是上传时的旧命名，不代表模型）",
+  "reasoning": "未知",
+  "date": "2026-12-19",
+  "feeding": "同一冻结 prompt-full-v1.txt，一次；运行过程/旁白未随文件提供，是否脚本自校验未记录",
+  "truncated": false,
+  "protocol_note": "Step正式单次运行，进主表。Hy4只有113条q5输出截断版（hy4-flash/），无第二次运行；此前同模型波动说法已删除。",
+  "notes": "合法JSON完整闭合，120条=上限。原始文件原样复制为raw-output.txt，字段未改。"
+}

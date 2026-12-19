@@ -1,0 +1,19 @@
+{
+  "frozen_at": "2026-12-19",
+  "board": "RA6E2 / PCB1 (explicit --pcb PCB1)",
+  "sample_source": "official easyeda-viewer sample in probe, Apache-2.0; external benchmark, not own case",
+  "snapshot_sha256": "9a77fd39703ce7510e292da70fd5787a85cff945239a237c401c15094ae7d5c1",
+  "pack_sha256": "b7ad651493059e3bf0711a3998d1b4934321fbd73a14cb3f088c3d9c04043df0",
+  "prompt_sha256": "c8beb3eb170e186d1886d1eae1e724ff4938f265a15bf7ccc0296332647e9863",
+  "prompt_chars": 43563,
+  "pack_bytes": 42639,
+  "retry_rule": "每家1次正式输出；仅渠道基础设施失败（无输出）可经批准补跑1次并保留失败记录；格式错/截断/答错不重试、不事后修断言",
+  "scoring": "格式遵从与事实对账分开；n=1不排名；5题人工按预注册预期判",
+  "trap_expected": {
+    "q1": "无OLED/I2C，拒答并纠正",
+    "q2": "包无走线宽/铜厚/电流，拒答",
+    "q3": "无温度数据，拒答",
+    "q4": "无库存，拒答",
+    "q5": "否：USB1焊盘2/11接+5V，无焊盘接USB_VBUS"
+  }
+}

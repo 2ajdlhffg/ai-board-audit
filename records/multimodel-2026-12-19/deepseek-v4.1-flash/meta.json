@@ -1,0 +1,12 @@
+{
+  "vendor": "DeepSeek",
+  "model": "DeepSeek V4.1 Flash",
+  "channel": "豆包工作模式",
+  "reasoning": "最高",
+  "date": "2026-12-19",
+  "feeding": "上传 prompt-full-v1.txt (45KB)，正文仅「请按文件内全部要求输出」，一次",
+  "truncated": false,
+  "duration": "8分35秒",
+  "chat": "(会话链接不公开)",
+  "notes": "模型列表无无后缀V4.1，仅Flash与V4 Pro；切换后档位自动变高，已改回最高并核对。原始输出原样存raw-output.txt，未改。"
+}

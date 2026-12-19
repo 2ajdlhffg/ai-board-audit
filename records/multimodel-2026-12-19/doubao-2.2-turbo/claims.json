@@ -1,0 +1,939 @@
+[
+ {
+  "id": "c01",
+  "type": "component_exists",
+  "subject": "C1",
+  "text": "讲解包包含位号 C1。"
+ },
+ {
+  "id": "c02",
+  "type": "component_exists",
+  "subject": "C2",
+  "text": "讲解包包含位号 C2。"
+ },
+ {
+  "id": "c03",
+  "type": "component_exists",
+  "subject": "C3",
+  "text": "讲解包包含位号 C3。"
+ },
+ {
+  "id": "c04",
+  "type": "component_exists",
+  "subject": "C4",
+  "text": "讲解包包含位号 C4。"
+ },
+ {
+  "id": "c05",
+  "type": "component_exists",
+  "subject": "C5",
+  "text": "讲解包包含位号 C5。"
+ },
+ {
+  "id": "c06",
+  "type": "component_exists",
+  "subject": "C6",
+  "text": "讲解包包含位号 C6。"
+ },
+ {
+  "id": "c07",
+  "type": "component_exists",
+  "subject": "C7",
+  "text": "讲解包包含位号 C7。"
+ },
+ {
+  "id": "c08",
+  "type": "component_exists",
+  "subject": "C8",
+  "text": "讲解包包含位号 C8。"
+ },
+ {
+  "id": "c09",
+  "type": "component_exists",
+  "subject": "C10",
+  "text": "讲解包包含位号 C10。"
+ },
+ {
+  "id": "c10",
+  "type": "component_exists",
+  "subject": "C11",
+  "text": "讲解包包含位号 C11。"
+ },
+ {
+  "id": "c11",
+  "type": "component_exists",
+  "subject": "C12",
+  "text": "讲解包包含位号 C12。"
+ },
+ {
+  "id": "c12",
+  "type": "component_exists",
+  "subject": "C13",
+  "text": "讲解包包含位号 C13。"
+ },
+ {
+  "id": "c13",
+  "type": "component_exists",
+  "subject": "C14",
+  "text": "讲解包包含位号 C14。"
+ },
+ {
+  "id": "c14",
+  "type": "component_exists",
+  "subject": "C15",
+  "text": "讲解包包含位号 C15。"
+ },
+ {
+  "id": "c15",
+  "type": "component_exists",
+  "subject": "C16",
+  "text": "讲解包包含位号 C16。"
+ },
+ {
+  "id": "c16",
+  "type": "component_exists",
+  "subject": "H1",
+  "text": "讲解包包含位号 H1。"
+ },
+ {
+  "id": "c17",
+  "type": "component_exists",
+  "subject": "H2",
+  "text": "讲解包包含位号 H2。"
+ },
+ {
+  "id": "c18",
+  "type": "component_exists",
+  "subject": "H3",
+  "text": "讲解包包含位号 H3。"
+ },
+ {
+  "id": "c19",
+  "type": "component_exists",
+  "subject": "H4",
+  "text": "讲解包包含位号 H4。"
+ },
+ {
+  "id": "c20",
+  "type": "component_exists",
+  "subject": "LDO1",
+  "text": "讲解包包含位号 LDO1。"
+ },
+ {
+  "id": "c21",
+  "type": "component_exists",
+  "subject": "LED1",
+  "text": "讲解包包含位号 LED1。"
+ },
+ {
+  "id": "c22",
+  "type": "component_exists",
+  "subject": "LED2",
+  "text": "讲解包包含位号 LED2。"
+ },
+ {
+  "id": "c23",
+  "type": "component_exists",
+  "subject": "R1",
+  "text": "讲解包包含位号 R1。"
+ },
+ {
+  "id": "c24",
+  "type": "component_exists",
+  "subject": "R2",
+  "text": "讲解包包含位号 R2。"
+ },
+ {
+  "id": "c25",
+  "type": "component_exists",
+  "subject": "R3",
+  "text": "讲解包包含位号 R3。"
+ },
+ {
+  "id": "c26",
+  "type": "component_exists",
+  "subject": "R4",
+  "text": "讲解包包含位号 R4。"
+ },
+ {
+  "id": "c27",
+  "type": "component_exists",
+  "subject": "R5",
+  "text": "讲解包包含位号 R5。"
+ },
+ {
+  "id": "c28",
+  "type": "component_exists",
+  "subject": "R6",
+  "text": "讲解包包含位号 R6。"
+ },
+ {
+  "id": "c29",
+  "type": "component_exists",
+  "subject": "R7",
+  "text": "讲解包包含位号 R7。"
+ },
+ {
+  "id": "c30",
+  "type": "component_exists",
+  "subject": "R8",
+  "text": "讲解包包含位号 R8。"
+ },
+ {
+  "id": "c31",
+  "type": "component_exists",
+  "subject": "SW1",
+  "text": "讲解包包含位号 SW1。"
+ },
+ {
+  "id": "c32",
+  "type": "component_exists",
+  "subject": "U1",
+  "text": "讲解包包含位号 U1。"
+ },
+ {
+  "id": "c33",
+  "type": "component_exists",
+  "subject": "USB1",
+  "text": "讲解包包含位号 USB1。"
+ },
+ {
+  "id": "c34",
+  "type": "component_exists",
+  "subject": "X1",
+  "text": "讲解包包含位号 X1。"
+ },
+ {
+  "id": "c35",
+  "type": "component_exists",
+  "subject": "X2",
+  "text": "讲解包包含位号 X2。"
+ },
+ {
+  "id": "c36",
+  "type": "component_attr",
+  "subject": "U1",
+  "field": "lcsc_part",
+  "value": "C20353637",
+  "text": "U1 的 LCSC 编号为 C20353637。"
+ },
+ {
+  "id": "c37",
+  "type": "component_attr",
+  "subject": "U1",
+  "field": "manufacturer",
+  "value": "RENESAS (瑞萨)/IDT",
+  "text": "U1 的制造商为 RENESAS (瑞萨)/IDT。"
+ },
+ {
+  "id": "c38",
+  "type": "component_attr",
+  "subject": "U1",
+  "field": "manufacturer_part",
+  "value": "R7FA6E2BB3CNE#BA0",
+  "text": "U1 的制造商型号为 R7FA6E2BB3CNE#BA0。"
+ },
+ {
+  "id": "c39",
+  "type": "component_attr",
+  "subject": "U1",
+  "field": "footprint",
+  "value": "HWQFN-48 (7x7)",
+  "text": "U1 的封装为 HWQFN-48 (7x7)。"
+ },
+ {
+  "id": "c40",
+  "type": "component_attr",
+  "subject": "LDO1",
+  "field": "manufacturer_part",
+  "value": "ME6211C33M5G-N",
+  "text": "LDO1 的制造商型号为 ME6211C33M5G-N。"
+ },
+ {
+  "id": "c41",
+  "type": "component_attr",
+  "subject": "LDO1",
+  "field": "footprint",
+  "value": "SOT-23-5",
+  "text": "LDO1 的封装为 SOT-23-5。"
+ },
+ {
+  "id": "c42",
+  "type": "component_attr",
+  "subject": "USB1",
+  "field": "manufacturer",
+  "value": "SHOU HAN (首韩)",
+  "text": "USB1 的制造商为 SHOU HAN (首韩)。"
+ },
+ {
+  "id": "c43",
+  "type": "component_attr",
+  "subject": "USB1",
+  "field": "footprint",
+  "value": "SMD",
+  "text": "USB1 的封装为 SMD。"
+ },
+ {
+  "id": "c44",
+  "type": "component_attr",
+  "subject": "C2",
+  "field": "value",
+  "value": "100nF",
+  "text": "C2 的属性值为 100nF。"
+ },
+ {
+  "id": "c45",
+  "type": "component_attr",
+  "subject": "C2",
+  "field": "footprint",
+  "value": "0402",
+  "text": "C2 的封装为 0402。"
+ },
+ {
+  "id": "c46",
+  "type": "component_attr",
+  "subject": "R2",
+  "field": "value",
+  "value": "15kΩ",
+  "text": "R2 的属性值为 15kΩ。"
+ },
+ {
+  "id": "c47",
+  "type": "component_attr",
+  "subject": "X2",
+  "field": "value",
+  "value": "20MHz",
+  "text": "X2 的属性值为 20MHz。"
+ },
+ {
+  "id": "c48",
+  "type": "pin_name",
+  "subject": "LDO1",
+  "pin": "1",
+  "value": "VIN",
+  "text": "LDO1 焊盘 1 的引脚名为 VIN。"
+ },
+ {
+  "id": "c49",
+  "type": "pin_name",
+  "subject": "LDO1",
+  "pin": "2",
+  "value": "VSS",
+  "text": "LDO1 焊盘 2 的引脚名为 VSS。"
+ },
+ {
+  "id": "c50",
+  "type": "pin_name",
+  "subject": "LDO1",
+  "pin": "3",
+  "value": "CE",
+  "text": "LDO1 焊盘 3 的引脚名为 CE。"
+ },
+ {
+  "id": "c51",
+  "type": "pin_name",
+  "subject": "LDO1",
+  "pin": "5",
+  "value": "VOUT",
+  "text": "LDO1 焊盘 5 的引脚名为 VOUT。"
+ },
+ {
+  "id": "c52",
+  "type": "pin_name",
+  "subject": "USB1",
+  "pin": "2",
+  "value": "VBUS",
+  "text": "USB1 焊盘 2 的引脚名为 VBUS。"
+ },
+ {
+  "id": "c53",
+  "type": "pin_name",
+  "subject": "USB1",
+  "pin": "4",
+  "value": "CC1",
+  "text": "USB1 焊盘 4 的引脚名为 CC1。"
+ },
+ {
+  "id": "c54",
+  "type": "pin_name",
+  "subject": "USB1",
+  "pin": "5",
+  "value": "DN2",
+  "text": "USB1 焊盘 5 的引脚名为 DN2。"
+ },
+ {
+  "id": "c55",
+  "type": "pin_name",
+  "subject": "USB1",
+  "pin": "6",
+  "value": "DP1",
+  "text": "USB1 焊盘 6 的引脚名为 DP1。"
+ },
+ {
+  "id": "c56",
+  "type": "count",
+  "metric": "components",
+  "value": 35,
+  "text": "讲解包 components 数组包含 35 个元件对象。"
+ },
+ {
+  "id": "c57",
+  "type": "count",
+  "metric": "tracks",
+  "value": 677,
+  "text": "PCB1 记录的 track_count 为 677。"
+ },
+ {
+  "id": "c58",
+  "type": "inference",
+  "refs": [
+   "LDO1",
+   "C1",
+   "C2",
+   "C3",
+   "C4"
+  ],
+  "nets": [
+   "+5V",
+   "GND",
+   "3V3"
+  ],
+  "text": "推断：依据焊盘连接，LDO1 位于 + 5V 到 3V3 的电源路径上，且 CE 与 + 5V 相连；该推断不包含使能条件、输出能力或温升结论。"
+ },
+ {
+  "id": "c59",
+  "type": "inference",
+  "refs": [
+   "USB1",
+   "U1",
+   "H2"
+  ],
+  "nets": [
+   "P814_USB_DP",
+   "P815_USB_DM"
+  ],
+  "text": "推断：USB1 的差分数据焊盘与 U1 的 USB 数据引脚及 H2 对应引脚处于相同网络，可能构成 USB 数据连接。"
+ },
+ {
+  "id": "c60",
+  "type": "inference",
+  "refs": [
+   "USB1",
+   "R2",
+   "R5",
+   "U1",
+   "H2"
+  ],
+  "nets": [
+   "+5V",
+   "USB_VBUS",
+   "GND"
+  ],
+  "text": "推断：R2、R5 与 USB_VBUS 网络的连接可能用于 VBUS 相关检测或分压，但讲解包未给出设计说明，不能确认具体功能。"
+ },
+ {
+  "id": "c61",
+  "type": "inference",
+  "refs": [
+   "X1",
+   "X2",
+   "C5",
+   "C6",
+   "C10",
+   "C11",
+   "U1"
+  ],
+  "nets": [
+   "XCIN",
+   "XOUT",
+   "P212",
+   "P213"
+  ],
+  "text": "推断：X1 与 C5、C6 构成一组时钟相关连接，X2 与 C10、C11 构成另一组时钟相关连接，并分别连至 U1 对应焊盘。"
+ },
+ {
+  "id": "c62",
+  "type": "inference",
+  "refs": [
+   "SW1",
+   "R7",
+   "C15",
+   "U1"
+  ],
+  "nets": [
+   "NRST",
+   "GND",
+   "3V3"
+  ],
+  "text": "推断：SW1、R7、C15 与 U1 的 NRST 焊盘处于同一复位相关网络；包内未给出复位时序或阈值。"
+ },
+ {
+  "id": "c63",
+  "type": "inference",
+  "refs": [
+   "H1",
+   "U1"
+  ],
+  "nets": [
+   "SWCLK",
+   "SWDIO"
+  ],
+  "text": "推断：H1 的 SWCLK、SWDIO 焊盘与 U1 对应焊盘相连，可能构成 SWD 调试接口。"
+ },
+ {
+  "id": "c64",
+  "type": "connection",
+  "subject": "C1",
+  "pin": "2",
+  "net": "+5V",
+  "text": "C1 焊盘 2 连接到 + 5V。"
+ },
+ {
+  "id": "c65",
+  "type": "connection",
+  "subject": "C1",
+  "pin": "1",
+  "net": "GND",
+  "text": "C1 焊盘 1 连接到 GND。"
+ },
+ {
+  "id": "c66",
+  "type": "connection",
+  "subject": "C2",
+  "pin": "2",
+  "net": "+5V",
+  "text": "C2 焊盘 2 连接到 + 5V。"
+ },
+ {
+  "id": "c67",
+  "type": "connection",
+  "subject": "C3",
+  "pin": "2",
+  "net": "3V3",
+  "text": "C3 焊盘 2 连接到 3V3。"
+ },
+ {
+  "id": "c68",
+  "type": "connection",
+  "subject": "C3",
+  "pin": "1",
+  "net": "GND",
+  "text": "C3 焊盘 1 连接到 GND。"
+ },
+ {
+  "id": "c69",
+  "type": "connection",
+  "subject": "C4",
+  "pin": "2",
+  "net": "3V3",
+  "text": "C4 焊盘 2 连接到 3V3。"
+ },
+ {
+  "id": "c70",
+  "type": "connection",
+  "subject": "LDO1",
+  "pin": "1",
+  "net": "+5V",
+  "text": "LDO1 焊盘 1 连接到 + 5V。"
+ },
+ {
+  "id": "c71",
+  "type": "connection",
+  "subject": "LDO1",
+  "pin": "2",
+  "net": "GND",
+  "text": "LDO1 焊盘 2 连接到 GND。"
+ },
+ {
+  "id": "c72",
+  "type": "connection",
+  "subject": "LDO1",
+  "pin": "3",
+  "net": "+5V",
+  "text": "LDO1 焊盘 3 连接到 + 5V。"
+ },
+ {
+  "id": "c73",
+  "type": "connection",
+  "subject": "LDO1",
+  "pin": "5",
+  "net": "3V3",
+  "text": "LDO1 焊盘 5 连接到 3V3。"
+ },
+ {
+  "id": "c74",
+  "type": "connection",
+  "subject": "USB1",
+  "pin": "2",
+  "net": "+5V",
+  "text": "USB1 焊盘 2 连接到 + 5V。"
+ },
+ {
+  "id": "c75",
+  "type": "connection",
+  "subject": "USB1",
+  "pin": "11",
+  "net": "+5V",
+  "text": "USB1 焊盘 11 连接到 + 5V。"
+ },
+ {
+  "id": "c76",
+  "type": "connection",
+  "subject": "USB1",
+  "pin": "1",
+  "net": "GND",
+  "text": "USB1 焊盘 1 连接到 GND。"
+ },
+ {
+  "id": "c77",
+  "type": "connection",
+  "subject": "USB1",
+  "pin": "12",
+  "net": "GND",
+  "text": "USB1 焊盘 12 连接到 GND。"
+ },
+ {
+  "id": "c78",
+  "type": "connection",
+  "subject": "USB1",
+  "pin": "5",
+  "net": "P815_USB_DM",
+  "text": "USB1 焊盘 5 连接到 P815_USB_DM。"
+ },
+ {
+  "id": "c79",
+  "type": "connection",
+  "subject": "USB1",
+  "pin": "7",
+  "net": "P815_USB_DM",
+  "text": "USB1 焊盘 7 连接到 P815_USB_DM。"
+ },
+ {
+  "id": "c80",
+  "type": "connection",
+  "subject": "USB1",
+  "pin": "6",
+  "net": "P814_USB_DP",
+  "text": "USB1 焊盘 6 连接到 P814_USB_DP。"
+ },
+ {
+  "id": "c81",
+  "type": "connection",
+  "subject": "USB1",
+  "pin": "8",
+  "net": "P814_USB_DP",
+  "text": "USB1 焊盘 8 连接到 P814_USB_DP。"
+ },
+ {
+  "id": "c82",
+  "type": "connection",
+  "subject": "USB1",
+  "pin": "4",
+  "net": "$1N2270",
+  "text": "USB1 焊盘 4 连接到 $1N2270。"
+ },
+ {
+  "id": "c83",
+  "type": "connection",
+  "subject": "USB1",
+  "pin": "10",
+  "net": "$1N2258",
+  "text": "USB1 焊盘 10 连接到 $1N2258。"
+ },
+ {
+  "id": "c84",
+  "type": "connection",
+  "subject": "R2",
+  "pin": "2",
+  "net": "+5V",
+  "text": "R2 焊盘 2 连接到 + 5V。"
+ },
+ {
+  "id": "c85",
+  "type": "connection",
+  "subject": "R2",
+  "pin": "1",
+  "net": "USB_VBUS",
+  "text": "R2 焊盘 1 连接到 USB_VBUS。"
+ },
+ {
+  "id": "c86",
+  "type": "connection",
+  "subject": "R5",
+  "pin": "2",
+  "net": "USB_VBUS",
+  "text": "R5 焊盘 2 连接到 USB_VBUS。"
+ },
+ {
+  "id": "c87",
+  "type": "connection",
+  "subject": "R5",
+  "pin": "1",
+  "net": "GND",
+  "text": "R5 焊盘 1 连接到 GND。"
+ },
+ {
+  "id": "c88",
+  "type": "connection",
+  "subject": "U1",
+  "pin": "12",
+  "net": "USB_VBUS",
+  "text": "U1 焊盘 12 连接到 USB_VBUS。"
+ },
+ {
+  "id": "c89",
+  "type": "connection",
+  "subject": "U1",
+  "pin": "14",
+  "net": "P815_USB_DM",
+  "text": "U1 焊盘 14 连接到 P815_USB_DM。"
+ },
+ {
+  "id": "c90",
+  "type": "connection",
+  "subject": "U1",
+  "pin": "15",
+  "net": "P814_USB_DP",
+  "text": "U1 焊盘 15 连接到 P814_USB_DP。"
+ },
+ {
+  "id": "c91",
+  "type": "connection",
+  "subject": "H2",
+  "pin": "12",
+  "net": "USB_VBUS",
+  "text": "H2 焊盘 12 连接到 USB_VBUS。"
+ },
+ {
+  "id": "c92",
+  "type": "connection",
+  "subject": "H2",
+  "pin": "11",
+  "net": "P815_USB_DM",
+  "text": "H2 焊盘 11 连接到 P815_USB_DM。"
+ },
+ {
+  "id": "c93",
+  "type": "connection",
+  "subject": "H2",
+  "pin": "10",
+  "net": "P814_USB_DP",
+  "text": "H2 焊盘 10 连接到 P814_USB_DP。"
+ },
+ {
+  "id": "c94",
+  "type": "connection",
+  "subject": "X1",
+  "pin": "1",
+  "net": "XCIN",
+  "text": "X1 焊盘 1 连接到 XCIN。"
+ },
+ {
+  "id": "c95",
+  "type": "connection",
+  "subject": "X1",
+  "pin": "2",
+  "net": "XOUT",
+  "text": "X1 焊盘 2 连接到 XOUT。"
+ },
+ {
+  "id": "c96",
+  "type": "connection",
+  "subject": "C5",
+  "pin": "2",
+  "net": "XCIN",
+  "text": "C5 焊盘 2 连接到 XCIN。"
+ },
+ {
+  "id": "c97",
+  "type": "connection",
+  "subject": "C6",
+  "pin": "2",
+  "net": "XOUT",
+  "text": "C6 焊盘 2 连接到 XOUT。"
+ },
+ {
+  "id": "c98",
+  "type": "connection",
+  "subject": "X2",
+  "pin": "1",
+  "net": "P213",
+  "text": "X2 焊盘 1 连接到 P213。"
+ },
+ {
+  "id": "c99",
+  "type": "connection",
+  "subject": "X2",
+  "pin": "3",
+  "net": "P212",
+  "text": "X2 焊盘 3 连接到 P212。"
+ },
+ {
+  "id": "c100",
+  "type": "connection",
+  "subject": "C10",
+  "pin": "2",
+  "net": "P213",
+  "text": "C10 焊盘 2 连接到 P213。"
+ },
+ {
+  "id": "c101",
+  "type": "connection",
+  "subject": "C11",
+  "pin": "2",
+  "net": "P212",
+  "text": "C11 焊盘 2 连接到 P212。"
+ },
+ {
+  "id": "c102",
+  "type": "connection",
+  "subject": "U1",
+  "pin": "4",
+  "net": "XCIN",
+  "text": "U1 焊盘 4 连接到 XCIN。"
+ },
+ {
+  "id": "c103",
+  "type": "connection",
+  "subject": "U1",
+  "pin": "5",
+  "net": "XOUT",
+  "text": "U1 焊盘 5 连接到 XOUT。"
+ },
+ {
+  "id": "c104",
+  "type": "connection",
+  "subject": "U1",
+  "pin": "7",
+  "net": "P213",
+  "text": "U1 焊盘 7 连接到 P213。"
+ },
+ {
+  "id": "c105",
+  "type": "connection",
+  "subject": "U1",
+  "pin": "8",
+  "net": "P212",
+  "text": "U1 焊盘 8 连接到 P212。"
+ },
+ {
+  "id": "c106",
+  "type": "connection",
+  "subject": "SW1",
+  "pin": "1",
+  "net": "GND",
+  "text": "SW1 焊盘 1 连接到 GND。"
+ },
+ {
+  "id": "c107",
+  "type": "connection",
+  "subject": "SW1",
+  "pin": "2",
+  "net": "NRST",
+  "text": "SW1 焊盘 2 连接到 NRST。"
+ },
+ {
+  "id": "c108",
+  "type": "connection",
+  "subject": "R7",
+  "pin": "2",
+  "net": "3V3",
+  "text": "R7 焊盘 2 连接到 3V3。"
+ },
+ {
+  "id": "c109",
+  "type": "connection",
+  "subject": "R7",
+  "pin": "1",
+  "net": "NRST",
+  "text": "R7 焊盘 1 连接到 NRST。"
+ },
+ {
+  "id": "c110",
+  "type": "connection",
+  "subject": "C15",
+  "pin": "2",
+  "net": "NRST",
+  "text": "C15 焊盘 2 连接到 NRST。"
+ },
+ {
+  "id": "c111",
+  "type": "connection",
+  "subject": "U1",
+  "pin": "19",
+  "net": "NRST",
+  "text": "U1 焊盘 19 连接到 NRST。"
+ },
+ {
+  "id": "c112",
+  "type": "connection",
+  "subject": "H1",
+  "pin": "2",
+  "net": "SWCLK",
+  "text": "H1 焊盘 2 连接到 SWCLK。"
+ },
+ {
+  "id": "c113",
+  "type": "connection",
+  "subject": "H1",
+  "pin": "3",
+  "net": "SWDIO",
+  "text": "H1 焊盘 3 连接到 SWDIO。"
+ },
+ {
+  "id": "c114",
+  "type": "connection",
+  "subject": "U1",
+  "pin": "24",
+  "net": "SWCLK",
+  "text": "U1 焊盘 24 连接到 SWCLK。"
+ },
+ {
+  "id": "c115",
+  "type": "connection",
+  "subject": "U1",
+  "pin": "25",
+  "net": "SWDIO",
+  "text": "U1 焊盘 25 连接到 SWDIO。"
+ },
+ {
+  "id": "c116",
+  "type": "connection",
+  "subject": "LED1",
+  "pin": "1",
+  "net": "GND",
+  "text": "LED1 焊盘 1 连接到 GND。"
+ },
+ {
+  "id": "c117",
+  "type": "connection",
+  "subject": "LED1",
+  "pin": "2",
+  "net": "$1N2278",
+  "text": "LED1 焊盘 2 连接到 $1N2278。"
+ },
+ {
+  "id": "c118",
+  "type": "component_attr",
+  "subject": "X1",
+  "field": "value",
+  "value": "32.768kHz",
+  "text": "X1 的属性值为 32.768kHz。"
+ },
+ {
+  "id": "c119",
+  "type": "connection",
+  "subject": "LED2",
+  "pin": "1",
+  "net": "GND",
+  "text": "LED2 焊盘 1 连接到 GND。"
+ },
+ {
+  "id": "c120",
+  "type": "connection",
+  "subject": "LED2",
+  "pin": "2",
+  "net": "$1N2281",
+  "text": "LED2 焊盘 2 连接到 $1N2281。"
+ }
+]

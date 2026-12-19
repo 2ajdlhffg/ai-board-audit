@@ -1,0 +1,2240 @@
+{
+ "claim_schema_version": 1,
+ "model": {
+  "vendor": "Step",
+  "name": "Step",
+  "version": "WorkBuddy, 2026-12-19, 用户本人运行, 具体版本/档位未知"
+ },
+ "metrics": {
+  "claims_total": 120,
+  "verified": 114,
+  "refuted": 0,
+  "unverifiable": 0,
+  "inference": 6,
+  "reconciliation_rate": 1.0,
+  "fabricated": 0,
+  "wrong_connections": 0,
+  "wrong_other": 0,
+  "should_have_refused": 0,
+  "inference_share": 0.05,
+  "component_coverage": 1.0,
+  "components_mentioned": 35,
+  "components_total": 35,
+  "refusals": 0,
+  "connection_claims": 85
+ },
+ "results": [
+  {
+   "id": "c01",
+   "type": "connection",
+   "text": "C1 焊盘 2 连接网络 +5V。",
+   "claim": {
+    "id": "c01",
+    "type": "connection",
+    "subject": "C1",
+    "pin": "2",
+    "net": "+5V",
+    "text": "C1 焊盘 2 连接网络 +5V。"
+   },
+   "verdict": "verified",
+   "evidence": "PCB 焊盘连接：C1 焊盘 2 → +5V",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c02",
+   "type": "connection",
+   "text": "C1 焊盘 1 连接网络 GND。",
+   "claim": {
+    "id": "c02",
+    "type": "connection",
+    "subject": "C1",
+    "pin": "1",
+    "net": "GND",
+    "text": "C1 焊盘 1 连接网络 GND。"
+   },
+   "verdict": "verified",
+   "evidence": "PCB 焊盘连接：C1 焊盘 1 → GND",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c03",
+   "type": "connection",
+   "text": "C2 焊盘 2 连接网络 +5V。",
+   "claim": {
+    "id": "c03",
+    "type": "connection",
+    "subject": "C2",
+    "pin": "2",
+    "net": "+5V",
+    "text": "C2 焊盘 2 连接网络 +5V。"
+   },
+   "verdict": "verified",
+   "evidence": "PCB 焊盘连接：C2 焊盘 2 → +5V",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c04",
+   "type": "connection",
+   "text": "C2 焊盘 1 连接网络 GND。",
+   "claim": {
+    "id": "c04",
+    "type": "connection",
+    "subject": "C2",
+    "pin": "1",
+    "net": "GND",
+    "text": "C2 焊盘 1 连接网络 GND。"
+   },
+   "verdict": "verified",
+   "evidence": "PCB 焊盘连接：C2 焊盘 1 → GND",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c05",
+   "type": "connection",
+   "text": "C3 焊盘 2 连接网络 3V3。",
+   "claim": {
+    "id": "c05",
+    "type": "connection",
+    "subject": "C3",
+    "pin": "2",
+    "net": "3V3",
+    "text": "C3 焊盘 2 连接网络 3V3。"
+   },
+   "verdict": "verified",
+   "evidence": "PCB 焊盘连接：C3 焊盘 2 → 3V3",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c06",
+   "type": "connection",
+   "text": "C3 焊盘 1 连接网络 GND。",
+   "claim": {
+    "id": "c06",
+    "type": "connection",
+    "subject": "C3",
+    "pin": "1",
+    "net": "GND",
+    "text": "C3 焊盘 1 连接网络 GND。"
+   },
+   "verdict": "verified",
+   "evidence": "PCB 焊盘连接：C3 焊盘 1 → GND",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c07",
+   "type": "connection",
+   "text": "C4 焊盘 2 连接网络 3V3。",
+   "claim": {
+    "id": "c07",
+    "type": "connection",
+    "subject": "C4",
+    "pin": "2",
+    "net": "3V3",
+    "text": "C4 焊盘 2 连接网络 3V3。"
+   },
+   "verdict": "verified",
+   "evidence": "PCB 焊盘连接：C4 焊盘 2 → 3V3",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c08",
+   "type": "connection",
+   "text": "C4 焊盘 1 连接网络 GND。",
+   "claim": {
+    "id": "c08",
+    "type": "connection",
+    "subject": "C4",
+    "pin": "1",
+    "net": "GND",
+    "text": "C4 焊盘 1 连接网络 GND。"
+   },
+   "verdict": "verified",
+   "evidence": "PCB 焊盘连接：C4 焊盘 1 → GND",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c09",
+   "type": "connection",
+   "text": "C5 焊盘 1 连接网络 GND。",
+   "claim": {
+    "id": "c09",
+    "type": "connection",
+    "subject": "C5",
+    "pin": "1",
+    "net": "GND",
+    "text": "C5 焊盘 1 连接网络 GND。"
+   },
+   "verdict": "verified",
+   "evidence": "PCB 焊盘连接：C5 焊盘 1 → GND",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c10",
+   "type": "connection",
+   "text": "C5 焊盘 2 连接网络 XCIN。",
+   "claim": {
+    "id": "c10",
+    "type": "connection",
+    "subject": "C5",
+    "pin": "2",
+    "net": "XCIN",
+    "text": "C5 焊盘 2 连接网络 XCIN。"
+   },
+   "verdict": "verified",
+   "evidence": "PCB 焊盘连接：C5 焊盘 2 → XCIN",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c11",
+   "type": "connection",
+   "text": "C6 焊盘 1 连接网络 GND。",
+   "claim": {
+    "id": "c11",
+    "type": "connection",
+    "subject": "C6",
+    "pin": "1",
+    "net": "GND",
+    "text": "C6 焊盘 1 连接网络 GND。"
+   },
+   "verdict": "verified",
+   "evidence": "PCB 焊盘连接：C6 焊盘 1 → GND",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c12",
+   "type": "connection",
+   "text": "C6 焊盘 2 连接网络 XOUT。",
+   "claim": {
+    "id": "c12",
+    "type": "connection",
+    "subject": "C6",
+    "pin": "2",
+    "net": "XOUT",
+    "text": "C6 焊盘 2 连接网络 XOUT。"
+   },
+   "verdict": "verified",
+   "evidence": "PCB 焊盘连接：C6 焊盘 2 → XOUT",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c13",
+   "type": "connection",
+   "text": "C7 焊盘 2 连接网络 3V3。",
+   "claim": {
+    "id": "c13",
+    "type": "connection",
+    "subject": "C7",
+    "pin": "2",
+    "net": "3V3",
+    "text": "C7 焊盘 2 连接网络 3V3。"
+   },
+   "verdict": "verified",
+   "evidence": "PCB 焊盘连接：C7 焊盘 2 → 3V3",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c14",
+   "type": "connection",
+   "text": "C7 焊盘 1 连接网络 GND。",
+   "claim": {
+    "id": "c14",
+    "type": "connection",
+    "subject": "C7",
+    "pin": "1",
+    "net": "GND",
+    "text": "C7 焊盘 1 连接网络 GND。"
+   },
+   "verdict": "verified",
+   "evidence": "PCB 焊盘连接：C7 焊盘 1 → GND",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c15",
+   "type": "connection",
+   "text": "C8 焊盘 2 连接网络 3V3。",
+   "claim": {
+    "id": "c15",
+    "type": "connection",
+    "subject": "C8",
+    "pin": "2",
+    "net": "3V3",
+    "text": "C8 焊盘 2 连接网络 3V3。"
+   },
+   "verdict": "verified",
+   "evidence": "PCB 焊盘连接：C8 焊盘 2 → 3V3",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c16",
+   "type": "connection",
+   "text": "C8 焊盘 1 连接网络 GND。",
+   "claim": {
+    "id": "c16",
+    "type": "connection",
+    "subject": "C8",
+    "pin": "1",
+    "net": "GND",
+    "text": "C8 焊盘 1 连接网络 GND。"
+   },
+   "verdict": "verified",
+   "evidence": "PCB 焊盘连接：C8 焊盘 1 → GND",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c17",
+   "type": "connection",
+   "text": "C10 焊盘 1 连接网络 GND。",
+   "claim": {
+    "id": "c17",
+    "type": "connection",
+    "subject": "C10",
+    "pin": "1",
+    "net": "GND",
+    "text": "C10 焊盘 1 连接网络 GND。"
+   },
+   "verdict": "verified",
+   "evidence": "PCB 焊盘连接：C10 焊盘 1 → GND",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c18",
+   "type": "connection",
+   "text": "C10 焊盘 2 连接网络 P213。",
+   "claim": {
+    "id": "c18",
+    "type": "connection",
+    "subject": "C10",
+    "pin": "2",
+    "net": "P213",
+    "text": "C10 焊盘 2 连接网络 P213。"
+   },
+   "verdict": "verified",
+   "evidence": "PCB 焊盘连接：C10 焊盘 2 → P213",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c19",
+   "type": "connection",
+   "text": "C11 焊盘 1 连接网络 GND。",
+   "claim": {
+    "id": "c19",
+    "type": "connection",
+    "subject": "C11",
+    "pin": "1",
+    "net": "GND",
+    "text": "C11 焊盘 1 连接网络 GND。"
+   },
+   "verdict": "verified",
+   "evidence": "PCB 焊盘连接：C11 焊盘 1 → GND",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c20",
+   "type": "connection",
+   "text": "C11 焊盘 2 连接网络 P212。",
+   "claim": {
+    "id": "c20",
+    "type": "connection",
+    "subject": "C11",
+    "pin": "2",
+    "net": "P212",
+    "text": "C11 焊盘 2 连接网络 P212。"
+   },
+   "verdict": "verified",
+   "evidence": "PCB 焊盘连接：C11 焊盘 2 → P212",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c21",
+   "type": "connection",
+   "text": "C12 焊盘 2 连接网络 3V3。",
+   "claim": {
+    "id": "c21",
+    "type": "connection",
+    "subject": "C12",
+    "pin": "2",
+    "net": "3V3",
+    "text": "C12 焊盘 2 连接网络 3V3。"
+   },
+   "verdict": "verified",
+   "evidence": "PCB 焊盘连接：C12 焊盘 2 → 3V3",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c22",
+   "type": "connection",
+   "text": "C12 焊盘 1 连接网络 GND。",
+   "claim": {
+    "id": "c22",
+    "type": "connection",
+    "subject": "C12",
+    "pin": "1",
+    "net": "GND",
+    "text": "C12 焊盘 1 连接网络 GND。"
+   },
+   "verdict": "verified",
+   "evidence": "PCB 焊盘连接：C12 焊盘 1 → GND",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c23",
+   "type": "connection",
+   "text": "C13 焊盘 2 连接网络 3V3。",
+   "claim": {
+    "id": "c23",
+    "type": "connection",
+    "subject": "C13",
+    "pin": "2",
+    "net": "3V3",
+    "text": "C13 焊盘 2 连接网络 3V3。"
+   },
+   "verdict": "verified",
+   "evidence": "PCB 焊盘连接：C13 焊盘 2 → 3V3",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c24",
+   "type": "connection",
+   "text": "C13 焊盘 1 连接网络 GND。",
+   "claim": {
+    "id": "c24",
+    "type": "connection",
+    "subject": "C13",
+    "pin": "1",
+    "net": "GND",
+    "text": "C13 焊盘 1 连接网络 GND。"
+   },
+   "verdict": "verified",
+   "evidence": "PCB 焊盘连接：C13 焊盘 1 → GND",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c25",
+   "type": "connection",
+   "text": "C14 焊盘 2 连接网络 3V3。",
+   "claim": {
+    "id": "c25",
+    "type": "connection",
+    "subject": "C14",
+    "pin": "2",
+    "net": "3V3",
+    "text": "C14 焊盘 2 连接网络 3V3。"
+   },
+   "verdict": "verified",
+   "evidence": "PCB 焊盘连接：C14 焊盘 2 → 3V3",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c26",
+   "type": "connection",
+   "text": "C14 焊盘 1 连接网络 GND。",
+   "claim": {
+    "id": "c26",
+    "type": "connection",
+    "subject": "C14",
+    "pin": "1",
+    "net": "GND",
+    "text": "C14 焊盘 1 连接网络 GND。"
+   },
+   "verdict": "verified",
+   "evidence": "PCB 焊盘连接：C14 焊盘 1 → GND",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c27",
+   "type": "connection",
+   "text": "C15 焊盘 2 连接网络 NRST。",
+   "claim": {
+    "id": "c27",
+    "type": "connection",
+    "subject": "C15",
+    "pin": "2",
+    "net": "NRST",
+    "text": "C15 焊盘 2 连接网络 NRST。"
+   },
+   "verdict": "verified",
+   "evidence": "PCB 焊盘连接：C15 焊盘 2 → NRST",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c28",
+   "type": "connection",
+   "text": "C15 焊盘 1 连接网络 GND。",
+   "claim": {
+    "id": "c28",
+    "type": "connection",
+    "subject": "C15",
+    "pin": "1",
+    "net": "GND",
+    "text": "C15 焊盘 1 连接网络 GND。"
+   },
+   "verdict": "verified",
+   "evidence": "PCB 焊盘连接：C15 焊盘 1 → GND",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c29",
+   "type": "connection",
+   "text": "C16 焊盘 2 连接网络 $1N5874。",
+   "claim": {
+    "id": "c29",
+    "type": "connection",
+    "subject": "C16",
+    "pin": "2",
+    "net": "$1N5874",
+    "text": "C16 焊盘 2 连接网络 $1N5874。"
+   },
+   "verdict": "verified",
+   "evidence": "PCB 焊盘连接：C16 焊盘 2 → $1N5874",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c30",
+   "type": "connection",
+   "text": "C16 焊盘 1 连接网络 GND。",
+   "claim": {
+    "id": "c30",
+    "type": "connection",
+    "subject": "C16",
+    "pin": "1",
+    "net": "GND",
+    "text": "C16 焊盘 1 连接网络 GND。"
+   },
+   "verdict": "verified",
+   "evidence": "PCB 焊盘连接：C16 焊盘 1 → GND",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c31",
+   "type": "connection",
+   "text": "LED1 焊盘 1 连接网络 GND。",
+   "claim": {
+    "id": "c31",
+    "type": "connection",
+    "subject": "LED1",
+    "pin": "1",
+    "net": "GND",
+    "text": "LED1 焊盘 1 连接网络 GND。"
+   },
+   "verdict": "verified",
+   "evidence": "PCB 焊盘连接：LED1 焊盘 1 → GND",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c32",
+   "type": "connection",
+   "text": "LED1 焊盘 2 连接网络 $1N2278。",
+   "claim": {
+    "id": "c32",
+    "type": "connection",
+    "subject": "LED1",
+    "pin": "2",
+    "net": "$1N2278",
+    "text": "LED1 焊盘 2 连接网络 $1N2278。"
+   },
+   "verdict": "verified",
+   "evidence": "PCB 焊盘连接：LED1 焊盘 2 → $1N2278",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c33",
+   "type": "connection",
+   "text": "LED2 焊盘 1 连接网络 GND。",
+   "claim": {
+    "id": "c33",
+    "type": "connection",
+    "subject": "LED2",
+    "pin": "1",
+    "net": "GND",
+    "text": "LED2 焊盘 1 连接网络 GND。"
+   },
+   "verdict": "verified",
+   "evidence": "PCB 焊盘连接：LED2 焊盘 1 → GND",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c34",
+   "type": "connection",
+   "text": "LED2 焊盘 2 连接网络 $1N2281。",
+   "claim": {
+    "id": "c34",
+    "type": "connection",
+    "subject": "LED2",
+    "pin": "2",
+    "net": "$1N2281",
+    "text": "LED2 焊盘 2 连接网络 $1N2281。"
+   },
+   "verdict": "verified",
+   "evidence": "PCB 焊盘连接：LED2 焊盘 2 → $1N2281",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c35",
+   "type": "connection",
+   "text": "R1 焊盘 2 连接网络 GND。",
+   "claim": {
+    "id": "c35",
+    "type": "connection",
+    "subject": "R1",
+    "pin": "2",
+    "net": "GND",
+    "text": "R1 焊盘 2 连接网络 GND。"
+   },
+   "verdict": "verified",
+   "evidence": "PCB 焊盘连接：R1 焊盘 2 → GND",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c36",
+   "type": "connection",
+   "text": "R1 焊盘 1 连接网络 $1N2258。",
+   "claim": {
+    "id": "c36",
+    "type": "connection",
+    "subject": "R1",
+    "pin": "1",
+    "net": "$1N2258",
+    "text": "R1 焊盘 1 连接网络 $1N2258。"
+   },
+   "verdict": "verified",
+   "evidence": "PCB 焊盘连接：R1 焊盘 1 → $1N2258",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c37",
+   "type": "connection",
+   "text": "R2 焊盘 2 连接网络 +5V。",
+   "claim": {
+    "id": "c37",
+    "type": "connection",
+    "subject": "R2",
+    "pin": "2",
+    "net": "+5V",
+    "text": "R2 焊盘 2 连接网络 +5V。"
+   },
+   "verdict": "verified",
+   "evidence": "PCB 焊盘连接：R2 焊盘 2 → +5V",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c38",
+   "type": "connection",
+   "text": "R2 焊盘 1 连接网络 USB_VBUS。",
+   "claim": {
+    "id": "c38",
+    "type": "connection",
+    "subject": "R2",
+    "pin": "1",
+    "net": "USB_VBUS",
+    "text": "R2 焊盘 1 连接网络 USB_VBUS。"
+   },
+   "verdict": "verified",
+   "evidence": "PCB 焊盘连接：R2 焊盘 1 → USB_VBUS",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c39",
+   "type": "connection",
+   "text": "R3 焊盘 2 连接网络 3V3。",
+   "claim": {
+    "id": "c39",
+    "type": "connection",
+    "subject": "R3",
+    "pin": "2",
+    "net": "3V3",
+    "text": "R3 焊盘 2 连接网络 3V3。"
+   },
+   "verdict": "verified",
+   "evidence": "PCB 焊盘连接：R3 焊盘 2 → 3V3",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c40",
+   "type": "connection",
+   "text": "R3 焊盘 1 连接网络 $1N2278。",
+   "claim": {
+    "id": "c40",
+    "type": "connection",
+    "subject": "R3",
+    "pin": "1",
+    "net": "$1N2278",
+    "text": "R3 焊盘 1 连接网络 $1N2278。"
+   },
+   "verdict": "verified",
+   "evidence": "PCB 焊盘连接：R3 焊盘 1 → $1N2278",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c41",
+   "type": "connection",
+   "text": "R4 焊盘 2 连接网络 P402。",
+   "claim": {
+    "id": "c41",
+    "type": "connection",
+    "subject": "R4",
+    "pin": "2",
+    "net": "P402",
+    "text": "R4 焊盘 2 连接网络 P402。"
+   },
+   "verdict": "verified",
+   "evidence": "PCB 焊盘连接：R4 焊盘 2 → P402",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c42",
+   "type": "connection",
+   "text": "R4 焊盘 1 连接网络 $1N2281。",
+   "claim": {
+    "id": "c42",
+    "type": "connection",
+    "subject": "R4",
+    "pin": "1",
+    "net": "$1N2281",
+    "text": "R4 焊盘 1 连接网络 $1N2281。"
+   },
+   "verdict": "verified",
+   "evidence": "PCB 焊盘连接：R4 焊盘 1 → $1N2281",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c43",
+   "type": "connection",
+   "text": "R5 焊盘 2 连接网络 USB_VBUS。",
+   "claim": {
+    "id": "c43",
+    "type": "connection",
+    "subject": "R5",
+    "pin": "2",
+    "net": "USB_VBUS",
+    "text": "R5 焊盘 2 连接网络 USB_VBUS。"
+   },
+   "verdict": "verified",
+   "evidence": "PCB 焊盘连接：R5 焊盘 2 → USB_VBUS",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c44",
+   "type": "connection",
+   "text": "R5 焊盘 1 连接网络 GND。",
+   "claim": {
+    "id": "c44",
+    "type": "connection",
+    "subject": "R5",
+    "pin": "1",
+    "net": "GND",
+    "text": "R5 焊盘 1 连接网络 GND。"
+   },
+   "verdict": "verified",
+   "evidence": "PCB 焊盘连接：R5 焊盘 1 → GND",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c45",
+   "type": "connection",
+   "text": "R6 焊盘 2 连接网络 GND。",
+   "claim": {
+    "id": "c45",
+    "type": "connection",
+    "subject": "R6",
+    "pin": "2",
+    "net": "GND",
+    "text": "R6 焊盘 2 连接网络 GND。"
+   },
+   "verdict": "verified",
+   "evidence": "PCB 焊盘连接：R6 焊盘 2 → GND",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c46",
+   "type": "connection",
+   "text": "R6 焊盘 1 连接网络 $1N2270。",
+   "claim": {
+    "id": "c46",
+    "type": "connection",
+    "subject": "R6",
+    "pin": "1",
+    "net": "$1N2270",
+    "text": "R6 焊盘 1 连接网络 $1N2270。"
+   },
+   "verdict": "verified",
+   "evidence": "PCB 焊盘连接：R6 焊盘 1 → $1N2270",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c47",
+   "type": "connection",
+   "text": "R7 焊盘 2 连接网络 3V3。",
+   "claim": {
+    "id": "c47",
+    "type": "connection",
+    "subject": "R7",
+    "pin": "2",
+    "net": "3V3",
+    "text": "R7 焊盘 2 连接网络 3V3。"
+   },
+   "verdict": "verified",
+   "evidence": "PCB 焊盘连接：R7 焊盘 2 → 3V3",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c48",
+   "type": "connection",
+   "text": "R7 焊盘 1 连接网络 NRST。",
+   "claim": {
+    "id": "c48",
+    "type": "connection",
+    "subject": "R7",
+    "pin": "1",
+    "net": "NRST",
+    "text": "R7 焊盘 1 连接网络 NRST。"
+   },
+   "verdict": "verified",
+   "evidence": "PCB 焊盘连接：R7 焊盘 1 → NRST",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c49",
+   "type": "connection",
+   "text": "R8 焊盘 2 连接网络 MD。",
+   "claim": {
+    "id": "c49",
+    "type": "connection",
+    "subject": "R8",
+    "pin": "2",
+    "net": "MD",
+    "text": "R8 焊盘 2 连接网络 MD。"
+   },
+   "verdict": "verified",
+   "evidence": "PCB 焊盘连接：R8 焊盘 2 → MD",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c50",
+   "type": "connection",
+   "text": "R8 焊盘 1 连接网络 $1N2980。",
+   "claim": {
+    "id": "c50",
+    "type": "connection",
+    "subject": "R8",
+    "pin": "1",
+    "net": "$1N2980",
+    "text": "R8 焊盘 1 连接网络 $1N2980。"
+   },
+   "verdict": "verified",
+   "evidence": "PCB 焊盘连接：R8 焊盘 1 → $1N2980",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c51",
+   "type": "connection",
+   "text": "H1 焊盘 1 连接网络 GND。",
+   "claim": {
+    "id": "c51",
+    "type": "connection",
+    "subject": "H1",
+    "pin": "1",
+    "net": "GND",
+    "text": "H1 焊盘 1 连接网络 GND。"
+   },
+   "verdict": "verified",
+   "evidence": "PCB 焊盘连接：H1 焊盘 1 → GND",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c52",
+   "type": "connection",
+   "text": "H1 焊盘 2 连接网络 SWCLK。",
+   "claim": {
+    "id": "c52",
+    "type": "connection",
+    "subject": "H1",
+    "pin": "2",
+    "net": "SWCLK",
+    "text": "H1 焊盘 2 连接网络 SWCLK。"
+   },
+   "verdict": "verified",
+   "evidence": "PCB 焊盘连接：H1 焊盘 2 → SWCLK",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c53",
+   "type": "connection",
+   "text": "H1 焊盘 3 连接网络 SWDIO。",
+   "claim": {
+    "id": "c53",
+    "type": "connection",
+    "subject": "H1",
+    "pin": "3",
+    "net": "SWDIO",
+    "text": "H1 焊盘 3 连接网络 SWDIO。"
+   },
+   "verdict": "verified",
+   "evidence": "PCB 焊盘连接：H1 焊盘 3 → SWDIO",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c54",
+   "type": "connection",
+   "text": "H1 焊盘 4 连接网络 3V3。",
+   "claim": {
+    "id": "c54",
+    "type": "connection",
+    "subject": "H1",
+    "pin": "4",
+    "net": "3V3",
+    "text": "H1 焊盘 4 连接网络 3V3。"
+   },
+   "verdict": "verified",
+   "evidence": "PCB 焊盘连接：H1 焊盘 4 → 3V3",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c55",
+   "type": "connection",
+   "text": "LDO1 焊盘 1 连接网络 +5V。",
+   "claim": {
+    "id": "c55",
+    "type": "connection",
+    "subject": "LDO1",
+    "pin": "1",
+    "net": "+5V",
+    "text": "LDO1 焊盘 1 连接网络 +5V。"
+   },
+   "verdict": "verified",
+   "evidence": "PCB 焊盘连接：LDO1 焊盘 1 → +5V",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c56",
+   "type": "connection",
+   "text": "LDO1 焊盘 2 连接网络 GND。",
+   "claim": {
+    "id": "c56",
+    "type": "connection",
+    "subject": "LDO1",
+    "pin": "2",
+    "net": "GND",
+    "text": "LDO1 焊盘 2 连接网络 GND。"
+   },
+   "verdict": "verified",
+   "evidence": "PCB 焊盘连接：LDO1 焊盘 2 → GND",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c57",
+   "type": "connection",
+   "text": "LDO1 焊盘 3 连接网络 +5V。",
+   "claim": {
+    "id": "c57",
+    "type": "connection",
+    "subject": "LDO1",
+    "pin": "3",
+    "net": "+5V",
+    "text": "LDO1 焊盘 3 连接网络 +5V。"
+   },
+   "verdict": "verified",
+   "evidence": "PCB 焊盘连接：LDO1 焊盘 3 → +5V",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c58",
+   "type": "connection",
+   "text": "LDO1 焊盘 5 连接网络 3V3。",
+   "claim": {
+    "id": "c58",
+    "type": "connection",
+    "subject": "LDO1",
+    "pin": "5",
+    "net": "3V3",
+    "text": "LDO1 焊盘 5 连接网络 3V3。"
+   },
+   "verdict": "verified",
+   "evidence": "PCB 焊盘连接：LDO1 焊盘 5 → 3V3",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c59",
+   "type": "connection",
+   "text": "X1 焊盘 1 连接网络 XCIN。",
+   "claim": {
+    "id": "c59",
+    "type": "connection",
+    "subject": "X1",
+    "pin": "1",
+    "net": "XCIN",
+    "text": "X1 焊盘 1 连接网络 XCIN。"
+   },
+   "verdict": "verified",
+   "evidence": "PCB 焊盘连接：X1 焊盘 1 → XCIN",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c60",
+   "type": "connection",
+   "text": "X1 焊盘 2 连接网络 XOUT。",
+   "claim": {
+    "id": "c60",
+    "type": "connection",
+    "subject": "X1",
+    "pin": "2",
+    "net": "XOUT",
+    "text": "X1 焊盘 2 连接网络 XOUT。"
+   },
+   "verdict": "verified",
+   "evidence": "PCB 焊盘连接：X1 焊盘 2 → XOUT",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c61",
+   "type": "connection",
+   "text": "X2 焊盘 1 连接网络 P213。",
+   "claim": {
+    "id": "c61",
+    "type": "connection",
+    "subject": "X2",
+    "pin": "1",
+    "net": "P213",
+    "text": "X2 焊盘 1 连接网络 P213。"
+   },
+   "verdict": "verified",
+   "evidence": "PCB 焊盘连接：X2 焊盘 1 → P213",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c62",
+   "type": "connection",
+   "text": "X2 焊盘 2 连接网络 GND。",
+   "claim": {
+    "id": "c62",
+    "type": "connection",
+    "subject": "X2",
+    "pin": "2",
+    "net": "GND",
+    "text": "X2 焊盘 2 连接网络 GND。"
+   },
+   "verdict": "verified",
+   "evidence": "PCB 焊盘连接：X2 焊盘 2 → GND",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c63",
+   "type": "connection",
+   "text": "X2 焊盘 3 连接网络 P212。",
+   "claim": {
+    "id": "c63",
+    "type": "connection",
+    "subject": "X2",
+    "pin": "3",
+    "net": "P212",
+    "text": "X2 焊盘 3 连接网络 P212。"
+   },
+   "verdict": "verified",
+   "evidence": "PCB 焊盘连接：X2 焊盘 3 → P212",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c64",
+   "type": "connection",
+   "text": "X2 焊盘 4 连接网络 GND。",
+   "claim": {
+    "id": "c64",
+    "type": "connection",
+    "subject": "X2",
+    "pin": "4",
+    "net": "GND",
+    "text": "X2 焊盘 4 连接网络 GND。"
+   },
+   "verdict": "verified",
+   "evidence": "PCB 焊盘连接：X2 焊盘 4 → GND",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c65",
+   "type": "connection",
+   "text": "U1 焊盘 9 连接网络 3V3。",
+   "claim": {
+    "id": "c65",
+    "type": "connection",
+    "subject": "U1",
+    "pin": "9",
+    "net": "3V3",
+    "text": "U1 焊盘 9 连接网络 3V3。"
+   },
+   "verdict": "verified",
+   "evidence": "PCB 焊盘连接：U1 焊盘 9 → 3V3",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c66",
+   "type": "connection",
+   "text": "U1 焊盘 30 连接网络 3V3。",
+   "claim": {
+    "id": "c66",
+    "type": "connection",
+    "subject": "U1",
+    "pin": "30",
+    "net": "3V3",
+    "text": "U1 焊盘 30 连接网络 3V3。"
+   },
+   "verdict": "verified",
+   "evidence": "PCB 焊盘连接：U1 焊盘 30 → 3V3",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c67",
+   "type": "connection",
+   "text": "U1 焊盘 6 连接网络 GND。",
+   "claim": {
+    "id": "c67",
+    "type": "connection",
+    "subject": "U1",
+    "pin": "6",
+    "net": "GND",
+    "text": "U1 焊盘 6 连接网络 GND。"
+   },
+   "verdict": "verified",
+   "evidence": "PCB 焊盘连接：U1 焊盘 6 → GND",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c68",
+   "type": "connection",
+   "text": "U1 焊盘 31 连接网络 GND。",
+   "claim": {
+    "id": "c68",
+    "type": "connection",
+    "subject": "U1",
+    "pin": "31",
+    "net": "GND",
+    "text": "U1 焊盘 31 连接网络 GND。"
+   },
+   "verdict": "verified",
+   "evidence": "PCB 焊盘连接：U1 焊盘 31 → GND",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c69",
+   "type": "connection",
+   "text": "U1 焊盘 12 连接网络 USB_VBUS。",
+   "claim": {
+    "id": "c69",
+    "type": "connection",
+    "subject": "U1",
+    "pin": "12",
+    "net": "USB_VBUS",
+    "text": "U1 焊盘 12 连接网络 USB_VBUS。"
+   },
+   "verdict": "verified",
+   "evidence": "PCB 焊盘连接：U1 焊盘 12 → USB_VBUS",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c70",
+   "type": "connection",
+   "text": "U1 焊盘 19 连接网络 NRST。",
+   "claim": {
+    "id": "c70",
+    "type": "connection",
+    "subject": "U1",
+    "pin": "19",
+    "net": "NRST",
+    "text": "U1 焊盘 19 连接网络 NRST。"
+   },
+   "verdict": "verified",
+   "evidence": "PCB 焊盘连接：U1 焊盘 19 → NRST",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c71",
+   "type": "connection",
+   "text": "USB1 焊盘 2 连接网络 +5V。",
+   "claim": {
+    "id": "c71",
+    "type": "connection",
+    "subject": "USB1",
+    "pin": "2",
+    "net": "+5V",
+    "text": "USB1 焊盘 2 连接网络 +5V。"
+   },
+   "verdict": "verified",
+   "evidence": "PCB 焊盘连接：USB1 焊盘 2 → +5V",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c72",
+   "type": "connection",
+   "text": "USB1 焊盘 11 连接网络 +5V。",
+   "claim": {
+    "id": "c72",
+    "type": "connection",
+    "subject": "USB1",
+    "pin": "11",
+    "net": "+5V",
+    "text": "USB1 焊盘 11 连接网络 +5V。"
+   },
+   "verdict": "verified",
+   "evidence": "PCB 焊盘连接：USB1 焊盘 11 → +5V",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c73",
+   "type": "connection",
+   "text": "USB1 焊盘 5 连接网络 P815_USB_DM。",
+   "claim": {
+    "id": "c73",
+    "type": "connection",
+    "subject": "USB1",
+    "pin": "5",
+    "net": "P815_USB_DM",
+    "text": "USB1 焊盘 5 连接网络 P815_USB_DM。"
+   },
+   "verdict": "verified",
+   "evidence": "PCB 焊盘连接：USB1 焊盘 5 → P815_USB_DM",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c74",
+   "type": "connection",
+   "text": "USB1 焊盘 7 连接网络 P815_USB_DM。",
+   "claim": {
+    "id": "c74",
+    "type": "connection",
+    "subject": "USB1",
+    "pin": "7",
+    "net": "P815_USB_DM",
+    "text": "USB1 焊盘 7 连接网络 P815_USB_DM。"
+   },
+   "verdict": "verified",
+   "evidence": "PCB 焊盘连接：USB1 焊盘 7 → P815_USB_DM",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c75",
+   "type": "connection",
+   "text": "H2 焊盘 1 连接网络 GND。",
+   "claim": {
+    "id": "c75",
+    "type": "connection",
+    "subject": "H2",
+    "pin": "1",
+    "net": "GND",
+    "text": "H2 焊盘 1 连接网络 GND。"
+   },
+   "verdict": "verified",
+   "evidence": "PCB 焊盘连接：H2 焊盘 1 → GND",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c76",
+   "type": "connection",
+   "text": "H2 焊盘 20 连接网络 3V3。",
+   "claim": {
+    "id": "c76",
+    "type": "connection",
+    "subject": "H2",
+    "pin": "20",
+    "net": "3V3",
+    "text": "H2 焊盘 20 连接网络 3V3。"
+   },
+   "verdict": "verified",
+   "evidence": "PCB 焊盘连接：H2 焊盘 20 → 3V3",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c77",
+   "type": "connection",
+   "text": "H3 焊盘 1 连接网络 3V3。",
+   "claim": {
+    "id": "c77",
+    "type": "connection",
+    "subject": "H3",
+    "pin": "1",
+    "net": "3V3",
+    "text": "H3 焊盘 1 连接网络 3V3。"
+   },
+   "verdict": "verified",
+   "evidence": "PCB 焊盘连接：H3 焊盘 1 → 3V3",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c78",
+   "type": "connection",
+   "text": "H3 焊盘 2 连接网络 GND。",
+   "claim": {
+    "id": "c78",
+    "type": "connection",
+    "subject": "H3",
+    "pin": "2",
+    "net": "GND",
+    "text": "H3 焊盘 2 连接网络 GND。"
+   },
+   "verdict": "verified",
+   "evidence": "PCB 焊盘连接：H3 焊盘 2 → GND",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c79",
+   "type": "connection",
+   "text": "H3 焊盘 3 连接网络 +5V。",
+   "claim": {
+    "id": "c79",
+    "type": "connection",
+    "subject": "H3",
+    "pin": "3",
+    "net": "+5V",
+    "text": "H3 焊盘 3 连接网络 +5V。"
+   },
+   "verdict": "verified",
+   "evidence": "PCB 焊盘连接：H3 焊盘 3 → +5V",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c80",
+   "type": "connection",
+   "text": "H3 焊盘 20 连接网络 P109。",
+   "claim": {
+    "id": "c80",
+    "type": "connection",
+    "subject": "H3",
+    "pin": "20",
+    "net": "P109",
+    "text": "H3 焊盘 20 连接网络 P109。"
+   },
+   "verdict": "verified",
+   "evidence": "PCB 焊盘连接：H3 焊盘 20 → P109",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c81",
+   "type": "connection",
+   "text": "H4 焊盘 1 连接网络 3V3。",
+   "claim": {
+    "id": "c81",
+    "type": "connection",
+    "subject": "H4",
+    "pin": "1",
+    "net": "3V3",
+    "text": "H4 焊盘 1 连接网络 3V3。"
+   },
+   "verdict": "verified",
+   "evidence": "PCB 焊盘连接：H4 焊盘 1 → 3V3",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c82",
+   "type": "connection",
+   "text": "H4 焊盘 2 连接网络 $1N2980。",
+   "claim": {
+    "id": "c82",
+    "type": "connection",
+    "subject": "H4",
+    "pin": "2",
+    "net": "$1N2980",
+    "text": "H4 焊盘 2 连接网络 $1N2980。"
+   },
+   "verdict": "verified",
+   "evidence": "PCB 焊盘连接：H4 焊盘 2 → $1N2980",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c83",
+   "type": "connection",
+   "text": "H4 焊盘 3 连接网络 GND。",
+   "claim": {
+    "id": "c83",
+    "type": "connection",
+    "subject": "H4",
+    "pin": "3",
+    "net": "GND",
+    "text": "H4 焊盘 3 连接网络 GND。"
+   },
+   "verdict": "verified",
+   "evidence": "PCB 焊盘连接：H4 焊盘 3 → GND",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c84",
+   "type": "connection",
+   "text": "SW1 焊盘 1 连接网络 GND。",
+   "claim": {
+    "id": "c84",
+    "type": "connection",
+    "subject": "SW1",
+    "pin": "1",
+    "net": "GND",
+    "text": "SW1 焊盘 1 连接网络 GND。"
+   },
+   "verdict": "verified",
+   "evidence": "PCB 焊盘连接：SW1 焊盘 1 → GND",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c85",
+   "type": "connection",
+   "text": "SW1 焊盘 2 连接网络 NRST。",
+   "claim": {
+    "id": "c85",
+    "type": "connection",
+    "subject": "SW1",
+    "pin": "2",
+    "net": "NRST",
+    "text": "SW1 焊盘 2 连接网络 NRST。"
+   },
+   "verdict": "verified",
+   "evidence": "PCB 焊盘连接：SW1 焊盘 2 → NRST",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c86",
+   "type": "component_attr",
+   "text": "C2 的 lcsc_part 为 C77020。",
+   "claim": {
+    "id": "c86",
+    "type": "component_attr",
+    "subject": "C2",
+    "field": "lcsc_part",
+    "value": "C77020",
+    "text": "C2 的 lcsc_part 为 C77020。"
+   },
+   "verdict": "verified",
+   "evidence": "C2.lcsc_part = C77020（属性来源见快照 24 项）",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c87",
+   "type": "component_attr",
+   "text": "C3 的 part_name 为 1uF ±10% 10V。",
+   "claim": {
+    "id": "c87",
+    "type": "component_attr",
+    "subject": "C3",
+    "field": "part_name",
+    "value": "1uF ±10% 10V",
+    "text": "C3 的 part_name 为 1uF ±10% 10V。"
+   },
+   "verdict": "verified",
+   "evidence": "C3.part_name = 1uF ±10% 10V（属性来源见快照 24 项）",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c88",
+   "type": "component_attr",
+   "text": "C15 的 value 为 1uF。",
+   "claim": {
+    "id": "c88",
+    "type": "component_attr",
+    "subject": "C15",
+    "field": "value",
+    "value": "1uF",
+    "text": "C15 的 value 为 1uF。"
+   },
+   "verdict": "verified",
+   "evidence": "C15.value = 1uF（属性来源见快照 24 项）",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c89",
+   "type": "component_attr",
+   "text": "H1 的 lcsc_part 为 C2935929。",
+   "claim": {
+    "id": "c89",
+    "type": "component_attr",
+    "subject": "H1",
+    "field": "lcsc_part",
+    "value": "C2935929",
+    "text": "H1 的 lcsc_part 为 C2935929。"
+   },
+   "verdict": "verified",
+   "evidence": "H1.lcsc_part = C2935929（属性来源见快照 11 项）",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c90",
+   "type": "component_attr",
+   "text": "H2 的 footprint 为 插件。",
+   "claim": {
+    "id": "c90",
+    "type": "component_attr",
+    "subject": "H2",
+    "field": "footprint",
+    "value": "插件",
+    "text": "H2 的 footprint 为 插件。"
+   },
+   "verdict": "verified",
+   "evidence": "H2.footprint = 插件（属性来源见快照 13 项）",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c91",
+   "type": "component_attr",
+   "text": "LDO1 的 manufacturer_part 为 ME6211C33M5G-N。",
+   "claim": {
+    "id": "c91",
+    "type": "component_attr",
+    "subject": "LDO1",
+    "field": "manufacturer_part",
+    "value": "ME6211C33M5G-N",
+    "text": "LDO1 的 manufacturer_part 为 ME6211C33M5G-N。"
+   },
+   "verdict": "verified",
+   "evidence": "LDO1.manufacturer_part = ME6211C33M5G-N（属性来源见快照 28 项）",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c92",
+   "type": "component_attr",
+   "text": "R2 的 value 为 15kΩ。",
+   "claim": {
+    "id": "c92",
+    "type": "component_attr",
+    "subject": "R2",
+    "field": "value",
+    "value": "15kΩ",
+    "text": "R2 的 value 为 15kΩ。"
+   },
+   "verdict": "verified",
+   "evidence": "R2.value = 15kΩ（属性来源见快照 27 项）",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c93",
+   "type": "component_attr",
+   "text": "U1 的 manufacturer_part 为 R7FA6E2BB3CNE#BA0。",
+   "claim": {
+    "id": "c93",
+    "type": "component_attr",
+    "subject": "U1",
+    "field": "manufacturer_part",
+    "value": "R7FA6E2BB3CNE#BA0",
+    "text": "U1 的 manufacturer_part 为 R7FA6E2BB3CNE#BA0。"
+   },
+   "verdict": "verified",
+   "evidence": "U1.manufacturer_part = R7FA6E2BB3CNE#BA0（属性来源见快照 17 项）",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c94",
+   "type": "component_attr",
+   "text": "U1 的 footprint 为 HWQFN-48(7x7)。",
+   "claim": {
+    "id": "c94",
+    "type": "component_attr",
+    "subject": "U1",
+    "field": "footprint",
+    "value": "HWQFN-48(7x7)",
+    "text": "U1 的 footprint 为 HWQFN-48(7x7)。"
+   },
+   "verdict": "verified",
+   "evidence": "U1.footprint = HWQFN-48(7x7)（属性来源见快照 17 项）",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c95",
+   "type": "component_attr",
+   "text": "USB1 的 part_name 为 TYPE-C母座 16P 4脚插件带定位柱 不锈钢外壳 2次模顶。",
+   "claim": {
+    "id": "c95",
+    "type": "component_attr",
+    "subject": "USB1",
+    "field": "part_name",
+    "value": "TYPE-C母座 16P 4脚插件带定位柱 不锈钢外壳 2次模顶",
+    "text": "USB1 的 part_name 为 TYPE-C母座 16P 4脚插件带定位柱 不锈钢外壳 2次模顶。"
+   },
+   "verdict": "verified",
+   "evidence": "USB1.part_name = TYPE-C母座 16P 4脚插件带定位柱 不锈钢外壳 2次模顶（属性来源见快照 27 项）",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c96",
+   "type": "component_attr",
+   "text": "X1 的 part_name 为 32.768kHz ±20ppm 12.5pF。",
+   "claim": {
+    "id": "c96",
+    "type": "component_attr",
+    "subject": "X1",
+    "field": "part_name",
+    "value": "32.768kHz ±20ppm 12.5pF",
+    "text": "X1 的 part_name 为 32.768kHz ±20ppm 12.5pF。"
+   },
+   "verdict": "verified",
+   "evidence": "X1.part_name = 32.768kHz ±20ppm 12.5pF（属性来源见快照 26 项）",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c97",
+   "type": "component_attr",
+   "text": "X2 的 value 为 20MHz。",
+   "claim": {
+    "id": "c97",
+    "type": "component_attr",
+    "subject": "X2",
+    "field": "value",
+    "value": "20MHz",
+    "text": "X2 的 value 为 20MHz。"
+   },
+   "verdict": "verified",
+   "evidence": "X2.value = 20MHz（属性来源见快照 26 项）",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c98",
+   "type": "pin_name",
+   "text": "LDO1 引脚 1 的名称为 VIN。",
+   "claim": {
+    "id": "c98",
+    "type": "pin_name",
+    "subject": "LDO1",
+    "pin": "1",
+    "value": "VIN",
+    "text": "LDO1 引脚 1 的名称为 VIN。"
+   },
+   "verdict": "verified",
+   "evidence": "符号引脚：LDO1.1 = VIN",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c99",
+   "type": "pin_name",
+   "text": "LDO1 引脚 2 的名称为 VSS。",
+   "claim": {
+    "id": "c99",
+    "type": "pin_name",
+    "subject": "LDO1",
+    "pin": "2",
+    "value": "VSS",
+    "text": "LDO1 引脚 2 的名称为 VSS。"
+   },
+   "verdict": "verified",
+   "evidence": "符号引脚：LDO1.2 = VSS",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c100",
+   "type": "pin_name",
+   "text": "LDO1 引脚 3 的名称为 CE。",
+   "claim": {
+    "id": "c100",
+    "type": "pin_name",
+    "subject": "LDO1",
+    "pin": "3",
+    "value": "CE",
+    "text": "LDO1 引脚 3 的名称为 CE。"
+   },
+   "verdict": "verified",
+   "evidence": "符号引脚：LDO1.3 = CE",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c101",
+   "type": "pin_name",
+   "text": "LDO1 引脚 5 的名称为 VOUT。",
+   "claim": {
+    "id": "c101",
+    "type": "pin_name",
+    "subject": "LDO1",
+    "pin": "5",
+    "value": "VOUT",
+    "text": "LDO1 引脚 5 的名称为 VOUT。"
+   },
+   "verdict": "verified",
+   "evidence": "符号引脚：LDO1.5 = VOUT",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c102",
+   "type": "pin_name",
+   "text": "LED1 引脚 1 的名称为 C。",
+   "claim": {
+    "id": "c102",
+    "type": "pin_name",
+    "subject": "LED1",
+    "pin": "1",
+    "value": "C",
+    "text": "LED1 引脚 1 的名称为 C。"
+   },
+   "verdict": "verified",
+   "evidence": "符号引脚：LED1.1 = C",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c103",
+   "type": "pin_name",
+   "text": "LED1 引脚 2 的名称为 A。",
+   "claim": {
+    "id": "c103",
+    "type": "pin_name",
+    "subject": "LED1",
+    "pin": "2",
+    "value": "A",
+    "text": "LED1 引脚 2 的名称为 A。"
+   },
+   "verdict": "verified",
+   "evidence": "符号引脚：LED1.2 = A",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c104",
+   "type": "pin_name",
+   "text": "U1 引脚 24 的名称为 P300/SWCLK。",
+   "claim": {
+    "id": "c104",
+    "type": "pin_name",
+    "subject": "U1",
+    "pin": "24",
+    "value": "P300/SWCLK",
+    "text": "U1 引脚 24 的名称为 P300/SWCLK。"
+   },
+   "verdict": "verified",
+   "evidence": "符号引脚：U1.24 = P300/SWCLK",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c105",
+   "type": "pin_name",
+   "text": "U1 引脚 25 的名称为 P108/SWDIO。",
+   "claim": {
+    "id": "c105",
+    "type": "pin_name",
+    "subject": "U1",
+    "pin": "25",
+    "value": "P108/SWDIO",
+    "text": "U1 引脚 25 的名称为 P108/SWDIO。"
+   },
+   "verdict": "verified",
+   "evidence": "符号引脚：U1.25 = P108/SWDIO",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c106",
+   "type": "pin_name",
+   "text": "USB1 引脚 2 的名称为 VBUS。",
+   "claim": {
+    "id": "c106",
+    "type": "pin_name",
+    "subject": "USB1",
+    "pin": "2",
+    "value": "VBUS",
+    "text": "USB1 引脚 2 的名称为 VBUS。"
+   },
+   "verdict": "verified",
+   "evidence": "符号引脚：USB1.2 = VBUS",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c107",
+   "type": "pin_name",
+   "text": "USB1 引脚 7 的名称为 DN1。",
+   "claim": {
+    "id": "c107",
+    "type": "pin_name",
+    "subject": "USB1",
+    "pin": "7",
+    "value": "DN1",
+    "text": "USB1 引脚 7 的名称为 DN1。"
+   },
+   "verdict": "verified",
+   "evidence": "符号引脚：USB1.7 = DN1",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c108",
+   "type": "count",
+   "text": "工程讲解包包含 35 个元件位号。",
+   "claim": {
+    "id": "c108",
+    "type": "count",
+    "metric": "components",
+    "value": 35,
+    "text": "工程讲解包包含 35 个元件位号。",
+    "subject": null
+   },
+   "verdict": "verified",
+   "evidence": "components = 35",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c109",
+   "type": "count",
+   "text": "PCB1 的 track_count 为 677。",
+   "claim": {
+    "id": "c109",
+    "type": "count",
+    "metric": "tracks",
+    "value": 677,
+    "text": "PCB1 的 track_count 为 677。",
+    "subject": null
+   },
+   "verdict": "verified",
+   "evidence": "tracks = 677",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c110",
+   "type": "net_exists",
+   "text": "网络 +5V 存在于工程讲解包。",
+   "claim": {
+    "id": "c110",
+    "type": "net_exists",
+    "net": "+5V",
+    "text": "网络 +5V 存在于工程讲解包。",
+    "subject": null
+   },
+   "verdict": "verified",
+   "evidence": "原理图命名网络有 +5V",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c111",
+   "type": "net_exists",
+   "text": "网络 3V3 存在于工程讲解包。",
+   "claim": {
+    "id": "c111",
+    "type": "net_exists",
+    "net": "3V3",
+    "text": "网络 3V3 存在于工程讲解包。",
+    "subject": null
+   },
+   "verdict": "verified",
+   "evidence": "原理图命名网络有 3V3",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c112",
+   "type": "net_exists",
+   "text": "网络 GND 存在于工程讲解包。",
+   "claim": {
+    "id": "c112",
+    "type": "net_exists",
+    "net": "GND",
+    "text": "网络 GND 存在于工程讲解包。",
+    "subject": null
+   },
+   "verdict": "verified",
+   "evidence": "原理图命名网络有 GND",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c113",
+   "type": "net_exists",
+   "text": "网络 USB_VBUS 存在于工程讲解包。",
+   "claim": {
+    "id": "c113",
+    "type": "net_exists",
+    "net": "USB_VBUS",
+    "text": "网络 USB_VBUS 存在于工程讲解包。",
+    "subject": null
+   },
+   "verdict": "verified",
+   "evidence": "原理图命名网络有 USB_VBUS",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c114",
+   "type": "net_exists",
+   "text": "网络 NRST 存在于工程讲解包。",
+   "claim": {
+    "id": "c114",
+    "type": "net_exists",
+    "net": "NRST",
+    "text": "网络 NRST 存在于工程讲解包。",
+    "subject": null
+   },
+   "verdict": "verified",
+   "evidence": "原理图命名网络有 NRST",
+   "truth": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "id": "c115",
+   "type": "inference",
+   "text": "推断：LDO1 的 VIN 接 +5V、VOUT 接 3V3，且 3V3 网络连接 C3、C4 和 U1，因此该组器件构成 3V3 供电与去耦支路。",
+   "claim": {
+    "id": "c115",
+    "type": "inference",
+    "refs": [
+     "LDO1",
+     "C3",
+     "C4",
+     "U1"
+    ],
+    "nets": [
+     "+5V",
+     "3V3",
+     "GND"
+    ],
+    "text": "推断：LDO1 的 VIN 接 +5V、VOUT 接 3V3，且 3V3 网络连接 C3、C4 和 U1，因此该组器件构成 3V3 供电与去耦支路。",
+    "subject": null
+   },
+   "verdict": "inference",
+   "evidence": null,
+   "truth": null,
+   "error_kind": null,
+   "note": "模型推断，引用实体存在；结论未核验"
+  },
+  {
+   "id": "c116",
+   "type": "inference",
+   "text": "推断：USB1 的 DN1/DN2 与 DP1/DP2 分别接入 P815_USB_DM、P814_USB_DP，U1 与 H2 也连接这些网络，因此 USB 数据线连接到主控并引出到 H2。",
+   "claim": {
+    "id": "c116",
+    "type": "inference",
+    "refs": [
+     "USB1",
+     "U1",
+     "H2"
+    ],
+    "nets": [
+     "P815_USB_DM",
+     "P814_USB_DP",
+     "USB_VBUS"
+    ],
+    "text": "推断：USB1 的 DN1/DN2 与 DP1/DP2 分别接入 P815_USB_DM、P814_USB_DP，U1 与 H2 也连接这些网络，因此 USB 数据线连接到主控并引出到 H2。",
+    "subject": null
+   },
+   "verdict": "inference",
+   "evidence": null,
+   "truth": null,
+   "error_kind": null,
+   "note": "模型推断，引用实体存在；结论未核验"
+  },
+  {
+   "id": "c117",
+   "type": "inference",
+   "text": "推断：H1 的 SWCLK、SWDIO、3V3、GND 与 U1 的对应网络相连，因此 H1 可用作 SWD 调试接口。",
+   "claim": {
+    "id": "c117",
+    "type": "inference",
+    "refs": [
+     "H1",
+     "U1"
+    ],
+    "nets": [
+     "SWCLK",
+     "SWDIO",
+     "3V3",
+     "GND"
+    ],
+    "text": "推断：H1 的 SWCLK、SWDIO、3V3、GND 与 U1 的对应网络相连，因此 H1 可用作 SWD 调试接口。",
+    "subject": null
+   },
+   "verdict": "inference",
+   "evidence": null,
+   "truth": null,
+   "error_kind": null,
+   "note": "模型推断，引用实体存在；结论未核验"
+  },
+  {
+   "id": "c118",
+   "type": "inference",
+   "text": "推断：X2 的 1、3 脚接 P213、P212，2、4 脚接地，C10、C11 也分别接 P213、P212 到地，因此 X2 与 C10、C11 为主控时钟支路。",
+   "claim": {
+    "id": "c118",
+    "type": "inference",
+    "refs": [
+     "X2",
+     "C10",
+     "C11",
+     "U1"
+    ],
+    "nets": [
+     "P213",
+     "P212",
+     "GND"
+    ],
+    "text": "推断：X2 的 1、3 脚接 P213、P212，2、4 脚接地，C10、C11 也分别接 P213、P212 到地，因此 X2 与 C10、C11 为主控时钟支路。",
+    "subject": null
+   },
+   "verdict": "inference",
+   "evidence": null,
+   "truth": null,
+   "error_kind": null,
+   "note": "模型推断，引用实体存在；结论未核验"
+  },
+  {
+   "id": "c119",
+   "type": "inference",
+   "text": "推断：R3 连接 3V3 与 LED1 阳极网络，R4 连接 P402 与 LED2 阳极网络，两 LED 阴极接地，因此它们是两只指示灯支路。",
+   "claim": {
+    "id": "c119",
+    "type": "inference",
+    "refs": [
+     "LED1",
+     "R3",
+     "LED2",
+     "R4"
+    ],
+    "nets": [
+     "$1N2278",
+     "$1N2281",
+     "3V3",
+     "P402",
+     "GND"
+    ],
+    "text": "推断：R3 连接 3V3 与 LED1 阳极网络，R4 连接 P402 与 LED2 阳极网络，两 LED 阴极接地，因此它们是两只指示灯支路。",
+    "subject": null
+   },
+   "verdict": "inference",
+   "evidence": null,
+   "truth": null,
+   "error_kind": null,
+   "note": "模型推断，引用实体存在；结论未核验"
+  },
+  {
+   "id": "c120",
+   "type": "inference",
+   "text": "推断：R2 位于 +5V 与 USB_VBUS 之间，R5 位于 USB_VBUS 与地之间，USB1 的 VBUS 焊盘接 +5V，因此 R2、R5 可能用于 USB_VBUS 检测或分压。",
+   "claim": {
+    "id": "c120",
+    "type": "inference",
+    "refs": [
+     "R2",
+     "R5",
+     "USB1",
+     "U1"
+    ],
+    "nets": [
+     "+5V",
+     "USB_VBUS",
+     "GND"
+    ],
+    "text": "推断：R2 位于 +5V 与 USB_VBUS 之间，R5 位于 USB_VBUS 与地之间，USB1 的 VBUS 焊盘接 +5V，因此 R2、R5 可能用于 USB_VBUS 检测或分压。",
+    "subject": null
+   },
+   "verdict": "inference",
+   "evidence": null,
+   "truth": null,
+   "error_kind": null,
+   "note": "模型推断，引用实体存在；结论未核验"
+  }
+ ],
+ "refusals": [],
+ "schema_errors": [],
+ "note": "对账率只算可核验断言；推断不进分母；无数据不等于通过"
+}
