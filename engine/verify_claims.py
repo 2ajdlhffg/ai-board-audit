@@ -178,11 +178,18 @@ def _check(t: Truth, c: dict) -> dict:
         pins = [p for p in (comp or {}).get("pins", [])
                 if str(p.get("number")) == str(c["pin"])]
         if not pins:
+            # 变异测试抓到的洞：符号引脚表齐全却没这个脚号，是假话不是没数据
+            if (comp or {}).get("pins"):
+                have = sorted({str(p.get("number")) for p in comp["pins"]})
+                return _result(c, "refuted", kind="wrong_attr",
+                               truth=f"{ref} 没有 {c['pin']} 脚（符号共 {len(have)} 脚）")
             return _result(c, "unverifiable",
-                           note=f"符号里没有 {ref} 的 {c['pin']} 脚数据")
+                           note=f"符号里没有 {ref} 的引脚表")
         names = sorted({p["name"] for p in pins if p.get("name")})
-        if any(_norm(n) == _norm(c["value"]) or _norm(c["value"]) in _norm(n)
-               for n in names):
+        # 引脚名可写复合名的一段（P815 之于 P815/USB_DM），但不许子串蒙混
+        # （变异测试实测：「1」曾被「16」吞掉判真）
+        segments = {_norm(s) for n in names for s in re.split(r"[/,、]", n)}
+        if _norm(c["value"]) in segments or _norm(c["value"]) in {_norm(n) for n in names}:
             return _result(c, "verified", f"符号引脚：{ref}.{c['pin']} = {'/'.join(names)}")
         return _result(c, "refuted", kind="wrong_attr",
                        truth=f"{ref}.{c['pin']} 引脚名实际是 {'/'.join(names) or '空'}")
