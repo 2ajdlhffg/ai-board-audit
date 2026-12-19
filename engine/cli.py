@@ -4,7 +4,10 @@
     python -m engine.cli scan <工程> -o snapshot.json
     python -m engine.cli scan <工程> --pcb PCB1  # 人读摘要打到屏幕
 
-退出码：0 成功；2 工程/参数问题（找不到工程、指定的板不存在）。
+    python -m engine.cli pack snapshot.json -o pack.json
+    python -m engine.cli verify snapshot.json claims.json -o 对账报告.md
+
+退出码：0 成功/对账全过；1 对账有被推翻或格式错；2 工程/参数问题（找不到工程、指定的板不存在）。
 未布线、无 PCB 不是程序错误，照常出快照并在 warnings 里明说。
 """
 
@@ -16,6 +19,8 @@ import sys
 from pathlib import Path
 
 from .parse_eprj3 import build_snapshot
+from .report import reconciliation_report
+from .verify_claims import explain_pack, verify
 
 
 def summary(snap: dict) -> str:
@@ -78,7 +83,35 @@ def main(argv=None) -> int:
         if name == "scan":
             cmd.add_argument("-o", "--out", help="快照 JSON 输出路径")
             cmd.add_argument("--summary-out", help="人读摘要 Markdown 输出路径")
+    pk = sub.add_parser("pack", help="快照 JSON -> 喂模型的精简讲解包")
+    pk.add_argument("snapshot"); pk.add_argument("-o", "--out")
+    vf = sub.add_parser("verify", help="断言表对快照确定性对账（存档回放同路）")
+    vf.add_argument("snapshot"); vf.add_argument("claims")
+    vf.add_argument("-o", "--out", help="对账报告 Markdown 输出路径")
+    vf.add_argument("--json-out", help="对账结果 JSON 输出路径")
+    vf.add_argument("--lecture", help="模型讲解原文 Markdown，附进报告")
     args = parser.parse_args(argv)
+    if args.command in ("pack", "verify"):
+        try:
+            snap = json.loads(Path(args.snapshot).read_text(encoding="utf-8"))
+            if args.command == "pack":
+                text = json.dumps(explain_pack(snap), ensure_ascii=False, indent=1)
+                if args.out: Path(args.out).write_text(text, encoding="utf-8")
+                else: print(text)
+                return 0
+            doc = json.loads(Path(args.claims).read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError) as exc:
+            print(f"错误：{exc}", file=sys.stderr); return 2
+        outcome = verify(snap, doc)
+        lecture = Path(args.lecture).read_text(encoding="utf-8") if args.lecture else None
+        text = reconciliation_report(snap, outcome, lecture)
+        if args.json_out:
+            Path(args.json_out).write_text(json.dumps(outcome, ensure_ascii=False, indent=1), encoding="utf-8")
+        if args.out: Path(args.out).write_text(text, encoding="utf-8")
+        print(text)
+        m = outcome["metrics"]
+        # 退出码：0 全过；1 有被推翻/格式错（给脚本和 Agent 判断用）；2 输入问题
+        return 1 if (m["refuted"] or outcome["schema_errors"]) else 0
     try:
         snap = build_snapshot(args.project, pcb=args.pcb, schematic=args.sch)
     except (FileNotFoundError, ValueError, json.JSONDecodeError) as exc:
