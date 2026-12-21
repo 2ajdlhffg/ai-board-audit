@@ -8,6 +8,10 @@
 #嘉立创EDA AI生态热身赛
 
 [![test](https://github.com/2ajdlhffg/ai-board-audit/actions/workflows/test.yml/badge.svg)](https://github.com/2ajdlhffg/ai-board-audit/actions/workflows/test.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
+MIT 开源：代码与文档可自由使用、修改和再分发（含商用），保留版权与
+许可声明即可，详见 [LICENSE](LICENSE)。
 
 ![自有课程板静态渲染：红虚线是两处漏布，U15.4 地脚孤立是第三处](cases/course_board/board.png)
 
@@ -254,3 +258,12 @@ Hy4 / 千问 / Step / 小米，结构化断言全部可解析、器件覆盖 35/
 自有候选板仍无红黄（3 个有铜命名孤网降为疑似提醒，另一头是
 自定义铜/链尾，正该人确认）、故障注入预期表仍全中、20 项测试
 全过。
+
+## 许可证
+
+本仓库的代码与文档以 [MIT License](LICENSE) 开源：可自由使用、复制、
+修改、合并、发布和再分发，包括商用，只需在副本中保留版权与许可声明；
+软件按「原样」提供，不作任何担保。
+
+说明边界：MIT 覆盖本仓自有代码、文档与随仓自有案例样本；文中提到的
+官方公开样本未进仓，其权利归原作者，复现时按各目录说明自行获取。
