@@ -4,6 +4,7 @@
     python -m engine.cli scan <工程> -o snapshot.json
     python -m engine.cli scan <工程> --pcb PCB1  # 人读摘要打到屏幕
 
+    python -m engine.cli audit <工程> --out-dir 审板结果   # 一条龙：快照+讲解包+门禁+判决报告
     python -m engine.cli pack snapshot.json -o pack.json
     python -m engine.cli verify snapshot.json claims.json -o 对账报告.md
 
@@ -74,7 +75,15 @@ def summary(snap: dict) -> str:
     return "\n".join(lines)
 
 
+def _utf8_console():
+    # Windows 中文控制台默认 GBK，🔴 等符号会让 print 直接崩；统一 UTF-8
+    for stream in (sys.stdout, sys.stderr):
+        try: stream.reconfigure(encoding="utf-8", errors="replace")
+        except (AttributeError, ValueError): pass
+
+
 def main(argv=None) -> int:
+    _utf8_console()
     parser = argparse.ArgumentParser(prog="board-verdict",
                                      description="AI画的板，我敢下单吗")
     sub = parser.add_subparsers(dest="command", required=True)
@@ -104,12 +113,48 @@ def main(argv=None) -> int:
     mu.add_argument("--seed", type=int, default=20261219)
     mu.add_argument("--count", type=int)
     mu.add_argument("-o", "--out"); mu.add_argument("--json-out")
+    au = sub.add_parser("audit", help="一条龙：工程 -> 快照+讲解包+六门禁+判决报告（给了 --claims 再加讲解对账）")
+    au.add_argument("project", help=".eprj3 文件或工程目录")
+    au.add_argument("--pcb"); au.add_argument("--sch")
+    au.add_argument("--out-dir", default="审板结果", help="结果目录（默认 ./审板结果）")
+    au.add_argument("--claims", help="模型断言表 JSON，给了就一起对账")
+    au.add_argument("--lecture", help="模型讲解原文 Markdown")
+    au.add_argument("--before", help="上一次 checks.json，出复检对比")
     ij = sub.add_parser("inject", help="故障注入到工程副本（原工程不动）")
     ij.add_argument("project"); ij.add_argument("dst")
     ij.add_argument("--lcsc", required=True); ij.add_argument("--net", required=True)
     ij.add_argument("--power-net", required=True)
     ij.add_argument("--designator", required=True); ij.add_argument("--pcb")
     args = parser.parse_args(argv)
+    if args.command == "audit":
+        try:
+            snap = build_snapshot(args.project, pcb=args.pcb, schematic=args.sch)
+            checks = run_checks(snap); verdict = judge(snap, checks)
+            diff = (diff_checks(json.loads(Path(args.before).read_text(encoding="utf-8")), checks)
+                    if args.before else None)
+            out = Path(args.out_dir); out.mkdir(parents=True, exist_ok=True)
+            dump = lambda name, obj: (out/name).write_text(
+                json.dumps(obj, ensure_ascii=False, indent=1), encoding="utf-8")
+            dump("snapshot.json", snap); dump("pack.json", explain_pack(snap))
+            dump("checks.json", checks)
+            parts = [summary(snap), "", verdict_report(snap, checks, verdict, diff)]
+            bad = verdict["level"] in ("do_not_order", "not_ready")
+            if args.claims:
+                doc = json.loads(Path(args.claims).read_text(encoding="utf-8"))
+                outcome = verify(snap, doc); dump("verify.json", outcome)
+                lecture = Path(args.lecture).read_text(encoding="utf-8") if args.lecture else None
+                parts += ["", reconciliation_report(snap, outcome, lecture)]
+                bad = bad or bool(outcome["metrics"]["refuted"] or outcome["schema_errors"])
+            else:
+                parts += ["", "讲解对账还没跑：把 pack.json 喂给大模型出断言表后，"
+                          "重跑 audit --claims claims.json，或单独跑 verify。"]
+            text = "\n".join(parts)
+            (out/"审板报告.md").write_text(text + "\n", encoding="utf-8")
+        except (OSError, ValueError, json.JSONDecodeError) as exc:
+            print(f"错误：{exc}", file=sys.stderr); return 2
+        print(text)
+        print(f"\n结果已写：{out}/（snapshot.json / pack.json / checks.json / 审板报告.md）", file=sys.stderr)
+        return 1 if bad else 0
     if args.command == "inject":
         try:
             m = inject(args.project, args.dst, args.lcsc, args.net,

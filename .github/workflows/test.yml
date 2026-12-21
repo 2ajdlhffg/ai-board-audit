@@ -1,0 +1,25 @@
+name: test
+on: [push, pull_request]
+jobs:
+  test:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python: ["3.10", "3.12"]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: 回归测试（纯标准库，无需装依赖/EDA）
+        run: python -m unittest discover -s tests -v
+      - name: 随仓案例（合成注入 + 案例1真板预期表）
+        run: python cases/run_cases.py
+      - name: audit 一条龙冒烟（案例1有3条红，退出码1=查出问题，不是崩）
+        shell: bash
+        run: |
+          set +e
+          python -m engine.cli audit cases/course_board/project --out-dir audit-out
+          code=$?
+          test "$code" = "1" && test -f audit-out/审板报告.md && test -f audit-out/checks.json

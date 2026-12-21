@@ -93,10 +93,35 @@ python -m engine.cli verify snapshot.json claims.json -o 对账报告.md --lectu
 有被推翻的：照报告改讲解或承认讲错，不许改断言表凑绿后假装没发生；
 修正版另存，原始记录保留。被拦下原文照展示。
 
-### 5. 门禁与判决
+### 5. 门禁与判决（程序的活）
 
-六项下单门禁与判决见 README 进度（D3）。在它就绪前，不要凭讲解
-直接给「敢下单」结论；先给对账报告和查不了清单。
+```bash
+python -m engine.cli check snapshot.json --json-out checks.json
+python -m engine.cli check snapshot2.json --before checks.json   # 改完复检对比
+```
+
+六项确定性门禁：无 C 号/买不到料、位号一致性、引脚焊盘差异、
+网络无铜/漏布线（单焊盘孤网、层间可达是它的子项，不吹八项）、
+电源线宽、铜距板边。每条带证据、人话和「EDA 里点哪里改」；
+无数据标无法检查，丝印警告词等只疑似提醒、不进判决。
+判决四档：未布线=还不能下单；有红=先别下单+先修 3 条；
+只有黄=可以下单但先看黄项；全绿也必须附查不了清单
+（镜像、极性、封装对实物、耐压、外壳、功能、库存、自定义图元
+连通性、几何间距与短路归原生 DRC），永不说无边界「放心下单」。
+退出码 1 = 有红/未就绪，不是程序崩了，报告照给用户，别盲重试。
+
+### 0. 一条龙（用户只给工程时优先）
+
+```bash
+python -m engine.cli audit <工程> --out-dir 审板结果
+# 出 snapshot.json / pack.json / checks.json / 审板报告.md
+# 讲解+断言表写好后：audit <工程> --claims claims.json --lecture lecture.md
+```
+
+完整闭环顺序：audit 拿快照、讲解包和判决 → 你讲解+断言表 →
+带 --claims 重跑 audit 对账 → 有红先修 3 条 → 用户在 EDA 改完
+用 --before 旧 checks.json 复检，看修掉/新增/还在。判决和对账
+永远是程序给的，你只转述和解释，不许自己改判。
 
 ## 检查目录（对账层）
 

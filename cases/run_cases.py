@@ -10,6 +10,9 @@ import sys
 import tempfile
 from pathlib import Path
 
+for _st in (sys.stdout, sys.stderr):
+    try: _st.reconfigure(encoding="utf-8", errors="replace")
+    except (AttributeError, ValueError): pass
 sys.path.insert(0, str(Path(__file__).parent.parent))
 from engine.checks import run_checks          # noqa: E402
 from engine.inject import inject              # noqa: E402

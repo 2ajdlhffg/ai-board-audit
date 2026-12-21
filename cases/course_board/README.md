@@ -5,14 +5,15 @@
 `project/`。入仓前扫过个人信息：姓名/学校/学号/电话/邮箱/账号昵称零命中，
 图框 Drawn By 为空；工程索引里唯一的账号 UUID 已清零，设计数据未改。
 
-一审真抓到两处漏布：`U6_3`（U6.3–U7.2）、`U9_3`（U9.3–U10.2）
-零走线零过孔；异形板框如实标「铜距板边无法检查」。第一版工具其实没
+一审真抓到 3 条红：两处漏布 `U6_3`（U6.3–U7.2）、`U9_3`（U9.3–U10.2）
+零走线零过孔（EDA 原生飞线/DRC 实锤），外加 `U15.4` 地脚孤立
+（同封装另 23 颗同脚都接 GND；单焊盘孤网飞线不生成，静态对照、
+GUI 复看待补）；异形板框如实标「铜距板边无法检查」。第一版工具其实没
 报出来（无铜门禁只查命名网络、图框误报成器件），修复过程在提交历史里。
 
 ```bash
 python cases/run_cases.py    # 默认就跑本案例并核预期表
-python -m engine.cli scan cases/course_board/project -o snapshot.json
-python -m engine.cli check snapshot.json
+python -m engine.cli audit cases/course_board/project   # 一条龙，退出码1=有红
 ```
 
 `board.png` 是快照静态渲染（红虚线标两处漏布），不是 EDA 截图；
