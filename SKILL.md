@@ -114,8 +114,13 @@ python -m engine.cli check snapshot2.json --before checks.json   # 改完复检�
 
 ```bash
 python -m engine.cli audit <工程> --out-dir 审板结果
-# 出 snapshot.json / pack.json / checks.json / 审板报告.md
+# 出 snapshot.json / pack.json / checks.json / 审板报告.md / 判决报告.html
+# 判决报告.html 是单文件自包含判决书（大章+红黄逐条+查不了清单），
+# 双击即看、无需联网，给用户看/截图优先用它；工程旁 board.png 自动
+# 内嵌，--board-image 指定板图，--html 另存路径；已有快照单独出：
+# python -m engine.cli check snapshot.json --html 判决报告.html
 # 讲解+断言表写好后：audit <工程> --claims claims.json --lecture lecture.md
+# （对账结果会并进同一页 HTML）
 ```
 
 完整闭环顺序：audit 拿快照、讲解包和判决 → 你讲解+断言表 →

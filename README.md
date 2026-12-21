@@ -17,11 +17,17 @@
 git clone https://github.com/2ajdlhffg/ai-board-audit && cd ai-board-audit
 python -m engine.cli audit cases/course_board/project   # 审随仓真板：3 条红
 python cases/run_cases.py                                # 注入台+案例预期表
-python -m unittest discover -s tests                     # 22 项回归
+python -m unittest discover -s tests                     # 27 项回归
 ```
 
 审自己的板：`python -m engine.cli audit <你的工程.eprj3>`，结果在
-`审板结果/`（快照、讲解包、门禁 JSON、判决报告）。把讲解包喂给
+`审板结果/`（快照、讲解包、门禁 JSON、判决报告 Markdown + 一页
+`判决报告.html`）。HTML 是单文件自包含的判决书：大章先行、红/黄项
+逐条证据+人话+去 EDA 哪里改、查不了清单，双击即看、无需联网，
+打印/截图友好；工程旁有 `board.png` 会自动 base64 内嵌（或
+`--board-image <图>` 指定，没有就无图），`--html <路径>` 可另存一份。
+已有快照时 `python -m engine.cli check snapshot.json --html 判决报告.html`
+单独出。把讲解包喂给
 任意大模型出断言表后 `--claims claims.json` 重跑，即得逐句对账。
 Agent 用法见 [SKILL.md](SKILL.md)。
 

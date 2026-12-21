@@ -4,7 +4,8 @@
     python -m engine.cli scan <工程> -o snapshot.json
     python -m engine.cli scan <工程> --pcb PCB1  # 人读摘要打到屏幕
 
-    python -m engine.cli audit <工程> --out-dir 审板结果   # 一条龙：快照+讲解包+门禁+判决报告
+    python -m engine.cli audit <工程> --out-dir 审板结果   # 一条龙：快照+讲解包+门禁+判决报告（md+单文件HTML）
+    python -m engine.cli check snapshot.json --html 判决报告.html  # 已有快照时单独出 HTML
     python -m engine.cli pack snapshot.json -o pack.json
     python -m engine.cli verify snapshot.json claims.json -o 对账报告.md
 
@@ -19,6 +20,7 @@ import json
 import sys
 from pathlib import Path
 
+from .html_report import html_report
 from .parse_eprj3 import build_snapshot
 from .checks import run_checks
 from .inject import inject
@@ -75,6 +77,34 @@ def summary(snap: dict) -> str:
     return "\n".join(lines)
 
 
+def _board_image(explicit, project=None):
+    """板图 base64 内嵌用。显式给了就必须读到（读不到报错，不静默）；
+    没给时 audit 自动找工程目录内/旁边的 board.png（案例1即如此），
+    找不到就无图降级。只收 png/jpg 且 ≤3MB，防报告被大图撑爆。"""
+    candidates = [Path(explicit)] if explicit else []
+    if not explicit and project:
+        p = Path(project)
+        candidates = [p / "board.png", p.parent / "board.png"]
+    for path in candidates:
+        if not path.is_file():
+            if explicit:
+                raise ValueError(f"板图不存在：{path}")
+            continue
+        data = path.read_bytes()
+        if len(data) > 3 * 1024 * 1024:
+            if explicit:
+                raise ValueError(f"板图超过 3MB，不内嵌：{path}")
+            return None, "image/png"
+        mime = ("image/png" if data[:8] == b"\x89PNG\r\n\x1a\n"
+                else "image/jpeg" if data[:3] == b"\xff\xd8\xff" else None)
+        if mime is None:
+            if explicit:
+                raise ValueError(f"板图只支持 PNG/JPG：{path}")
+            return None, "image/png"
+        return data, mime
+    return None, "image/png"
+
+
 def _utf8_console():
     # Windows 中文控制台默认 GBK，🔴 等符号会让 print 直接崩；统一 UTF-8
     for stream in (sys.stdout, sys.stderr):
@@ -107,6 +137,8 @@ def main(argv=None) -> int:
     ck.add_argument("snapshot"); ck.add_argument("-o", "--out")
     ck.add_argument("--json-out", help="门禁结果 JSON（复检对比用）")
     ck.add_argument("--before", help="上一次门禁 JSON，出复检对比")
+    ck.add_argument("--html", help="一页 HTML 判决报告输出路径（单文件双击即看）")
+    ck.add_argument("--board-image", help="板图 PNG/JPG，base64 内嵌进 HTML")
     mu = sub.add_parser("mutate", help="程序化变异测试：随机改真断言看对账抓多少")
     mu.add_argument("snapshot")
     mu.add_argument("--claims", help="模型存档断言；不给则从快照派生（非模型成绩）")
@@ -120,6 +152,9 @@ def main(argv=None) -> int:
     au.add_argument("--claims", help="模型断言表 JSON，给了就一起对账")
     au.add_argument("--lecture", help="模型讲解原文 Markdown")
     au.add_argument("--before", help="上一次 checks.json，出复检对比")
+    au.add_argument("--html", help="HTML 判决报告另存路径（默认已附带 审板结果/判决报告.html）")
+    au.add_argument("--board-image",
+                    help="板图 PNG/JPG 内嵌进 HTML；不给则自动找工程旁 board.png，没有就无图")
     ij = sub.add_parser("inject", help="故障注入到工程副本（原工程不动）")
     ij.add_argument("project"); ij.add_argument("dst")
     ij.add_argument("--lcsc", required=True); ij.add_argument("--net", required=True)
@@ -139,6 +174,7 @@ def main(argv=None) -> int:
             dump("checks.json", checks)
             parts = [summary(snap), "", verdict_report(snap, checks, verdict, diff)]
             bad = verdict["level"] in ("do_not_order", "not_ready")
+            outcome = lecture = None
             if args.claims:
                 doc = json.loads(Path(args.claims).read_text(encoding="utf-8"))
                 outcome = verify(snap, doc); dump("verify.json", outcome)
@@ -150,10 +186,17 @@ def main(argv=None) -> int:
                           "重跑 audit --claims claims.json，或单独跑 verify。"]
             text = "\n".join(parts)
             (out/"审板报告.md").write_text(text + "\n", encoding="utf-8")
+            img, mime = _board_image(args.board_image, args.project)
+            page = html_report(snap, checks, verdict, diff, outcome,
+                               lecture, img, mime)
+            (out/"判决报告.html").write_text(page, encoding="utf-8")
+            if args.html:
+                Path(args.html).write_text(page, encoding="utf-8")
         except (OSError, ValueError, json.JSONDecodeError) as exc:
             print(f"错误：{exc}", file=sys.stderr); return 2
         print(text)
-        print(f"\n结果已写：{out}/（snapshot.json / pack.json / checks.json / 审板报告.md）", file=sys.stderr)
+        print(f"\n结果已写：{out}/（snapshot.json / pack.json / checks.json / "
+              "审板报告.md / 判决报告.html，双击 HTML 即看）", file=sys.stderr)
         return 1 if bad else 0
     if args.command == "inject":
         try:
@@ -179,9 +222,14 @@ def main(argv=None) -> int:
             verdict = judge(snap, checks)
             diff = (diff_checks(json.loads(Path(args.before).read_text(encoding="utf-8")), checks)
                     if args.before else None)
-        except (OSError, json.JSONDecodeError) as exc:
+            img, mime = _board_image(args.board_image)
+        except (OSError, ValueError, json.JSONDecodeError) as exc:
             print(f"错误：{exc}", file=sys.stderr); return 2
         text = verdict_report(snap, checks, verdict, diff)
+        if args.html:
+            Path(args.html).write_text(
+                html_report(snap, checks, verdict, diff, board_image=img,
+                            board_image_mime=mime), encoding="utf-8")
         if args.json_out:
             Path(args.json_out).write_text(
                 json.dumps(checks, ensure_ascii=False, indent=1), encoding="utf-8")
