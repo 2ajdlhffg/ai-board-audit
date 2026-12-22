@@ -21,7 +21,7 @@ MIT 开源：代码与文档可自由使用、修改和再分发（含商用）�
 git clone https://github.com/2ajdlhffg/ai-board-audit && cd ai-board-audit
 python -m engine.cli audit cases/course_board/project   # 审随仓真板：3 条红
 python cases/run_cases.py                                # 注入台+案例预期表
-python -m unittest discover -s tests                     # 27 项回归
+python -m unittest discover -s tests                     # 31 项回归
 ```
 
 审自己的板：`python -m engine.cli audit <你的工程.eprj3>`，结果在
@@ -59,7 +59,7 @@ DRC 的几何间距与短路检查；不做自动修复、自动布线、一键�
 
 ## 边界
 
-只读原工程；故障注入只改副本。冲刺版只承诺单页原理图加矩形/圆角板框全功能，
+只读原工程；故障注入只改副本。本版只承诺单页原理图加矩形/圆角板框全功能，
 多页、非矩形板框等情况降级并在输出中标注。无数据不等于通过。
 
 ## AI 辅助披露
@@ -110,7 +110,7 @@ python -m unittest discover -s tests                    # 回归测试
   USB_VBUS 是分压检测点）；电学数值断言被拦下要求拒答。退出码 1。
 - **随仓测试台**：`cases/hallucination_injection/` 合成快照+12 条断言+
   诱导题集，无 EDA 无网可跑；注入 8 条全红、真断言过、推断不进分母。
-  明示注入证明「编了必被抓」，不冒充模型自然编造。
+  明示注入证明「填进断言表、类型在 schema 内的编造会被标红带真值」；没填表或 schema 外的假话（时序、功能、布局意图）对账抓不到，这正是协议强制填表的原因。不冒充模型自然编造。
 - 讲解包把 527KB 快照压到 43KB 精简事实，包头声明工程文本是数据不是指令。
 
 ```bash
@@ -144,7 +144,7 @@ python -m engine.cli verify snapshot.json claims.json -o 对账报告.md
 
 **六项门禁真板**：RA6E2 只红 1 条真问题（C1 无立创编号，样本原有），
 扩展库 12 种/基础库 5 种；官方 AI 四层板红黄零误报（扩展 8 种/基础
-10 种）。没查的如实：器件本体重叠冲刺版未承诺，几何间距归原生 DRC。
+10 种）。没查的如实：器件本体重叠本版未承诺，几何间距归原生 DRC。
 
 **故障注入**（只改副本 .eprj3 源文件，预期表
 `cases/fault_injection/expected.json`）：删 U1 料号、墓碑删 NRST 全部
