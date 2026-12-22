@@ -40,6 +40,8 @@ body{margin:0;background:#ece7db;color:#1d1a14;
 h1{font-family:"Noto Serif SC","Songti SC",SimSun,serif;font-size:30px;
  margin:0 0 4px;line-height:1.3}
 .sub{color:#6b6250;font-size:14px;margin:0 0 26px}
+.casenote{border:2px solid #b91c1c;background:#fdf0f0;padding:12px 16px;
+ margin:0 0 22px;font-size:15px;font-weight:700}
 .verdict{position:relative;border:2px solid #1d1a14;padding:26px 28px 22px;
  margin-bottom:28px;background:#fffdf7}
 .verdict .headline{font-family:"Noto Serif SC","Songti SC",SimSun,serif;
@@ -120,7 +122,7 @@ def _section(title: str, findings: list[dict], empty: str = "") -> str:
     return f"<h2>{title}</h2>" + "".join(_card(f) for f in findings)
 
 
-def _claims_section(outcome, lecture) -> str:
+def _claims_section(outcome, lecture, claims_note=None) -> str:
     if outcome is None:
         return ("<h2>AI 讲解对账</h2><p>讲解对账还没跑：把 pack.json 喂给大模型"
                 "出断言表后，重跑 audit --claims claims.json，逐句对账结果"
@@ -150,6 +152,14 @@ def _claims_section(outcome, lecture) -> str:
         f"<tr><th>{_e(k)}</th><td>{_e(v)}</td></tr>" for k, v in rows)
         + "</table>")
     out.append("<p>少说少错刷不了分：对账率旁边永远放着覆盖率和推断占比。</p>")
+    # 口径行紧贴对账表、同字号：数字不许脱离构造方式引用。调用方给了
+    # 本次口径（如非盲测/穷举）就原文展示；没给也保留通用边界。
+    if claims_note:
+        out.append(f'<p class="scope"><strong>口径：</strong>{_e(claims_note)}</p>')
+    out.append("<p>对账只核对已填进结构化断言表、且类型在 schema 内的"
+               "陈述；条数与覆盖率取决于断言表怎么构造（全焊盘穷举会"
+               "拉满），不等于模型自然讲解准确率。是否盲测以本页口径行/"
+               "讲解原文为准。</p>")
     bad = [r for r in outcome["results"]
            if r["verdict"] in ("refuted", "unverifiable")]
     out.append("<h2>被拦下的（原文照展示）</h2>")
@@ -178,8 +188,14 @@ def html_report(snap: dict, checks: dict, verdict: dict,
                 diff: dict | None = None, outcome: dict | None = None,
                 lecture: str | None = None,
                 board_image: bytes | None = None,
-                board_image_mime: str = "image/png") -> str:
-    """生成单文件 HTML。board_image 给了就 base64 内嵌，不给就不出图。"""
+                board_image_mime: str = "image/png",
+                claims_note: str | None = None,
+                case_note: str | None = None) -> str:
+    """生成单文件 HTML。board_image 给了就 base64 内嵌，不给就不出图。
+
+    case_note 是调用方给的案例披露（如这块板的来历），紧跟标题、
+    在判决之前正常字号展示——截图只截上半屏也带得走。不给就不出，
+    生成器不替任何一块板编来历。"""
     name = (snap.get("project") or {}).get("name") or "未命名工程"
     stamp_text, stamp_cls = STAMP.get(verdict["level"], ("判决", "amber"))
     findings = checks["findings"]
@@ -193,7 +209,10 @@ def html_report(snap: dict, checks: dict, verdict: dict,
         f'<span class="chip red">🔴 红项 {len(reds)}</span>',
         f'<span class="chip yellow">🟡 黄项 {len(yellows)}</span>',
         f'<span class="chip unable">⚪ 无法检查 {len(unable)}</span>',
-        f'<span class="chip suspect">👀 疑似提醒 {len(rest)}</span>',
+        f'<span class="chip suspect">👀 疑似提醒 '
+        f'{sum(1 for f in rest if f["severity"] == "suspect")}</span>',
+        f'<span class="chip suspect">ℹ️ 信息 '
+        f'{sum(1 for f in rest if f["severity"] == "info")}</span>',
     ])
     parts = [
         "<!DOCTYPE html>",
@@ -206,6 +225,7 @@ def html_report(snap: dict, checks: dict, verdict: dict,
         '<p class="sub">先审 AI 的嘴，再决定能不能下单。执行可以交给 AI，'
         "确认不能也交给同一个 AI——本页结论由确定性程序对工程文件逐条"
         "核对得出，只读原工程。</p>",
+        (f'<p class="casenote">{_e(case_note)}</p>' if case_note else ""),
         '<section class="verdict">',
         f'<div class="stamp {stamp_cls}">{_e(stamp_text)}</div>',
         f'<p class="headline">{_e(verdict["headline"])}</p>',
@@ -215,8 +235,13 @@ def html_report(snap: dict, checks: dict, verdict: dict,
     if verdict["fix_first"]:
         parts.append("<h2>先修这几条</h2><ol class=\"fixfirst\">" + "".join(
             f"<li><strong>{_e(f['message'])}</strong><br>"
-            f"证据：{_e(f['evidence'])}<br>在 EDA 里：{_e(f['fix'])}</li>"
-            for f in verdict["fix_first"]) + "</ol>")
+            f"证据：{_e(f['evidence'])}<br>在 EDA 里：{_e(f['fix'])}"
+            + (f"<br><strong>⚠️ {_e(f['fix_first_note'])}</strong>"
+               if f.get("fix_first_note") else "")
+            + "</li>"
+            for f in verdict["fix_first"]) + "</ol>"
+            + (f"<p>{_e(verdict['fix_first_more'])}</p>"
+               if verdict.get("fix_first_more") else ""))
     if board_image:
         b64 = base64.b64encode(board_image).decode("ascii")
         parts.append(
@@ -246,7 +271,7 @@ def html_report(snap: dict, checks: dict, verdict: dict,
             f"<li>还在 {len(diff['remaining'])} 条："
             f"{_e('、'.join(f['id'] for f in diff['remaining']) or '无')}</li>"
             "</ul>")
-    parts.append(_claims_section(outcome, lecture))
+    parts.append(_claims_section(outcome, lecture, claims_note))
     parts.append("<h2>查不了清单（全绿也不删）</h2>"
                  '<ul class="unchecked">' + "".join(
                      f"<li>{_e(x)}</li>" for x in verdict["unchecked"])

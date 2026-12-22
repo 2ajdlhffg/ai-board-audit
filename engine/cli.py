@@ -139,6 +139,8 @@ def main(argv=None) -> int:
     ck.add_argument("--before", help="上一次门禁 JSON，出复检对比")
     ck.add_argument("--html", help="一页 HTML 判决报告输出路径（单文件双击即看）")
     ck.add_argument("--board-image", help="板图 PNG/JPG，base64 内嵌进 HTML")
+    ck.add_argument("--case-note",
+                    help="案例披露一句话（如板的来历），HTML 顶部判决前正常字号展示")
     mu = sub.add_parser("mutate", help="程序化变异测试：随机改真断言看对账抓多少")
     mu.add_argument("snapshot")
     mu.add_argument("--claims", help="模型存档断言；不给则从快照派生（非模型成绩）")
@@ -151,6 +153,10 @@ def main(argv=None) -> int:
     au.add_argument("--out-dir", default="审板结果", help="结果目录（默认 ./审板结果）")
     au.add_argument("--claims", help="模型断言表 JSON，给了就一起对账")
     au.add_argument("--lecture", help="模型讲解原文 Markdown")
+    au.add_argument("--case-note",
+                    help="案例披露一句话（如板的来历），HTML 顶部判决前正常字号展示")
+    au.add_argument("--claims-note",
+                    help="本次对账口径一句话（如非盲测/穷举构造），紧贴 HTML 对账表同字号展示")
     au.add_argument("--before", help="上一次 checks.json，出复检对比")
     au.add_argument("--html", help="HTML 判决报告另存路径（默认已附带 审板结果/判决报告.html）")
     au.add_argument("--board-image",
@@ -188,7 +194,9 @@ def main(argv=None) -> int:
             (out/"审板报告.md").write_text(text + "\n", encoding="utf-8")
             img, mime = _board_image(args.board_image, args.project)
             page = html_report(snap, checks, verdict, diff, outcome,
-                               lecture, img, mime)
+                               lecture, img, mime,
+                               claims_note=args.claims_note,
+                               case_note=args.case_note)
             (out/"判决报告.html").write_text(page, encoding="utf-8")
             if args.html:
                 Path(args.html).write_text(page, encoding="utf-8")
@@ -229,7 +237,8 @@ def main(argv=None) -> int:
         if args.html:
             Path(args.html).write_text(
                 html_report(snap, checks, verdict, diff, board_image=img,
-                            board_image_mime=mime), encoding="utf-8")
+                            board_image_mime=mime,
+                            case_note=args.case_note), encoding="utf-8")
         if args.json_out:
             Path(args.json_out).write_text(
                 json.dumps(checks, ensure_ascii=False, indent=1), encoding="utf-8")

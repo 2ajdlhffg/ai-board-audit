@@ -11,7 +11,7 @@ UNCHECKED = [
     "镜像（器件/丝印翻面）", "极性电气方向对不对", "封装与实物是否一致",
     "耐压/电流/散热", "外壳与机械配合", "电路功能是否成立",
     "实时库存与价格", "几何间距与短路（请跑嘉立创EDA原生 DRC）",
-    "器件本体重叠（冲刺版未承诺）",
+    "器件本体重叠（本版未承诺）",
     "自定义图元连通性（非元件焊盘的铜/孔/触摸区搭没搭上）",
 ]
 MARK = {"red": "🔴", "yellow": "🟡", "unable": "⚪", "suspect": "👀", "info": "ℹ️"}
@@ -39,16 +39,37 @@ def judge(snap: dict, checks: dict) -> dict:
     else:
         level = "green_with_bounds"
         headline = "六项门禁没查出红黄项——但这不是「放心下单」，没查的在下面"
-    # 先修 3 条：红优先，同检查同根因只占一个名额
-    first, seen = [], set()
-    for f in reds + yellows:
-        if f["check"] in seen and len(first) >= 1:
-            continue
-        seen.add(f["check"])
-        first.append(f)
-        if len(first) == 3:
-            break
-    return {"level": level, "headline": headline, "fix_first": first[:3],
+    # 先修清单：同类型不等于同根因（两处漏布是两个网络、两个位置，
+    # 合并掉一条用户就会漏修）。红项 <=3 时逐条全列、不合并；红项
+    # >3 时才按检查类型合并到最多 3 条，每条明写「另有 N 条同类」，
+    # 没进清单的类型另行计数——完整清单永远在红项逐条里。无红时
+    # 黄项同规则。
+    pool = reds or yellows
+    first, more = [], None
+    if len(pool) <= 3:
+        first = [dict(f, same_type_extra=0) for f in pool]
+        if reds and len(first) < 3:  # 红全列后有空位才补黄，不挤掉红
+            first += [dict(f, same_type_extra=0)
+                      for f in yellows[:3 - len(first)]]
+    else:
+        groups = {}
+        for f in pool:
+            groups.setdefault(f["check"], []).append(f)
+        shown = list(groups.values())[:3]
+        for g in shown:
+            item = dict(g[0], same_type_extra=len(g) - 1)
+            if len(g) > 1:
+                item["fix_first_note"] = (
+                    f"另有 {len(g) - 1} 条同类（不同网络/位置，不是同一处），"
+                    "见完整逐条清单，别只修这一条")
+            first.append(item)
+        rest = list(groups.values())[3:]
+        if rest:
+            more = (f"先修清单只列前 3 类；另有 {len(rest)} 类、"
+                    f"{sum(len(g) for g in rest)} 条未进先修清单，"
+                    "见完整逐条清单。")
+    return {"level": level, "headline": headline, "fix_first": first,
+            "fix_first_more": more,
             "reds": len(reds), "yellows": len(yellows),
             "unable": [f["message"] for f in unable],
             "unchecked": UNCHECKED,
@@ -79,6 +100,10 @@ def verdict_report(snap: dict, checks: dict, verdict: dict,
             lines += [f"{i}. {MARK[f['severity']]} {f['message']}",
                       f"   - 证据：{f['evidence']}",
                       f"   - 在 EDA 里：{f['fix']}"]
+            if f.get("fix_first_note"):
+                lines.append(f"   - ⚠️ {f['fix_first_note']}")
+        if verdict.get("fix_first_more"):
+            lines.append(verdict["fix_first_more"])
         lines.append("")
     lines += ["## 六项门禁逐条", ""]
     gate = [f for f in checks["findings"] if f["in_verdict"]]

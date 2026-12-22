@@ -367,7 +367,7 @@ def run_checks(snap: dict) -> dict:
         outline = pcb.get("outline")
         if not outline or outline.get("kind") not in ("rect", "rounded_rect"):
             findings.append(_f("edge", "unable", "板框",
-                               "板框缺失或非矩形，铜距板边冲刺版无法检查",
+                               "板框缺失或非矩形，铜距板边本版无法检查",
                                f"outline={outline and outline.get('kind')}",
                                "靠原生 DRC 的板框间距规则"))
         else:

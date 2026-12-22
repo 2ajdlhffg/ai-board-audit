@@ -265,7 +265,7 @@ def _outline(doc: Document) -> dict | None:
     shape["layer_id"] = rec.body.get("layerId")
     shape["candidates"] = len(candidates)
     if shape["kind"] not in ("rect", "rounded_rect"):
-        shape["note"] = "非矩形板框：冲刺版降级，距板边类结论标疑似"
+        shape["note"] = "非矩形板框：本版降级，距板边类结论标疑似"
     return shape
 
 
@@ -529,7 +529,7 @@ def build_snapshot(path: str | Path, pcb: str | None = None,
             chosen_sch = max(parsed_sch, key=lambda s: s["component_count"])
             sch_reason = "器件最多的原理图页（空页/仿真页不参与）"
             if len(parsed_sch) > 1:
-                sch_reason += f"；共 {len(parsed_sch)} 页，多页跨页网络冲刺版未承诺"
+                sch_reason += f"；共 {len(parsed_sch)} 页，多页跨页网络本版未承诺"
 
     pcb_docs = []
     for source in pcb_files:
@@ -551,7 +551,7 @@ def build_snapshot(path: str | Path, pcb: str | None = None,
 
     warnings = []
     if chosen_sch and len(parsed_sch) > 1:
-        warnings.append("多张原理图页：冲刺版只解析选中的一页，跨页网络未合并")
+        warnings.append("多张原理图页：本版只解析选中的一页，跨页网络未合并")
     if chosen_pcb and chosen_pcb.get("outline") and \
             chosen_pcb["outline"]["kind"] not in ("rect", "rounded_rect"):
         warnings.append("非矩形板框：距板边类结论降级标疑似")
