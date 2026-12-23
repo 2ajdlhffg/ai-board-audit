@@ -1,4 +1,4 @@
-"""三案例一条命令。没给样本路径的案例明说待样本，不假装跑过。
+"""三案例一条命令。案例1/2随仓真板默认就跑，案例3给公开样本才跑。
 
     python cases/run_cases.py                       # 随仓合成注入+变异
     python cases/run_cases.py --public <RA6E2工程> --pcb PCB1
@@ -59,10 +59,8 @@ def main():
         print(f"[案例1 预期表] 红项 {reds}；预期 {want}；"
               f"{'全中' if reds == want else '有出入，如实看上面'}。"
               "异形板框无法检查如实标注；EDA GUI飞线截图待补")
-    print("[案例2 AI板]", "待样本（见 cases/ai_board/README.md）"
-          if not a.ai_board else "")
-    if a.ai_board:
-        board("案例2", a.ai_board)
+    ai_board = a.ai_board or str(HERE / "ai_board" / "project")
+    board("案例2 AI真生成板《555呼吸灯》", ai_board)
 
     if a.public:
         exp = json.loads((HERE / "fault_injection" / "expected.json")

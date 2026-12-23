@@ -35,7 +35,7 @@ MIT 开源：代码与文档可自由使用、修改和再分发（含商用）�
 git clone https://github.com/2ajdlhffg/ai-board-audit && cd ai-board-audit
 python -m engine.cli audit cases/course_board/project   # 审随仓真板：3 条红
 python cases/run_cases.py                                # 注入台+案例预期表
-python -m unittest discover -s tests                     # 31 项回归
+python -m unittest discover -s tests                     # 34 项回归
 ```
 
 审自己的板：`python -m engine.cli audit <你的工程.eprj3>`，结果在
